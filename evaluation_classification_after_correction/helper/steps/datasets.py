@@ -81,11 +81,6 @@ def dataset_registry() -> Dict[str, DatasetSpec]:
     import generate_fedrbe_corrected_datasets as generate  # pylint: disable=import-outside-toplevel
 
     single = {
-        "balanced": ("simulated/balanced", generate.simulated_balanced_experiment),
-        "mild_imbalanced": ("simulated/mild_imbalanced",
-                            generate.simulated_mildly_imbalanced_experiment),
-        "strong_imbalanced": ("simulated/strong_imbalanced",
-                              generate.simulated_strongly_imbalanced_experiment),
         "ecoli": ("ecoli", generate.ecoli_experiment),
         "ovarian_cancer": ("ovarian_cancer", generate.ovarian_cancer_experiment),
         "ccRCC_proteomics": ("ccRCC_studies", generate.ccRCC_proteomics_experiment),

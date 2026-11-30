@@ -170,27 +170,21 @@ contrast_recovery <- function(x, reference, meta, role) {
     rowMeans(m[, group, drop = FALSE], na.rm = TRUE) -
       rowMeans(m[, control, drop = FALSE], na.rm = TRUE)
   }
-  # Slopes through the origin over signal features (1 = unit gain) and the mean shift over
-  # null features, which the slopes cannot see when every feature shares it.
-  recovery <- function(group, control, signal, shift) {
-    estimate <- contrast(x, group, control)
-    target <- contrast(reference, group, control)
-    ok <- is.finite(estimate) & is.finite(target)
-    slope <- function(rows) {
-      rows <- rows & ok
-      denominator <- sum(target[rows]^2)
-      if (denominator == 0) NA_real_ else sum(estimate[rows] * target[rows]) / denominator
-    }
-    null <- ok & role == "null"
-    setNames(c(sapply(signal, slope), mean(estimate[null] - target[null])), c(names(signal), shift))
-  }
   in_b <- meta$condition == "B"
-  c(recovery(in_b, !in_b,
-             list(attenuation_condition = role %in% c("A_DE", "B_DE"),
-                  attenuation_condition_a_de = role == "A_DE",
-                  attenuation_condition_b_de = role == "B_DE"), "shift_condition"),
-    recovery(in_b & meta$latent, in_b & !meta$latent,
-             list(attenuation_latent = role == "latent"), "shift_latent"))
+  estimate <- contrast(x, in_b, !in_b)
+  target <- contrast(reference, in_b, !in_b)
+  ok <- is.finite(estimate) & is.finite(target)
+  # Slopes through the origin over signal features (1 = unit gain).
+  slope <- function(rows) {
+    rows <- rows & ok
+    denominator <- sum(target[rows]^2)
+    if (denominator == 0) NA_real_ else sum(estimate[rows] * target[rows]) / denominator
+  }
+  null <- ok & role == "null"
+  c(attenuation_condition = slope(role %in% c("A_DE", "B_DE")),
+    attenuation_condition_a_de = slope(role == "A_DE"),
+    attenuation_condition_b_de = slope(role == "B_DE"),
+    shift_condition = mean(estimate[null] - target[null]))
 }
 
 # Score every stage on the retained features and the same observed cells.
@@ -233,12 +227,11 @@ eta_squared <- function(indicator, lab) {
 }
 
 # Fixed within-role abundance tertiles of the batch-free truth: the median truth over each
-# role's unshifted samples (B for A features, A for B features, nonlatent B for latent
-# features, all samples for null features), ranked within the role.
+# role's unshifted samples (B for A features, A for B features, all samples for
+# null features), ranked within the role. Zero marks features outside these diagnostics.
 abundance_tertiles <- function(truth, meta, role) {
   in_b <- meta$condition == "B"
-  cells <- list(A_DE = in_b, B_DE = !in_b, latent = in_b & !meta$latent,
-                null = rep(TRUE, ncol(truth)))
+  cells <- list(A_DE = in_b, B_DE = !in_b, null = rep(TRUE, ncol(truth)))
   tertile <- setNames(integer(nrow(truth)), rownames(truth))
   for (r in names(cells)) {
     rows <- which(role == r)
@@ -288,11 +281,8 @@ evaluate_dataset <- function(scenario, run, d, baseline = NULL, tertiles = NULL)
   batch <- attr(d$observed, "batch_params")
   in_b <- d$meta$condition == "B"
   metrics <- list(tidy("none", "input",
-                       c(paste0("offset_", labs), paste0("noise_sd_", labs),
-                         "eta2_condition", "eta2_latent_in_b"),
-                       c(batch$additive[labs], batch$noise_sd[labs],
-                         eta_squared(in_b, d$meta$lab),
-                         eta_squared(d$meta$latent[in_b], d$meta$lab[in_b]))))
+                       c(paste0("offset_", labs), paste0("noise_sd_", labs), "eta2_condition"),
+                       c(batch$additive[labs], batch$noise_sd[labs], eta_squared(in_b, d$meta$lab))))
   variance <- list()
   partition <- scenario %in% variance_scenarios
   shared <- NULL
@@ -313,8 +303,7 @@ evaluate_dataset <- function(scenario, run, d, baseline = NULL, tertiles = NULL)
         cols <- d$meta$lab == lab
         gain <- contrast_recovery(correction$input[, cols, drop = FALSE],
                                   masked_truth[, cols, drop = FALSE], d$meta[cols, ], role)
-        setNames(gain[c("attenuation_condition", "attenuation_latent")],
-                 paste0(c("gain_condition_", "gain_latent_"), lab))
+        setNames(gain[["attenuation_condition"]], paste0("gain_condition_", lab))
       })))
       shared <- list(input = correction$input, stages = list(
         before = before,

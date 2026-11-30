@@ -9,7 +9,7 @@
 # evaluation_data/ccRCC_studies/plots/data_plot_Rcorrected.png and
 # evaluation_data/quartet_multiomics/plots/<Modality>_limma_after_diagnostics.png.
 # simulated writes the PCA plots of each scenario before and after fedRBE to
-# evaluation/eval_simulation/pca_plots/pca_<mode>.png and prints the differences
+# evaluation_data/simulated/plots/pca_<mode>.png and prints the differences
 # between the central R and the federated (SMPC) corrections.
 
 source(file.path("evaluation_utils", "figure_aggregate_utils.R"))
@@ -75,7 +75,7 @@ diagnostics <- list(
 
   simulated = function() {
     data_path <- file.path("evaluation_data", "simulated")
-    plots_dir <- file.path("evaluation", "eval_simulation", "pca_plots")
+    plots_dir <- file.path(data_path, "plots")
     dir.create(plots_dir, recursive = TRUE, showWarnings = FALSE)
     for (mode in c("balanced", "mild_imbalanced", "strong_imbalanced")) {
       before_correction <- NULL

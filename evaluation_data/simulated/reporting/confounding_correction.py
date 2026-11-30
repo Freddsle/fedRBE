@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw Figure SR1 from the saved three-client run metrics and recovery summary."""
+"""Draw Figure S10 from the saved three-client run metrics and recovery summary."""
 
 import argparse
 import csv
@@ -87,7 +87,7 @@ def save(fig, output, stem, items, ncol):
 
 
 TRUTH = "#5b6168"
-PINK = "#CC79A7"  # batch-free truth bars, as in SR2 and the paper's Figure 4
+PINK = "#CC79A7"  # batch-free truth bars, as in Figure S12 and the paper's Figure 4
 STATE_COLORS = {"uncorrected": "#8f979e", "no_label": "#bc543b", "label_aware": "#176788",
                 "joint": "#009E73"}
 STATE_NAMES = {"uncorrected": "Uncorrected", "no_label": "No-label",
@@ -95,7 +95,7 @@ STATE_NAMES = {"uncorrected": "Uncorrected", "no_label": "No-label",
 
 
 def scenario_axis(ax, summary):
-    """The four confounding scenarios, evenly spaced and labelled as in SR2."""
+    """The four confounding scenarios, evenly spaced and labelled as in Figure S12."""
     labels = []
     for s in SCENARIOS:
         eta = round(float(summary[s, "none", "input", "eta2_condition"]["mean"]), 3)
@@ -113,7 +113,7 @@ def truth_marks(ax, xs, values, half=.38):
 
 
 def confounding_correction(output, summary, raw, plotted):
-    """False positives and recall against η² (Figure SR1)."""
+    """False positives and recall against η² (Figure S10)."""
     fig, axes = plt.subplots(2, 1, figsize=(180 / 25.4, 130 / 25.4))
     fig.subplots_adjust(left=.095, right=.985, bottom=.13, top=.91, hspace=.62)
     xs = list(range(len(SCENARIOS)))
@@ -158,7 +158,7 @@ def confounding_correction(output, summary, raw, plotted):
     fig.align_ylabels(axes)
     legend = [legend[STATE_NAMES[st]] for st in states] + [
         series("Batch-free truth", PINK, [], "_")]
-    save(fig, output, "sr1_confounding_correction", legend, 5)
+    save(fig, output, "Figure_S10", legend, 5)
 
 
 def write_plotted(output, plotted):
@@ -175,7 +175,7 @@ def main(output):
         summary = {tuple(r[k] for k in fields): r for r in csv.DictReader(stream, delimiter="\t")
                    if r["scenario"] in SCENARIOS}
     raw = defaultdict(list)
-    with gzip.open(STUDY / "results/confounding_downstream/reference_metrics.tsv.gz", "rt") as stream:
+    with gzip.open(STUDY / "robustness/run_metrics.tsv.gz", "rt") as stream:
         for row in csv.DictReader(stream, delimiter="\t"):
             if row["scenario"] in SCENARIOS and row["metric"] in ("de_condition_fp", "de_condition_recall"):
                 raw[tuple(row[k] for k in fields)].append((int(row["run"]), float(row["value"])))

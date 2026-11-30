@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
-# Figures SR5 and SR6 and the training-only d-ComBat comparison. Five-client RF after FedRBE
-# or d-ComBat, corrected on all samples (SR5, SR6) or on the training samples of each split.
+# Figures S14 and S15 from the saved results.
+# Five-client RF after FedRBE or d-ComBat, corrected on all samples.
 
 here <- dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE))))
 repo <- normalizePath(file.path(here, "..", "..", ".."))
@@ -16,57 +16,49 @@ grDevices::pdf(NULL)
 truth_label <- "limmaRBE / FedRBE keep (median)"
 
 levels <- c("0" = "0%", "0.1" = "10%", "0.3" = "30%", "0.5" = "50%")
-panels <- c(overlap = "Partial overlap", full = "Full panels")
 methods <- c(no_label = "limmaRBE / FedRBE", dcombat = "ComBat / d-ComBat")
 # One figure per RF protocol, from the scores of its scoring population.
 figures <- list(
-  list(stem = "sr5_dcombat_learning", values = "sr5_plotted_values.tsv",
+  list(stem = "Figure_S14", values = "sr5_plotted_values.tsv",
        table = "informative_dcombat_generated_run_means.tsv", labs = paste0("batch", 1:5),
        metric = "MCC, mean of five labs", lab = "held-out labs"),
-  list(stem = "sr6_dcombat_learning_70_30", values = "sr6_plotted_values.tsv",
-       table = "informative_dcombat_generated_run_means_within_lab_70_30.tsv", labs = paste0("batch", 1:5),
-       metric = "MCC, mean of five labs", lab = "test samples of five labs"),
-  list(stem = "dcombat_learning_training_only",
-       values = "dcombat_training_only_plotted_values.tsv",
-       table = "informative_training_only_generated_run_means.tsv", labs = paste0("batch", 1:5),
-       metric = "MCC, mean of five labs", lab = "held-out labs"),
-  list(stem = "dcombat_learning_70_30_training_only",
-       values = "dcombat_70_30_training_only_plotted_values.tsv",
-       table = "informative_training_only_generated_run_means_within_lab_70_30.tsv",
-       labs = paste0("batch", 1:5), metric = "MCC, mean of five labs",
-       lab = "test samples of five labs"))
+  list(stem = "Figure_S15", values = "sr6_plotted_values.tsv",
+       table = "informative_dcombat_generated_run_means_within_lab_70_30.tsv", labs = "pooled",
+       metric = "MCC, pooled test set", lab = "pooled test set"))
+# Panel a shows the keep route. Panels b-e compare the methods on the drop and impute
+# routes; the keep-route scores of the same datasets give each learner's reference bar.
+routes <- list(c("keep", "no_label"), c("drop", "no_label"), c("drop", "dcombat"),
+               c("impute", "no_label"), c("impute", "dcombat"))
 
 for (figure in figures) {
   scores <- read.delim(file.path(results, figure$table), check.names = FALSE)
   scores <- rf_dataset_means(scores, figure$labs)
-  stopifnot(all(table(scores$panel, scores$target, scores$state, scores$learner) == 10L))
+  stopifnot(all(scores$panel == "overlap"),
+            all(table(scores$target, scores$state, scores$learner) == 10L))
   scores$metric <- figure$metric
   scores$lab <- figure$lab
 
-  rows <- list()
-  for (panel in names(panels)) for (route in c("drop", "impute")) for (method in names(methods)) {
-    # The keep-route scores of the same datasets give each learner's reference bar.
-    selected <- scores[scores$panel == panel &
-                         scores$state %in% paste0(route, c("_uncorrected", paste0("_", method))) |
-                         scores$panel == panel & scores$state == "no_label", ]
-    selected$state[selected$state == "no_label"] <- "keep_no_label"
-    selected$scenario <- paste(panel, route, selected$target)
-    letter <- letters[length(rows) + 1L]
-    title <- sprintf("%s) %s, %s route: %s", letter, panels[[panel]], route, methods[[method]])
-    rows[[length(rows) + 1L]] <- list(
-      row = panel_row(letter, title, selected, "target", levels),
-      after = paste0(route, "_", method), before = paste0(route, "_uncorrected"))
-  }
+  rows <- lapply(seq_along(routes), function(i) {
+    route <- routes[[i]][1]
+    method <- routes[[i]][2]
+    prefix <- if (route == "keep") "" else paste0(route, "_")
+    selected <- scores[scores$state %in% c("no_label", paste0(prefix, c("uncorrected", method))), ]
+    if (route != "keep") selected$state[selected$state == "no_label"] <- "keep_no_label"
+    selected$scenario <- paste("overlap", route, selected$target)
+    title <- sprintf("%s) %s route: %s", letters[i], tools::toTitleCase(route), methods[[method]])
+    list(row = panel_row(letters[i], title, selected, "target", levels),
+         after = paste0(prefix, method), before = paste0(prefix, "uncorrected"),
+         truth = if (route == "keep") "no_label" else "keep_no_label")
+  })
   drawn <- lapply(rows, function(item) {
-    figure4_panel(item$row, after = item$after, before = item$before, truth = "keep_no_label")
+    figure4_panel(item$row, after = item$after, before = item$before, truth = item$truth)
   })
 
-  width <- 180
-  height <- 210
-  stem <- file.path(out, figure$stem)
-  save_result_png(paste0(stem, ".png"), width, height, draw_columns(drawn))
+  # The keep route stands alone in the first row.
+  layout <- append(drawn, list(list(plot = ggplot() + theme_void())), after = 1L)
+  save_result_png(file.path(out, paste0(figure$stem, ".png")), 180, 164, draw_columns(layout))
   values <- do.call(rbind, lapply(seq_along(drawn), function(i) {
     cbind(panel = rows[[i]]$row$letter, drawn[[i]]$values)
   }))
-  write_values(values, file.path(out, figure$values))
+  write_values(unique(values), file.path(out, figure$values))
 }

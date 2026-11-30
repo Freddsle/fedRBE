@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Figure SR3 from the five-client retention and learner feature counts."""
+"""Build Figure S8 from the five-client retention and learner feature counts."""
 
 import csv
 from decimal import Decimal, ROUND_HALF_UP
@@ -23,7 +23,7 @@ ROUTE_COUNTS = SOURCE / "informative_learner_eligibility.tsv"
 LEVELS = (0., .1, .3, .5)
 ROUTES = (("Keep", "rf_features"), ("Drop", "kmeans_features"),
           ("Impute", "impute_features"))
-PANELS = (("overlap", "Partially overlapping panels"), ("full", "Full panels"))
+PANEL = "overlap"
 INK = "#262e36"
 CMAP = LinearSegmentedColormap.from_list("retained", ["#f6f8fa", "#75b4c6"])
 
@@ -43,50 +43,46 @@ def write_rows(path, rows):
 
 def count_summary(rows):
     result = []
-    for panel, _ in PANELS:
-        for group, roles, total in (("all", ("all",), 6000),
-                                    ("A/B", ("A_DE", "B_DE"), 100)):
-            for route, column in ROUTES:
-                for target in LEVELS:
-                    selected = [r for r in rows if r["panel"] == panel
-                                and r["role"] in roles and float(r["target"]) == target]
-                    assert len(selected) == 10 * len(roles)
-                    values = []
-                    for root in range(1, 11):
-                        unit = [r for r in selected if int(r["root"]) == root]
-                        assert len(unit) == len(roles)
-                        assert sum(int(r["total_features"]) for r in unit) == total
-                        values.append(sum(int(r[column]) for r in unit))
-                    result.append(dict(panel=panel, group=group, route=route, target=target,
-                                       total=total, mean_count=mean(values), n=10))
+    for group, roles, total in (("all", ("all",), 6000),
+                                ("A/B", ("A_DE", "B_DE"), 100)):
+        for route, column in ROUTES:
+            for target in LEVELS:
+                selected = [r for r in rows if r["panel"] == PANEL
+                            and r["role"] in roles and float(r["target"]) == target]
+                assert len(selected) == 10 * len(roles)
+                values = []
+                for root in range(1, 11):
+                    unit = [r for r in selected if int(r["root"]) == root]
+                    assert len(unit) == len(roles)
+                    assert sum(int(r["total_features"]) for r in unit) == total
+                    values.append(sum(int(r[column]) for r in unit))
+                result.append(dict(panel=PANEL, group=group, route=route, target=target,
+                                   total=total, mean_count=mean(values), n=10))
     return result
 
 
 def count_matrix(ax, rows, group, letter, title):
-    ax.set(xlim=(-1.12, 4), ylim=(8.05, -1.3))
+    ax.set(xlim=(-1.12, 4), ylim=(3.15, -1.3))
     ax.axis("off")
     ax.set_title(f"{letter}  {title}", loc="left", fontsize=10, fontweight="bold", pad=16)
     ax.text(2, -1.55, "Target missingness (%)", ha="center", va="center", fontsize=8.5)
     for col, level in enumerate(LEVELS):
         ax.text(col + .5, -.77, f"{level:.0%}", ha="center", va="center", fontsize=9)
-    for panel_index, (panel, label) in enumerate(PANELS):
-        start = panel_index * 4.3
-        ax.text(-1.1, start + .02, label, fontsize=8.5, fontweight="bold", va="center")
-        for route_index, (route, _) in enumerate(ROUTES):
-            y = start + route_index + 1
-            ax.text(-.15, y, route, ha="right", va="center", fontsize=8.5)
-            for col, target in enumerate(LEVELS):
-                row, = [r for r in rows if (r["panel"], r["group"], r["route"], r["target"])
-                        == (panel, group, route, target)]
-                value = row["mean_count"]
-                ax.add_patch(Rectangle((col, y - .46), .98, .92,
-                                       facecolor=CMAP(value / row["total"]),
-                                       edgecolor="white", lw=.5))
-                if group == "all":
-                    label = f"{int(Decimal(str(value)).quantize(Decimal('1'), rounding=ROUND_HALF_UP)):,}"
-                else:
-                    label = f"{value:.1f}"
-                ax.text(col + .49, y, label, ha="center", va="center", fontsize=8.6)
+    for route_index, (route, _) in enumerate(ROUTES):
+        y = route_index + .6
+        ax.text(-.15, y, route, ha="right", va="center", fontsize=8.5)
+        for col, target in enumerate(LEVELS):
+            row, = [r for r in rows if (r["group"], r["route"], r["target"])
+                    == (group, route, target)]
+            value = row["mean_count"]
+            ax.add_patch(Rectangle((col, y - .46), .98, .92,
+                                   facecolor=CMAP(value / row["total"]),
+                                   edgecolor="white", lw=.5))
+            if group == "all":
+                label = f"{int(Decimal(str(value)).quantize(Decimal('1'), rounding=ROUND_HALF_UP)):,}"
+            else:
+                label = f"{value:.1f}"
+            ax.text(col + .49, y, label, ha="center", va="center", fontsize=8.6)
 
 
 def retention_plot(ax, metrics):
@@ -150,7 +146,7 @@ def main(output):
               for r in metrics if r["arm"] == "without_condition"
               and r["stage"] == "eligibility" and r["presence"] == "all"
               and r["metric"] == "retained_features"}
-    assert len(keep) == 80 and keep == native, "Keep/native filtering counts differ"
+    assert len(keep) == 40 and keep == native, "Keep/native filtering counts differ"
     write_rows(output / "sr3_feature_counts.tsv", rows)
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9,
                          "text.color": INK, "axes.labelcolor": INK,
@@ -158,20 +154,20 @@ def main(output):
                          "axes.linewidth": .65, "axes.edgecolor": "#68727a",
                          "xtick.labelsize": 8.5, "ytick.labelsize": 8.5,
                          "pdf.fonttype": 42, "svg.fonttype": "none"})
-    fig = plt.figure(figsize=(180 / 25.4, 122 / 25.4))
-    count_matrix(fig.add_axes((.03, .48, .45, .43)), rows, "all", "a", "All features (6,000)")
-    count_matrix(fig.add_axes((.53, .48, .45, .43)), rows, "A/B", "b", "A/B features (100)")
+    fig = plt.figure(figsize=(180 / 25.4, 94 / 25.4))
+    count_matrix(fig.add_axes((.03, .52, .45, .36)), rows, "all", "a", "All features (6,000)")
+    count_matrix(fig.add_axes((.53, .52, .45, .36)), rows, "A/B", "b", "A/B features (100)")
     colorbar = fig.colorbar(matplotlib.cm.ScalarMappable(norm=Normalize(0, 100), cmap=CMAP),
-                           cax=fig.add_axes((.70, .425, .27, .015)), orientation="horizontal",
+                           cax=fig.add_axes((.70, .462, .27, .017)), orientation="horizontal",
                            ticks=(0, 50, 100))
     colorbar.outline.set_visible(False)
     colorbar.solids.set_rasterized(False)
     colorbar.ax.tick_params(labelsize=8, length=2)
-    fig.text(.68, .426, "Retained (%)", ha="right", fontsize=8.5)
-    records = retention_plot(fig.add_axes((.11, .105, .86, .275)), metrics)
+    fig.text(.68, .463, "Retained (%)", ha="right", fontsize=8.5)
+    records = retention_plot(fig.add_axes((.11, .125, .86, .29)), metrics)
     write_rows(output / "sr3_retention_by_labs.tsv", records)
     plotted_means(rows, records, output)
-    save_png(fig, output / "sr3_five_client.png")
+    save_png(fig, output / "Figure_S8.png")
     plt.close(fig)
 
 

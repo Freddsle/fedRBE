@@ -12,19 +12,18 @@
 # before/<Modality>/metadata.tsv and after/<arm>/<Modality>/FedApp_corrected_data.tsv.
 #
 # The sequential model ~ condition + batch assigns variance to donor first, then
-# batch. PCA batch codes are modality-specific. Outputs are figureS5_<arm>.png and a
-# matching _variance.tsv summary: label_aware, which the paper reports, under
-# figures/suppl/ and no_label under figures/candidate/.
+# batch. PCA batch codes are modality-specific. The label_aware arm, which the paper
+# reports, writes figures/suppl/Figure_S2.png and Figure_S2_variance.tsv; no_label
+# writes Figure_S2_no_label.png and its _variance.tsv under figures/candidate/.
 
 source(file.path("evaluation_utils", "figure_aggregate_utils.R"))
 require_figure_packages()
 source_plotting_utils()
-run_each_correction_arm("Figure S5")
+run_each_correction_arm("Figure S2")
 
 CORRECTION_ARM <- correction_arm()
-output_dir <- paper_figure_dir("suppl", "label_aware")
-output_path <- file.path(output_dir, paste0("figureS5_", CORRECTION_ARM, ".png"))
-summary_path <- file.path(output_dir, paste0("figureS5_", CORRECTION_ARM, "_variance.tsv"))
+output_path <- paper_figure_path("S2", "suppl", "label_aware")
+summary_path <- paper_figure_path("S2", "suppl", "label_aware", "_variance.tsv")
 
 modalities <- c("Transcriptomics", "Proteomics", "Metabolomics")
 modality_titles <- c(
@@ -227,7 +226,7 @@ build_modality_row <- function(modality) {
   pca_after <- pca_plot(
     df = plot_matrices$fed_corrected,
     batch_info = metadata,
-    title = "After fedRBE correction",
+    title = "After FedRBE correction",
     quantitative_col_name = "file",
     col_col = "condition",
     shape_col = "batch_code",
@@ -257,7 +256,7 @@ build_modality_row <- function(modality) {
   variance_after <- lmpv_plot(
     data = plot_matrices$fed_corrected,
     metadata = metadata,
-    title = "After fedRBE correction",
+    title = "After FedRBE correction",
     form = form,
     show_legend = TRUE,
     term_labels = term_labels,

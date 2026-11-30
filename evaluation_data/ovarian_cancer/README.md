@@ -90,8 +90,8 @@ python evaluation_data/ovarian_cancer/preprocessing_info/build_cohort_metadata.p
 
 The builder combines the [source clinical inventory](preprocessing_info/source_cohort_metadata.tsv)
 with harmonized study metadata and checks sample IDs and HGSC labels against
-the descriptors and designs. Annotations are not imputed; `age_source`,
-`grade_source` and `stage_source_discrepancy` record provenance and disagreements.
+the descriptors and designs. Annotations are not imputed.
+`stage_source_discrepancy` flags disagreements about tumour stage.
 `NA`/`Missing` means unavailable; `Control: N/A` means a tumour endpoint is
 undefined. `tissue` and `brca_status` retain the available source annotations.
 

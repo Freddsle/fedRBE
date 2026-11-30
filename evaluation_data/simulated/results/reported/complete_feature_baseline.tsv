@@ -1,0 +1,17 @@
+protocol	learner	correction	features	datasets	median_mcc
+loco	central	uncorrected	1800	10	0.9665563515075711
+loco	central	no_label	1800	10	0.9956909840077925
+loco	central	dcombat	1800	10	0.9970191243547032
+loco	central	truth	1800	10	1.0
+loco	federated	uncorrected	1800	10	0.8829208102318481
+loco	federated	no_label	1800	10	0.9897419771354077
+loco	federated	dcombat	1800	10	0.9920477148206213
+loco	federated	truth	1800	10	0.9996693987173386
+within_lab_70_30	central	uncorrected	1800	10	0.9925755093287237
+within_lab_70_30	central	no_label	1800	10	0.9945905302926917
+within_lab_70_30	central	dcombat	1800	10	0.9956724242341534
+within_lab_70_30	central	truth	1800	10	1.0
+within_lab_70_30	federated	uncorrected	1800	10	0.9315741717966979
+within_lab_70_30	federated	no_label	1800	10	0.981533726069022
+within_lab_70_30	federated	dcombat	1800	10	0.9846781818016401
+within_lab_70_30	federated	truth	1800	10	1.0

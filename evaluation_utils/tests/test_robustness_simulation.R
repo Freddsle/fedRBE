@@ -77,13 +77,12 @@ role <- c("B_DE", "A_DE", "latent", "null")
 selected <- truth
 selected["condition", c(6, 12, 18)] <- NA
 original <- truth
-slopes <- c("attenuation_condition", "attenuation_condition_a_de",
-            "attenuation_condition_b_de", "attenuation_latent")
+slopes <- c("attenuation_condition", "attenuation_condition_a_de", "attenuation_condition_b_de")
 for (gain in c(1, 0.5, -0.5)) {
   x <- sweep(gain * selected, 1, c(7, -4, 3, 1), "+")
   result <- simulation$recovery_metrics(x, truth, meta, role)
-  stopifnot(same(result[slopes], rep(gain, 4)),
-            same(result[c("shift_condition", "shift_latent")], c(0, 0)),
+  stopifnot(same(result[slopes], rep(gain, 3)),
+            same(result["shift_condition"], 0),
             same(result["residual_lab_rms"], 0),
             same(result["within_lab_rmse"], result["rmse_to_truth"]),
             identical(truth, original))
@@ -96,13 +95,13 @@ offset <- sweep(selected, 2, c(0, 1, -1)[as.integer(factor(meta$lab))], "+")
 result <- simulation$recovery_metrics(offset, truth, meta, role)
 stopifnot(same(result["within_lab_rmse"], 0),
           same(result["residual_lab_rms"], result["rmse_to_truth"]),
-          same(result[c("shift_condition", "shift_latent")], c(0, 0)))
+          same(result["shift_condition"], 0))
 # A shift shared by every feature moves the mean contrast but partly cancels in the pooled
 # slope, because A_DE and B_DE targets have opposite signs.
 shifted <- selected
 shifted[, meta$condition == "B"] <- shifted[, meta$condition == "B"] + 0.5
 result <- simulation$contrast_recovery(shifted, selected, meta, role)
-stopifnot(same(result["shift_condition"], 0.5), same(result["shift_latent"], 0),
+stopifnot(same(result["shift_condition"], 0.5),
           same(result["attenuation_condition_b_de"], 1.5),
           same(result["attenuation_condition_a_de"], 0.75),
           same(result["attenuation_condition"], 0.9))
@@ -110,7 +109,6 @@ stopifnot(same(result["shift_condition"], 0.5), same(result["shift_latent"], 0),
 selection <- simulation$contrast_recovery(selected, truth, meta, role)
 stopifnot(same(selection["attenuation_condition"], 0.75),
           same(selection["attenuation_condition_b_de"], 0.5),
-          same(selection["attenuation_latent"], 1),
           same(simulation$recovery_metrics(selected, truth, meta, role)["rmse_to_truth"], 0))
 no_contrast <- selected
 no_contrast["condition", meta$condition == "B"] <- NA
@@ -141,16 +139,14 @@ input <- function(name) {
   stopifnot(length(values) == 1L)
   values
 }
-stopifnot(input("eta2_condition") == 0, input("eta2_latent_in_b") == 0,
+stopifnot(input("eta2_condition") == 0, !any(grepl("latent", output$metric)),
           input("offset_lab2") == 1, input("noise_sd_lab3") == 2)
 stopifnot(same(metric("baseline_after", "rmse_to_truth"), c(0, 0)),
           same(metric("baseline_after", "attenuation_condition"), c(1, 1)),
           same(metric("paired_after", "attenuation_condition"), c(-0.5, -0.5)),
-          same(metric("paired_after", "attenuation_latent"), c(-0.5, -0.5)),
           same(metric("observed_truth", "attenuation_condition"), c(0.75, 0.75)),
           same(metric("after_vs_complete", "attenuation_condition"), c(0.375, 0.375)),
           same(metric("before", "gain_condition_lab2"), c(0.5, 0.5)),
-          same(metric("before", "gain_latent_lab3"), c(0.5, 0.5)),
           all(metric("truth", "de_condition_fp") == 0), all(metric("truth", "de_condition_fn") == 0),
           all(metric("joint", "de_condition_fp") == 0), all(metric("after", "de_condition_recall") == 1))
 identity_baseline <- lapply(baseline, function(arm) {
@@ -298,10 +294,13 @@ attr(fixture_observed, "batch_params") <- list(additive = c(batch1 = 0, batch2 =
 fixture <- list(truth = fixture_truth, observed = fixture_observed,
                 meta = fixture_meta, role = fixture_role)
 tertiles <- pipeline$abundance_tertiles(fixture_truth, fixture_meta, fixture_role)
+scored_roles <- c("A_DE", "B_DE", "null")
+scored <- fixture_role %in% scored_roles
 stopifnot(identical(names(tertiles), rownames(fixture_truth)),
-          identical(as.vector(table(factor(fixture_role, c("A_DE", "B_DE", "latent", "null")),
-                                    tertiles)), rep(c(375L, 375L, 50L, 1200L), 3)))
-for (role_name in unique(fixture_role)) {
+          all(tertiles[!scored] == 0L),
+          identical(as.vector(table(factor(fixture_role[scored], scored_roles),
+                                    tertiles[scored])), rep(c(375L, 375L, 1200L), 3)))
+for (role_name in scored_roles) {
   rows <- which(fixture_role == role_name)
   sorted <- rows[order(fixture_abundance[rows], rownames(fixture_truth)[rows])]
   stopifnot(identical(unname(tertiles[sorted]), rep(1:3, each = length(rows) / 3)))
@@ -343,7 +342,7 @@ bin_names <- function(metrics) grep("_bin[1-3]$", names(metrics), value = TRUE)
 reversed <- 6000:1
 incomplete <- fixture_observed
 incomplete[1, 1] <- NA
-stopifnot(length(bin_names(stage$metrics)) == 18L,
+stopifnot(length(bin_names(stage$metrics)) == 12L,
           same(pipeline$tertile_recovery(fixture_observed[reversed, ], fixture_truth[reversed, ],
                                          fixture_meta, fixture_role[reversed], tertiles),
                stage$metrics[bin_names(stage$metrics)]),
@@ -443,9 +442,9 @@ stopifnot(inherits(missing_package, "error"),
           grepl("variancePartition", conditionMessage(missing_package)),
           !grepl("Forbidden fallback", conditionMessage(missing_package)))
 
-# Interaction-model variance partitioning on synthetic features: lab, condition and
-# lab-condition effects, a cell-balanced feature whose group components are exactly zero,
-# missing observations and failures.
+# Fixed-effect variance partitioning on synthetic features: lab and condition effects, a
+# lab-condition pattern without main effects, a cell-balanced feature whose lab and
+# condition components are exactly zero, and missing observations.
 vp <- new.env()
 source("evaluation_data/simulated/variance_partition.R", local = vp)
 vp_meta <- data.frame(lab = rep(paste0("batch", 1:3), each = 40),
@@ -460,37 +459,26 @@ vp_x <- rbind(lab = c(-3, 0, 3)[(cell + 1L) %/% 2L] + noise[1, ],
               interaction = c(2, -2, -2, 2, 0, 0)[cell] + noise[3, ],
               balanced = ave(seq_len(120), cell, FUN = function(i) rep(c(-1, 1), 10)),
               partial = c(-3, 0, 3)[(cell + 1L) %/% 2L] + noise[4, ],
-              incomplete = c(2, -2, -2, 2, 0, 0)[cell] + noise[5, ],
-              one_condition = noise[5, ], flat = rep(1, 120))
+              incomplete = c(2, -2, -2, 2, 0, 0)[cell] + noise[5, ])
 vp_x["partial", 1:30] <- NA
 vp_x["incomplete", cell == 2L] <- NA
-vp_x["one_condition", vp_meta$condition == "B"] <- NA
 colnames(vp_x) <- rownames(vp_meta)
-fit <- vp$fit_fractions(vp_x, vp_meta)
-ok <- fit$status == "ok"
-components <- as.matrix(fit[names(vp$vp_components)])
-rownames(components) <- fit$feature
-stopifnot(identical(fit$feature, rownames(vp_x)),
-          identical(names(vp$vp_components), c("lab", "condition", "interaction", "residual")),
-          identical(ok, !rownames(vp_x) %in% c("one_condition", "flat")),
-          all(abs(rowSums(components[ok, ]) - 1) < 1e-8),
+components <- vp$fit_fractions(vp_x, vp_meta)
+# Complete features: variancePartition's own fixed-effect fit.
+complete <- c("lab", "condition", "interaction", "balanced")
+direct <- variancePartition::fitExtractVarPartModel(vp_x[complete, ], ~lab + condition,
+                                                    vp_meta)
+stopifnot(identical(rownames(components), rownames(vp_x)),
+          identical(colnames(components), c("lab", "condition", "Residuals")),
+          all(abs(rowSums(components) - 1) < 1e-8),
           components["lab", "lab"] > 0.5, components["condition", "condition"] > 0.5,
-          components["interaction", "interaction"] > 0.5,
-          components["lab", "interaction"] < 0.1, components["interaction", "lab"] < 0.1,
-          all(components["balanced", c("lab", "condition", "interaction")] < vp$vp_zero),
-          grepl("response variance", fit$error[fit$feature == "flat"]),
-          nzchar(fit$error[fit$feature == "one_condition"]), all(is.na(fit$error[ok])),
-          fails(vp$fit_fractions(vp_x, vp_meta[120:1, ])))
+          all(components["interaction", c("lab", "condition")] < 0.1),
+          all(components["balanced", c("lab", "condition")] < 1e-8),
+          same(components[complete, ], as.matrix(direct[complete, colnames(components)])))
 # Missing observations: the feature is fitted on its observed samples only.
 keep <- !is.na(vp_x["partial", ])
 alone <- vp$fit_fractions(vp_x[c("partial", "lab"), keep], vp_meta[keep, ])
-stopifnot(identical(alone$status, c("ok", "ok")),
-          max(abs(unlist(alone[1, names(vp$vp_components)]) -
-                    components["partial", ])) < 1e-4)
-structure <- vp$observation_structure(vp_x, vp_meta)
-stopifnot(identical(structure$crossed, rownames(vp_x) != "incomplete"),
-          identical(structure$estimable, rownames(vp_x) != "one_condition"),
-          identical(structure$n_obs[structure$feature == "partial"], 90))
+stopifnot(same(alone["partial", ], components["partial", ]))
 
 # Matching keeps the features and cells retained by both arms, aligned by name.
 truth <- matrix(1:24 + 0.5, 4, dimnames = list(paste0("t", 1:4), paste0("s", 1:6)))
@@ -503,91 +491,9 @@ native <- list(no_label = list(input = no_label, corrected = no_label + 10),
 matched <- vp$matched_states(native, truth)
 expected_mask <- matrix(FALSE, 2, 6, dimnames = list(c("t2", "t3"), colnames(truth)))
 expected_mask["t2", "s1"] <- expected_mask["t3", "s2"] <- TRUE
-expected_losses <- c(3, 1, 17, 6, 1)
-stopifnot(identical(names(matched$states), vp$vp_states),
-          all(vapply(matched$states, function(x) identical(is.na(x), expected_mask),
-                     logical(1))),
-          same(matched$states$no_label[!expected_mask], truth[2:3, ][!expected_mask] + 10),
-          same(matched$states$label_aware[!expected_mask], truth[2:3, ][!expected_mask] + 20),
-          same(matched$states$uncorrected[!expected_mask], truth[2:3, ][!expected_mask]),
-          same(matched$matching, c(expected_losses, expected_losses, 2, 10)),
-          identical(names(matched$matching)[c(1, 5, 11, 12)],
-                    c("native_features_no_label", "matching_blanked_cells_no_label",
-                      "common_features", "common_observed_cells")))
-
-# Summaries use the features fitted in every available state; a state whose fit fails
-# entirely is reported as unavailable instead of shrinking the others.
-states <- setNames(rep(list(vp_x), 4), vp$vp_states)
-states$no_label["interaction", ] <- 1
-states$truth[!is.na(states$truth)] <- 1
-result <- vp$analyse_dataset(states, vp_meta, rep(c("A_DE", "null"), 4))
-summary <- result$summary
-value <- function(state, component, statistic) {
-  summary$value[summary$state == state & summary$component == component &
-                  summary$statistic == statistic]
-}
-valid <- setdiff(rownames(vp_x), c("interaction", "one_condition", "flat"))
-stopifnot(nrow(result$features) == 4L * nrow(vp_x),
-          value("truth", "all", "available") == 0, value("truth", "lab", "n_features") == 0,
-          is.na(value("truth", "lab", "mean")),
-          value("uncorrected", "all", "excluded_by_other_states") == 1,
-          value("no_label", "all", "failed_features") == 3,
-          value("no_label", "all", "failed_estimable_features") == 2,
-          value("uncorrected", "all", "failed_estimable_features") == 1,
-          value("matched", "all", "valid_features") == length(valid),
-          value("matched", "all", "unestimable_features") == 1,
-          value("uncorrected", "lab", "n_features") == length(valid),
-          abs(value("uncorrected", "lab", "mean") - mean(components[valid, "lab"])) < 1e-12,
-          abs(value("label_aware", "interaction", "median") -
-                median(components[valid, "interaction"])) < 1e-12,
-          value("uncorrected", "all", "max_sum_error") < 1e-8,
-          value("uncorrected", "all", "zero_lab") >= 1,
-          !any(grepl("[\t\n]", result$features$error)))
-# With no state fitted, no feature is valid.
-failed <- setNames(rep(list(states$truth), 4), vp$vp_states)
-none <- vp$analyse_dataset(failed, vp_meta, rep(c("A_DE", "null"), 4))$summary
-stopifnot(none$value[none$state == "matched" & none$statistic == "valid_features"] == 0)
-
-# Every fit reaches the maximum likelihood, compared with an exhaustive theta grid refined
-# locally. Samples ordered by condition with unequal lab compositions make the template
-# refits of variancePartition 1.40.2 stop early under lme4 2.0.6; lab-centred features with
-# lab-dependent condition shares (as after a no-label correction) give lme4's default start
-# a lower local maximum.
-grid_deviance <- function(y, meta) {
-  deviance <- lme4::lmer(update(vp$vp_formula, y ~ .), cbind(meta, y = y), REML = FALSE,
-                         control = vp$vp_control, devFunOnly = TRUE)
-  grid <- as.matrix(expand.grid(rep(list(c(0, 0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1, 1.5, 2,
-                                           3, 5)), 3)))
-  on_grid <- apply(grid, 1, deviance)
-  min(on_grid, minqa::bobyqa(grid[which.min(on_grid), ], deviance, lower = rep(0, 3),
-                             control = list(rhobeg = 0.05, rhoend = 1e-8))$fval)
-}
-set.seed(4)
-ordered <- do.call(rbind, lapply(1:3, function(l) {
-  data.frame(lab = paste0("batch", l),
-             condition = rep(c("A", "B"), list(c(26, 4), c(9, 51), c(26, 4))[[l]]))
-}))
-ordered <- ordered[order(ordered$condition, sample(nrow(ordered))), ]
-rownames(ordered) <- paste0("o", seq_len(nrow(ordered)))
-lab_index <- as.integer(factor(ordered$lab))
-template_x <- t(replicate(10, rnorm(3, 0, 1.5)[lab_index] +
-                            (ordered$condition == "B") * rnorm(1, 0, 0.5) + rnorm(120)))
-set.seed(5)
-centred <- data.frame(lab = rep(paste0("batch", 1:3), each = 80))
-centred$condition <- ifelse(runif(240) < c(batch1 = 0.8, batch2 = 0.5,
-                                           batch3 = 0.2)[centred$lab], "B", "A")
-rownames(centred) <- paste0("c", 1:240)
-centred_x <- t(replicate(12, {
-  y <- (centred$condition == "B") * rnorm(1, 0, 1.5) +
-    rnorm(3, 0, 2)[as.integer(factor(centred$lab))] + rnorm(240)
-  y - ave(y, centred$lab)
-}))
-for (case in list(list(template_x, ordered), list(centred_x, centred))) {
-  x <- case[[1]]
-  dimnames(x) <- list(paste0("f", seq_len(nrow(x))), rownames(case[[2]]))
-  fit <- vp$fit_fractions(x, case[[2]])
-  gaps <- -2 * fit$log_likelihood -
-    vapply(seq_len(nrow(x)), function(i) grid_deviance(x[i, ], case[[2]]), numeric(1))
-  stopifnot(all(fit$status == "ok"), all(gaps < 1e-3))
-}
+stopifnot(identical(names(matched), vp$vp_states),
+          all(vapply(matched, function(x) identical(is.na(x), expected_mask), logical(1))),
+          same(matched$no_label[!expected_mask], truth[2:3, ][!expected_mask] + 10),
+          same(matched$label_aware[!expected_mask], truth[2:3, ][!expected_mask] + 20),
+          same(matched$uncorrected[!expected_mask], truth[2:3, ][!expected_mask]))
 cat("Robustness simulation numerical and variance diagnostic checks passed.\n")

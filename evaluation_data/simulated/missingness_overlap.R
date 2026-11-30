@@ -13,7 +13,7 @@ campaign_source_md5 <- unname(tools::md5sum(campaign_script))
 
 campaign <- list(seed = 20261110L, roots = 10L, clients = 5L, samples = 600L,
                  features = 6000L, targets = c(0, 0.1, 0.3, 0.5),
-                 panels = c("full", "overlap"), tolerance = 1e-8,
+                 panel = "overlap", tolerance = 1e-8,
                  # Detection probability (Li & Smyth 2023): logit P = b0_lab + b1 * y with
                  # b1 times the median within-feature SD of the InvGamma(2, 3) variances
                  # equal to 0.5; lab missing shares are 0.6-1.4 times the target.
@@ -33,7 +33,7 @@ campaign_options <- function(args) {
   values <- args[seq_along(args) %% 2L == 0L]
   if (length(args) %% 2L || any(!flags %in% c("--roots", "--out")) ||
       anyDuplicated(flags) || any(!nzchar(args)) || any(startsWith(values, "--"))) {
-    stop("Use --roots 1 or --roots 1,2,...,10 and --out DIR; one process per directory.")
+    stop("Use --roots 1 or --roots 1,2,...,10 and --out DIR.")
   }
   option <- function(flag, default) {
     i <- match(flag, flags)
@@ -136,8 +136,8 @@ make_root <- function(root) {
                         offset)
 }
 
-# One uniform draw per cell gives identical masks for shared cells in both panels and
-# nested masks across levels. Each lab's intercept sets its expected missing share over
+# One uniform draw per cell gives nested masks across levels. Each lab's intercept
+# sets its expected missing share over
 # all its cells; designed absence ignores intensity, so the within-panel share is the same
 # in expectation. The intercepts are those of the generated root before its change.
 lab_intercepts <- function(observed, meta, target) {
@@ -164,11 +164,13 @@ mask_root <- function(d, target) {
   x
 }
 
-panel_data <- function(masked, d, panel) {
-  stopifnot(panel %in% campaign$panels)
-  if (panel == "full") return(masked)
+panel_data <- function(masked, d) {
   for (lab in colnames(d$panel)) masked[!d$panel[, lab], d$meta$lab == lab] <- NA
   masked
+}
+
+measurement_panel <- function(d, target) {
+  list(values = panel_data(mask_root(d, target), d), present = d$panel)
 }
 
 # The keep route is the no-label correction's own filter, from observation counts only,
@@ -197,7 +199,8 @@ downstream_panel <- function(x, meta) {
 
 downstream_eligibility_counts <- function(table, roles) {
   stopifnot(nrow(table) == length(roles))
-  do.call(rbind, lapply(c("all", sort(unique(roles))), function(role) {
+  reported_roles <- sort(setdiff(unique(roles), "latent"))
+  do.call(rbind, lapply(c("all", reported_roles), function(role) {
     rows <- if (role == "all") rep(TRUE, length(roles)) else roles == role
     data.frame(role, total_features = sum(rows),
       rf_features = sum(table$matched_retained[rows]),
@@ -207,8 +210,7 @@ downstream_eligibility_counts <- function(table, roles) {
   }))
 }
 
-downstream_inputs <- function(d, target, panel) {
-  x <- panel_data(mask_root(d, target), d, panel)
+downstream_inputs <- function(d, target, x = panel_data(mask_root(d, target), d)) {
   matched <- downstream_panel(x, d$meta)
   if (!nrow(matched$input)) stop("No matched features for downstream learning")
   if (!any(matched$table$impute_retained)) stop("No features for the impute route")
@@ -329,14 +331,12 @@ score_metrics <- function(x, truth, meta, role) {
   }
   b <- meta$condition == "B"
   c(values, condition_contrast_missing = sum(!contrast_valid(b, !b) &
-                                             role %in% c("A_DE", "B_DE")),
-    latent_contrast_missing = sum(!contrast_valid(b & meta$latent, b & !meta$latent) &
-                                  role == "latent"))
+                                             role %in% c("A_DE", "B_DE")))
 }
 
 # Achieved missing shares of each lab within its designed panel and over all features.
 missingness_rates <- function(x, d, panel, target) {
-  present <- if (panel == "full") d$panel | TRUE else d$panel
+  present <- d$panel
   do.call(rbind, lapply(colnames(present), function(lab) {
     cols <- d$meta$lab == lab
     data.frame(root = d$root, panel, target, lab, panel_features = sum(present[, lab]),
@@ -347,6 +347,7 @@ missingness_rates <- function(x, d, panel, target) {
 }
 
 evaluate_root <- function(d) {
+  panel <- campaign$panel
   metrics <- eligibility <- missingness <- status <- learner_eligibility <- list()
   add <- function(panel, target, arm, presence, stage, values) {
     metrics[[length(metrics) + 1L]] <<- data.frame(root = d$root, panel, target, arm,
@@ -354,92 +355,90 @@ evaluate_root <- function(d) {
                    value = as.numeric(values))
   }
   for (target in campaign$targets) {
-    masked <- mask_root(d, target)
-    for (panel in campaign$panels) {
-      x <- panel_data(masked, d, panel)
-      learner_eligibility[[length(learner_eligibility) + 1L]] <-
-        cbind(root = d$root, panel, target,
-              downstream_eligibility_counts(downstream_panel(x, d$meta)$table, d$role))
-      designed <- if (panel == "full") rep(5L, nrow(x)) else rowSums(d$panel)
-      missingness[[length(missingness) + 1L]] <- missingness_rates(x, d, panel, target)
-      fits <- list()
-      for (arm in shared$arms) {
-        started <- Sys.time()
-        audit <- eligibility_audit(x, d$meta, arm, designed)
-        audit$table$role <- d$role
-        eligibility[[length(eligibility) + 1L]] <- cbind(root = d$root, panel, target,
-                                                        arm, audit$table)
-        input <- audit$input
-        groups <- list(condition = c("A_DE", "B_DE"), latent = "latent", null = "null")
-        add(panel, target, arm, "all", "eta2_obs", unlist(lapply(names(groups), function(g) {
-          v <- audit$table$eta2_obs[d$role %in% groups[[g]] & is.finite(audit$table$eta2_obs)]
-          setNames(c(median(v), quantile(v, 0.9, names = FALSE), if (length(v)) max(v) else NA),
-                   paste0(c("median_", "p90_", "max_"), g))
-        })))
-        for (p in c("all", as.character(1:5))) {
-          rows <- if (p == "all") rep(TRUE, nrow(x)) else designed == as.integer(p)
-          a <- audit$table[rows, ]
-          add(panel, target, arm, p, "eligibility", c(total_features = nrow(a),
-              retained_features = sum(a$retained),
-              retained_fraction = if (nrow(a)) mean(a$retained) else NA_real_,
-              designed_panel_losses = sum(a$reason == "designed_panel_loss"),
-              additional_exclusions = sum(a$reason == "additional_exclusion"),
-              blanked_cells = sum(a$blanked_cells), rank_failures = sum(a$rank_failure)))
-        }
-        fit <- tryCatch({
-          if (!nrow(input)) stop("No eligible features")
-          if (any(audit$table$rank_failure)) stop("Rank failure in eligible feature model")
-          central <- shared$correct_central(x, d$meta, arm)
-          stopifnot(identical(central$input, input))
-          federated <- shared$correct_fedrbe(x, d$meta, arm)
-          stopifnot(setequal(rownames(federated), rownames(input)),
-                    setequal(colnames(federated), colnames(input)))
-          federated <- federated[rownames(input), colnames(input), drop = FALSE]
-          stopifnot(identical(is.na(federated), is.na(input)),
-                    identical(is.na(central$corrected), is.na(input)))
-          list(central = central$corrected, fedrbe = federated)
-        }, error = identity)
-        failed <- inherits(fit, "error")
-        detail <- if (failed) conditionMessage(fit) else ""
-        if (!failed) fits[[arm]] <- list(input = input, corrected = fit$fedrbe)
-        idx <- match(rownames(input), rownames(d$truth))
-        for (p in c("all", "3", "4", "5")) {
-          rows <- if (p == "all") seq_along(idx) else which(designed[idx] == as.integer(p))
-          ref <- d$truth[idx[rows], , drop = FALSE]
-          observed <- input[rows, , drop = FALSE]
-          roles <- d$role[idx[rows]]
-          masked_truth <- ref
-          masked_truth[is.na(observed)] <- NA
-          add(panel, target, arm, p, "before", score_metrics(observed, ref, d$meta, roles))
-          add(panel, target, arm, p, "observed_truth",
-              shared$contrast_recovery(masked_truth, ref, d$meta, roles))
-          for (method in c("central", "fedrbe")) {
-            after <- if (failed) observed * NA_real_ else fit[[method]][rows, , drop = FALSE]
-            add(panel, target, arm, p, method, score_metrics(after, ref, d$meta, roles))
-            add(panel, target, arm, p, paste0(method, "_vs_complete"),
-                shared$contrast_recovery(after, ref, d$meta, roles))
-          }
-          difference <- if (failed || !length(rows)) c(mean_diff = NA_real_, max_diff = NA_real_)
-                        else shared$calculated_differences(fit$central[rows, , drop = FALSE],
-                                                           fit$fedrbe[rows, , drop = FALSE])
-          add(panel, target, arm, p, "agreement", difference)
-        }
-        max_diff <- if (failed) NA_real_ else max(abs(fit$central - fit$fedrbe), na.rm = TRUE)
-        success <- !failed && is.finite(max_diff) && max_diff <= campaign$tolerance
-        if (!failed && !success) detail <- "Numerical agreement exceeds tolerance"
-        status[[length(status) + 1L]] <- data.frame(root = d$root, panel, target, arm,
-          status = if (success) "ok" else "failed", detail, max_diff,
-          retained = nrow(input), rank_failures = sum(audit$table$rank_failure),
-          seconds = as.numeric(difftime(Sys.time(), started, units = "secs")))
-        cat(sprintf("root %d %s target %.0f%% %s: %s, %d retained, %.1fs\n",
-                    d$root, panel, 100 * target, arm, tail(status, 1)[[1]]$status,
-                    nrow(input), tail(status, 1)[[1]]$seconds))
+    measurements <- measurement_panel(d, target)
+    x <- measurements$values
+    learner_eligibility[[length(learner_eligibility) + 1L]] <-
+      cbind(root = d$root, panel, target,
+            downstream_eligibility_counts(downstream_panel(x, d$meta)$table, d$role))
+    designed <- rowSums(measurements$present)
+    missingness[[length(missingness) + 1L]] <- missingness_rates(x, d, panel, target)
+    fits <- list()
+    for (arm in shared$arms) {
+      started <- Sys.time()
+      audit <- eligibility_audit(x, d$meta, arm, designed)
+      audit$table$role <- d$role
+      eligibility[[length(eligibility) + 1L]] <- cbind(root = d$root, panel, target,
+                                                      arm, audit$table)
+      input <- audit$input
+      groups <- list(condition = c("A_DE", "B_DE"), null = "null")
+      add(panel, target, arm, "all", "eta2_obs", unlist(lapply(names(groups), function(g) {
+        v <- audit$table$eta2_obs[d$role %in% groups[[g]] & is.finite(audit$table$eta2_obs)]
+        setNames(c(median(v), quantile(v, 0.9, names = FALSE), if (length(v)) max(v) else NA),
+                 paste0(c("median_", "p90_", "max_"), g))
+      })))
+      for (p in c("all", as.character(1:5))) {
+        rows <- if (p == "all") rep(TRUE, nrow(x)) else designed == as.integer(p)
+        a <- audit$table[rows, ]
+        add(panel, target, arm, p, "eligibility", c(total_features = nrow(a),
+            retained_features = sum(a$retained),
+            retained_fraction = if (nrow(a)) mean(a$retained) else NA_real_,
+            designed_panel_losses = sum(a$reason == "designed_panel_loss"),
+            additional_exclusions = sum(a$reason == "additional_exclusion"),
+            blanked_cells = sum(a$blanked_cells), rank_failures = sum(a$rank_failure)))
       }
-      add(panel, target, "without_condition", "all", "eta2_identity",
-          if (length(fits) == 2L) {
-            eta2_identity(fits$without_condition, fits$with_condition, d$meta)
-          } else c(features = 0, max_deviation = NA_real_))
+      fit <- tryCatch({
+        if (!nrow(input)) stop("No eligible features")
+        if (any(audit$table$rank_failure)) stop("Rank failure in eligible feature model")
+        central <- shared$correct_central(x, d$meta, arm)
+        stopifnot(identical(central$input, input))
+        federated <- shared$correct_fedrbe(x, d$meta, arm)
+        stopifnot(setequal(rownames(federated), rownames(input)),
+                  setequal(colnames(federated), colnames(input)))
+        federated <- federated[rownames(input), colnames(input), drop = FALSE]
+        stopifnot(identical(is.na(federated), is.na(input)),
+                  identical(is.na(central$corrected), is.na(input)))
+        list(central = central$corrected, fedrbe = federated)
+      }, error = identity)
+      failed <- inherits(fit, "error")
+      detail <- if (failed) conditionMessage(fit) else ""
+      if (!failed) fits[[arm]] <- list(input = input, corrected = fit$fedrbe)
+      idx <- match(rownames(input), rownames(d$truth))
+      for (p in c("all", "3", "4", "5")) {
+        rows <- if (p == "all") seq_along(idx) else which(designed[idx] == as.integer(p))
+        ref <- d$truth[idx[rows], , drop = FALSE]
+        observed <- input[rows, , drop = FALSE]
+        roles <- d$role[idx[rows]]
+        masked_truth <- ref
+        masked_truth[is.na(observed)] <- NA
+        add(panel, target, arm, p, "before", score_metrics(observed, ref, d$meta, roles))
+        add(panel, target, arm, p, "observed_truth",
+            shared$contrast_recovery(masked_truth, ref, d$meta, roles))
+        for (method in c("central", "fedrbe")) {
+          after <- if (failed) observed * NA_real_ else fit[[method]][rows, , drop = FALSE]
+          add(panel, target, arm, p, method, score_metrics(after, ref, d$meta, roles))
+          add(panel, target, arm, p, paste0(method, "_vs_complete"),
+              shared$contrast_recovery(after, ref, d$meta, roles))
+        }
+        difference <- if (failed || !length(rows)) c(mean_diff = NA_real_, max_diff = NA_real_)
+                      else shared$calculated_differences(fit$central[rows, , drop = FALSE],
+                                                         fit$fedrbe[rows, , drop = FALSE])
+        add(panel, target, arm, p, "agreement", difference)
+      }
+      max_diff <- if (failed) NA_real_ else max(abs(fit$central - fit$fedrbe), na.rm = TRUE)
+      success <- !failed && is.finite(max_diff) && max_diff <= campaign$tolerance
+      if (!failed && !success) detail <- "Numerical agreement exceeds tolerance"
+      status[[length(status) + 1L]] <- data.frame(root = d$root, panel, target, arm,
+        status = if (success) "ok" else "failed", detail, max_diff,
+        retained = nrow(input), rank_failures = sum(audit$table$rank_failure),
+        seconds = as.numeric(difftime(Sys.time(), started, units = "secs")))
+      cat(sprintf("root %d %s target %.0f%% %s: %s, %d retained, %.1fs\n",
+                  d$root, panel, 100 * target, arm, tail(status, 1)[[1]]$status,
+                  nrow(input), tail(status, 1)[[1]]$seconds))
     }
+    add(panel, target, "without_condition", "all", "eta2_identity",
+        if (length(fits) == 2L) {
+          eta2_identity(fits$without_condition, fits$with_condition, d$meta)
+        } else c(features = 0, max_deviation = NA_real_))
   }
   list(metrics = do.call(rbind, metrics), eligibility = do.call(rbind, eligibility),
        missingness = do.call(rbind, missingness), status = do.call(rbind, status),
@@ -448,7 +447,7 @@ evaluate_root <- function(d) {
 
 campaign_fingerprint <- function() {
   # Dependency hashes come from the shared simulation driver.
-  c(capture.output(dput(campaign)),
+  c(paste("panel", campaign$panel), capture.output(dput(campaign)),
     paste("md5", basename(campaign_script), campaign_source_md5),
     grep("^md5 ", shared$fingerprint(), value = TRUE),
     paste("R", getRversion()), paste("limma", packageVersion("limma")))

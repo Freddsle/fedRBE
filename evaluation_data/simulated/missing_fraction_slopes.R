@@ -35,28 +35,26 @@ slopes_by_missing_fraction <- function(fits, d, present = NULL) {
     rows <- g == "all" | group == g
     slope <- function(x) {
       shared$contrast_recovery(x[rows, , drop = FALSE], truth[rows, , drop = FALSE], d$meta,
-                               role[rows])[c("attenuation_condition", "attenuation_latent")]
+                               role[rows])[["attenuation_condition"]]
     }
-    data.frame(missing_percent = g, contrast = c("condition", "latent"),
-               features = c(sum(role[rows] %in% c("A_DE", "B_DE")), sum(role[rows] == "latent")),
+    data.frame(missing_percent = g, contrast = "condition",
+               features = sum(role[rows] %in% c("A_DE", "B_DE")),
                masked_truth = slope(masked), corrected = slope(corrected))
   }))
 }
 
 # Five-client informative design: the nonzero missingness levels of a root share its
-# cohort and nest their masks, so their features are pooled within the root and panel.
+# cohort and nest their masks, so their features are pooled within the root.
 five_client <- function(root) {
   d <- campaign$make_root(root)
   targets <- campaign$campaign$targets[campaign$campaign$targets > 0]
-  masked <- lapply(targets, function(target) campaign$mask_root(d, target))
-  do.call(rbind, lapply(campaign$campaign$panels, function(panel) {
-    do.call(rbind, lapply(shared$arms, function(arm) {
-      fits <- lapply(masked, function(x) {
-        shared$correct_both(campaign$panel_data(x, d, panel), d$meta, arm)
-      })
-      cbind(design = paste0("five_client_", panel), dataset = root, arm,
-            slopes_by_missing_fraction(fits, d, if (panel == "overlap") d$panel))
-    }))
+  inputs <- lapply(targets, function(target) {
+    campaign$panel_data(campaign$mask_root(d, target), d)
+  })
+  do.call(rbind, lapply(shared$arms, function(arm) {
+    fits <- lapply(inputs, function(x) shared$correct_both(x, d$meta, arm))
+    cbind(design = "five_client_overlap", dataset = root, arm,
+          slopes_by_missing_fraction(fits, d, d$panel))
   }))
 }
 

@@ -5,15 +5,17 @@ For experiment design and reruns, see the [simulation protocol](../README.md).
 
 | Analysis | Saved results |
 | --- | --- |
-| Three-client biological recovery | [Summary](../robustness/summary.tsv), [fedRBE–limma agreement](../robustness/equivalence.tsv) |
+| Three-client biological recovery | [Summary](../robustness/summary.tsv), [run-level metrics](../robustness/run_metrics.tsv.gz), [fedRBE–limma agreement](../robustness/equivalence.tsv) |
+| Three-client variance partitioning | [Lab and condition fractions of the A and B features](variance_fractions.tsv.gz) |
 | Five-client missingness and overlap | [Feature retention, recovery, and random forests](missingness_overlap/README.md) |
+| Downstream learning under sample imbalance | [Random forests and k-means](imbalance_downstream/README.md) |
 | Downstream learning under confounding | [Random forests and k-means](confounding_downstream/README.md) |
 | Sample-size scaling | [fedRBE–limma summary across four sample sizes](../sample_size_scaling/summary.tsv) |
-| Contrast slopes by missing fraction | [Masked-truth and corrected slopes for both five-client panels](missing_fraction_slopes.tsv) |
+| Contrast slopes by missing fraction | [Masked-truth and corrected slopes for the partially overlapping five-client panels](missing_fraction_slopes.tsv) |
 
 ## Sample-level predictions
 
-Each learner folder has a Git LFS archive, `predictions.zip`. To inspect it,
+The confounding and missingness folders each have a Git LFS archive, `predictions.zip`. To inspect it,
 extract it from the repository root. Git ignores the extracted `predictions/` directory.
 
 ```bash

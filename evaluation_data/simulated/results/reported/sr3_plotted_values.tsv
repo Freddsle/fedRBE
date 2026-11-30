@@ -23,30 +23,6 @@ SR3	b	overlap_0	Impute	feature_count	mean	30
 SR3	b	overlap_10	Impute	feature_count	mean	28.5
 SR3	b	overlap_30	Impute	feature_count	mean	23.6
 SR3	b	overlap_50	Impute	feature_count	mean	14.5
-SR3	a	full_0	Keep	feature_count	mean	6000
-SR3	a	full_10	Keep	feature_count	mean	5865.7
-SR3	a	full_30	Keep	feature_count	mean	5304.2
-SR3	a	full_50	Keep	feature_count	mean	4412.2
-SR3	a	full_0	Drop	feature_count	mean	6000
-SR3	a	full_10	Drop	feature_count	mean	2651.4
-SR3	a	full_30	Drop	feature_count	mean	956
-SR3	a	full_50	Drop	feature_count	mean	270.7
-SR3	a	full_0	Impute	feature_count	mean	6000
-SR3	a	full_10	Impute	feature_count	mean	5764.5
-SR3	a	full_30	Impute	feature_count	mean	4790.1
-SR3	a	full_50	Impute	feature_count	mean	3139.8
-SR3	b	full_0	Keep	feature_count	mean	100
-SR3	b	full_10	Keep	feature_count	mean	97.2
-SR3	b	full_30	Keep	feature_count	mean	89.1
-SR3	b	full_50	Keep	feature_count	mean	72
-SR3	b	full_0	Drop	feature_count	mean	100
-SR3	b	full_10	Drop	feature_count	mean	41.8
-SR3	b	full_30	Drop	feature_count	mean	14
-SR3	b	full_50	Drop	feature_count	mean	4.2
-SR3	b	full_0	Impute	feature_count	mean	100
-SR3	b	full_10	Impute	feature_count	mean	95.3
-SR3	b	full_30	Impute	feature_count	mean	79.7
-SR3	b	full_50	Impute	feature_count	mean	50.4
 SR3	c	overlap_0	3 labs	retained_percent	mean	100.0
 SR3	c	overlap_10	3 labs	retained_percent	mean	96.56666666666666
 SR3	c	overlap_30	3 labs	retained_percent	mean	81.91666666666666

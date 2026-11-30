@@ -17,30 +17,32 @@ parse_options <- function(args) {
   flags <- args[seq_along(args) %% 2L == 1L]
   values <- args[seq_along(args) %% 2L == 0L]
   required <- c("--scenario", "--run", "--out", "--reference")
-  allowed <- c(required, "--analysis", "--target", "--panel", "--inputs", "--dcombat")
+  allowed <- c(required, "--analysis", "--target", "--inputs", "--dcombat")
   if (length(args) %% 2L || anyDuplicated(flags) || !all(required %in% flags) ||
       any(!flags %in% allowed) ||
       any(!nzchar(values)) || any(startsWith(values, "--"))) {
     stop("Use --scenario NAME --run N --out NEW_DIR --reference RETAINED_TSV; ",
-         "missingness also needs --analysis missingness_overlap --target F --panel P --inputs RDS ",
+         "missingness also needs --analysis missingness_overlap --target F --inputs RDS ",
          "and takes --dcombat UPSTREAM_DIR")
   }
   opts <- as.list(setNames(values, sub("^--", "", flags)))
   if (is.null(opts$analysis)) opts$analysis <- "confounding"
   if (!opts$analysis %in% c("confounding", "missingness_overlap")) stop("Invalid --analysis")
-  if (opts$analysis == "confounding" &&
-      !opts$scenario %in% names(simulation$confounded_b_fraction)) {
-    stop("--scenario must be one of: ",
-         paste(names(simulation$confounded_b_fraction), collapse = ", "))
+  confounding <- c(names(simulation$confounded_b_fraction),
+                   "balanced", "mild_imbalanced", "strong_imbalanced")
+  if (opts$analysis == "confounding" && !opts$scenario %in% confounding) {
+    stop("--scenario must be one of: ", paste(confounding, collapse = ", "))
   }
-  extra <- c("--target", "--panel", "--inputs")
+  extra <- c("--target", "--inputs")
   if (opts$analysis == "confounding" && any(c(extra, "--dcombat") %in% flags)) {
     stop("Missingness options require --analysis missingness_overlap")
   }
   if (opts$analysis == "missingness_overlap") {
-    if (!all(extra %in% flags) || !opts$panel %in% c("full", "overlap") ||
-        !opts$target %in% c("0", "0.1", "0.3", "0.5")) stop("Invalid missingness options")
+    if (!all(extra %in% flags) || !opts$target %in% c("0", "0.1", "0.3", "0.5")) {
+      stop("Invalid missingness options")
+    }
     opts$target <- as.numeric(opts$target)
+    opts$panel <- missingness$campaign$panel
     expected <- sprintf("missingness_%s_%02d", opts$panel, as.integer(100 * opts$target))
     if (opts$scenario != expected) stop("--scenario must match missingness panel and target: ", expected)
     if (!file.exists(opts$inputs)) stop("Missing saved root: ", opts$inputs)
@@ -127,7 +129,11 @@ simulation$correct_both <- function(x, meta, arm) {
   }
   corrections[[arm]]
 }
-metrics <- simulation$evaluate_dataset(opts$scenario, opts$run, d)$metrics
+# The saved balanced runs include the abundance-tertile metrics.
+tertiles <- if (opts$scenario == "balanced") {
+  simulation$abundance_tertiles(d$truth, d$meta, d$role)
+}
+metrics <- simulation$evaluate_dataset(opts$scenario, opts$run, d, tertiles = tertiles)$metrics
 comparison <- compare_reference(metrics, opts$reference, opts$scenario, opts$run,
                                 simulation$params$tolerance)
 
@@ -295,10 +301,10 @@ export_missingness <- function(opts) {
   }
   input_sha256 <- strsplit(system2("sha256sum", shQuote(opts$inputs), stdout = TRUE), " +")[[1]][1]
   if (!grepl("^[0-9a-f]{64}$", input_sha256)) stop("Could not hash the saved root")
-  x <- missingness$panel_data(missingness$mask_root(d, opts$target), d, opts$panel)
+  x <- missingness$measurement_panel(d, opts$target)$values
   metrics <- missingness$missingness_rates(x, d, opts$panel, opts$target)
   comparison <- compare_missingness_reference(metrics, opts$reference)
-  exported <- missingness$downstream_inputs(d, opts$target, opts$panel)
+  exported <- missingness$downstream_inputs(d, opts$target, x = x)
   matrices <- exported$matrices
   features <- rownames(matrices$truth)
   eligibility <- exported$eligibility

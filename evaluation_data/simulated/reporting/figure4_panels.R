@@ -6,8 +6,8 @@ truth_label <- "Batch-free truth (median)"
 style <- figure4_scenarios()
 key <- c("scenario", "task", "learner", "lab", "state", "metric")
 
-# Five held-out labs form one LOCO dataset mean; within-lab 70:30 averages the scores of
-# the labs' test samples. Each source score already averages the same five seeds.
+# Five held-out labs form one LOCO dataset mean. A within-lab split has one pooled
+# test score per dataset. Each source score already averages the same five seeds.
 rf_dataset_means <- function(scores, labs) {
   x <- scores[scores$task == "rf" & scores$metric == "MCC" & scores$lab %in% labs, ]
   unit <- c("panel", "target", "run", "task", "learner", "state")
@@ -57,9 +57,10 @@ figure4_panel <- function(row, after, before = "uncorrected", truth = "truth",
                value = unlist(boxes[i, names(statistics)]), row.names = NULL)
   }))
   reference <- row$scores[row$scores$state == truth, ]
-  id <- intersect(c("scenario", "task", "learner", "lab", "run", "panel", "target"), names(item))
+  id <- intersect(c("scenario", "task", "learner", "lab", "test_lab", "run", "panel", "target"),
+                  names(item))
   expected <- item[item$state == after, , drop = FALSE]
-  # SR4 has masked-truth bars only for keep and drop. SR5–SR6 use a keep-fit
+  # S13 has masked-truth bars only for keep and drop. S14–S15 use a keep-fit
   # reference for both complete routes.
   if (truth == "truth" && "route" %in% names(expected)) {
     expected <- expected[expected$route != "impute", ]
@@ -117,7 +118,7 @@ draw_columns <- function(panels) {
     grid::grid.draw(ggplotGrob(panels[[i]]$plot + theme(legend.position = "none")))
     grid::popViewport()
   }
-  # Boxes first and truth last, as in Figure SR2.
+  # Boxes first and truth last, as in Figure S12.
   boxes <- guide_legend(order = 1, override.aes = list(alpha = 1, color = "#333333",
                                                        linewidth = 0.28))
   grid::pushViewport(grid::viewport(layout.pos.row = n + 1L))

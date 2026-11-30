@@ -20,7 +20,8 @@ pixi run --frozen Rscript evaluation_data/simulated/robustness_simulation.R \
 ```
 
 Use `--runs 1` for one dataset per scenario. [Recovery summary](robustness/summary.tsv) ·
-[fedRBE–limma comparisons](robustness/equivalence.tsv)
+[fedRBE–limma comparisons](robustness/equivalence.tsv) ·
+[Run-level metrics](robustness/run_metrics.tsv.gz)
 
 ### Correction and metrics
 
@@ -46,15 +47,15 @@ Use `--samples 600 --runs 1` for a quick check.
 
 ## Five-client missingness and feature overlap
 
-Ten roots cross full and partial panels with 0%, 10%, 30%, and 50% nominal
-abundance-dependent missingness. Each client has balanced classes, and panels and
-missingness levels share draws within each root.
+Ten roots with partially overlapping panels have 0%, 10%, 30%, and 50% nominal
+abundance-dependent missingness. Each client has balanced classes, and missingness
+levels share draws within each root.
 [Results and simulation command](results/missingness_overlap/README.md)
 
 ## Contrast slopes by missing fraction
 
 Compare masked and corrected contrasts with complete truth by missing fraction,
-pooling the 10%, 30%, and 50% levels within each root and panel.
+pooling the 10%, 30%, and 50% levels within each root.
 [Saved slopes](results/missing_fraction_slopes.tsv)
 
 ```bash
@@ -64,8 +65,9 @@ pixi run --frozen Rscript evaluation_data/simulated/missing_fraction_slopes.R \
 
 <a id="confounding-downstream-evaluation"></a>
 
-## Downstream utility under confounding
+## Downstream utility under sample imbalance and confounding
 
+The three sample-imbalance and four confounded designs have ten datasets each.
 Random forests score MCC on leave-one-lab-out and stratified within-lab 70:30
 splits. The driver fits fedRBE for federated learners and limma for central learners
 on training samples. Held-out labs align to the corrected
@@ -74,14 +76,15 @@ coefficients. Label-aware fits use training labels as a covariate.
 
 K-means uses joint correction on all samples and scores adjusted Rand index.
 Joint label-aware correction uses all condition labels.
-[Results and rerun commands](results/confounding_downstream/README.md)
+Results and rerun commands: [sample imbalance](results/imbalance_downstream/README.md) ·
+[confounding](results/confounding_downstream/README.md)
 
 ### Downstream utility with missingness and partial overlap
 
-Random forests use label-free correction on the same two split types. Keep
-requires six observations in each of at least three training labs. Drop uses the
-keep features that are complete in training. Impute requires six observations in
-every training lab and fills missing cells with the sample's lowest observed value.
+Random forests use label-free correction of all samples on the same two split
+types. Keep requires six observations in each of at least three labs. Drop uses the
+complete features. Impute requires six observations in every lab and fills missing
+cells with the sample's lowest observed value.
 [Saved learner results](results/missingness_overlap/README.md#files)
 
 First generate the root inputs with the [simulation command](results/missingness_overlap/README.md#reproduce).
@@ -90,21 +93,34 @@ and `neuroCombat_helpers.R` from commit `45b5a25`. [Distributed-ComBat source](h
 
 ```bash
 pixi run --frozen python evaluation_data/simulated/downstream_simulation.py \
-  --analysis missingness_overlap --rf-protocols loco within_lab_70_30 \
+  --analysis missingness_overlap --rf-protocols loco within_lab_70_30 --correction joint \
   --saved-inputs /tmp/fedrbe_missingness/runs --dcombat /path/to/Distributed-ComBat \
   --runs 1,2,3,4,5,6,7,8,9,10 --learner-seeds 101,211,321,431,541 \
   --reference evaluation_data/simulated/results/missingness_overlap/informative_missingness.tsv \
   --out /tmp/fedrbe_missingness_rf
 ```
 
-For joint correction, add `--correction joint` and use a separate output directory.
+Without `--correction joint`, the driver fits the correction on the training samples of
+each split.
 
 <a id="variance-partitioning"></a>
 
 ## Variance partitioning
 
-On shared features and cells, the interaction model separates lab, condition,
-lab × condition, and residual variance. [Implementation](variance_partition.R)
+For each three-client dataset, a fixed-effect model of lab and condition, fitted with
+variancePartition as for the real data, splits the variance of every A and B feature
+before correction, after no-label and label-aware correction, and in batch-free truth.
+Fits use the features and observed cells shared by both arms.
+[Implementation](variance_partition.R) · [Saved fractions](results/variance_fractions.tsv.gz)
+
+```bash
+pixi run --frozen Rscript evaluation_data/simulated/variance_partition.R \
+  --out /tmp/fedrbe_variance
+```
+
+The full refit regenerates and corrects all 90 datasets, about two hours on one core.
+Use `--runs 1` for one dataset per scenario. Figure S9 is drawn from the saved fractions
+by the [report build](results/reported/README.md#rebuild-the-results).
 
 <a id="notebook-datasets"></a>
 
@@ -114,10 +130,8 @@ The notebooks generate and prepare complete-data examples for the balanced,
 mildly imbalanced, and strongly imbalanced scenarios.
 [Simulation](00_data_simulation.ipynb) · [Preparation and central correction](01_data_prep_and_central_RBE.ipynb)
 
-The diagnostic scripts write single-run PCA plots and 30-run comparisons under
-`evaluation/eval_simulation/`.
+The diagnostic script writes single-run PCA plots to `plots/`.
 
 ```bash
 pixi run --frozen Rscript evaluation/dataset_diagnostics.R simulated
-pixi run --frozen Rscript evaluation/evaluation_simulated_30runs.R
 ```

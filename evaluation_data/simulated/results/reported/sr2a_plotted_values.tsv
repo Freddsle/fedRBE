@@ -1,0 +1,397 @@
+panel	arm	scenario	task	learner	lab	state	metric	statistic	value
+a	label_aware	balanced	kmeans	central	pooled	label_aware	ARI	median	0.70018256139004364513
+a	label_aware	balanced	kmeans	central	pooled	label_aware	ARI	q1	0.60000111299074632143
+a	label_aware	balanced	kmeans	central	pooled	label_aware	ARI	q3	0.80000000000000004441
+a	label_aware	balanced	kmeans	central	pooled	label_aware	ARI	whisker_high	1.00000000000000000000
+a	label_aware	balanced	kmeans	central	pooled	label_aware	ARI	whisker_low	0.40000000000000002220
+a	label_aware	balanced	kmeans	central	pooled	truth	ARI	median	1.00000000000000000000
+a	label_aware	balanced	kmeans	central	pooled	uncorrected	ARI	median	-0.00148616013375439996
+a	label_aware	balanced	kmeans	central	pooled	uncorrected	ARI	q1	-0.00148616013375439996
+a	label_aware	balanced	kmeans	central	pooled	uncorrected	ARI	q3	-0.00126323611369123985
+a	label_aware	balanced	kmeans	central	pooled	uncorrected	ARI	whisker_high	-0.00118892810700351988
+a	label_aware	balanced	kmeans	central	pooled	uncorrected	ARI	whisker_low	-0.00148616013375439996
+a	label_aware	balanced	kmeans	federated	pooled	label_aware	ARI	median	1.00000000000000000000
+a	label_aware	balanced	kmeans	federated	pooled	label_aware	ARI	q1	0.85001725378226566932
+a	label_aware	balanced	kmeans	federated	pooled	label_aware	ARI	q3	1.00000000000000000000
+a	label_aware	balanced	kmeans	federated	pooled	label_aware	ARI	whisker_high	1.00000000000000000000
+a	label_aware	balanced	kmeans	federated	pooled	label_aware	ARI	whisker_low	0.79985119048724051538
+a	label_aware	balanced	kmeans	federated	pooled	truth	ARI	median	1.00000000000000000000
+a	label_aware	balanced	kmeans	federated	pooled	uncorrected	ARI	median	-0.00144312627126370017
+a	label_aware	balanced	kmeans	federated	pooled	uncorrected	ARI	q1	-0.00147873479970690009
+a	label_aware	balanced	kmeans	federated	pooled	uncorrected	ARI	q3	0.03323681523888248612
+a	label_aware	balanced	kmeans	federated	pooled	uncorrected	ARI	whisker_high	0.04477899147804294266
+a	label_aware	balanced	kmeans	federated	pooled	uncorrected	ARI	whisker_low	-0.00147873479970690009
+a	label_aware	mild_imbalanced	kmeans	central	pooled	label_aware	ARI	median	0.90016114856626616714
+a	label_aware	mild_imbalanced	kmeans	central	pooled	label_aware	ARI	q1	0.79997542733948867610
+a	label_aware	mild_imbalanced	kmeans	central	pooled	label_aware	ARI	q3	1.00000000000000000000
+a	label_aware	mild_imbalanced	kmeans	central	pooled	label_aware	ARI	whisker_high	1.00000000000000000000
+a	label_aware	mild_imbalanced	kmeans	central	pooled	label_aware	ARI	whisker_low	0.60011111116057291870
+a	label_aware	mild_imbalanced	kmeans	central	pooled	truth	ARI	median	1.00000000000000000000
+a	label_aware	mild_imbalanced	kmeans	central	pooled	uncorrected	ARI	median	0.00837281902790855057
+a	label_aware	mild_imbalanced	kmeans	central	pooled	uncorrected	ARI	q1	0.00708082057225186898
+a	label_aware	mild_imbalanced	kmeans	central	pooled	uncorrected	ARI	q3	0.00837963603965869927
+a	label_aware	mild_imbalanced	kmeans	central	pooled	uncorrected	ARI	whisker_high	0.00837963603965869927
+a	label_aware	mild_imbalanced	kmeans	central	pooled	uncorrected	ARI	whisker_low	0.00665242675761635888
+a	label_aware	mild_imbalanced	kmeans	federated	pooled	label_aware	ARI	median	1.00000000000000000000
+a	label_aware	mild_imbalanced	kmeans	federated	pooled	label_aware	ARI	q1	1.00000000000000000000
+a	label_aware	mild_imbalanced	kmeans	federated	pooled	label_aware	ARI	q3	1.00000000000000000000
+a	label_aware	mild_imbalanced	kmeans	federated	pooled	label_aware	ARI	whisker_high	1.00000000000000000000
+a	label_aware	mild_imbalanced	kmeans	federated	pooled	label_aware	ARI	whisker_low	1.00000000000000000000
+a	label_aware	mild_imbalanced	kmeans	federated	pooled	truth	ARI	median	1.00000000000000000000
+a	label_aware	mild_imbalanced	kmeans	federated	pooled	uncorrected	ARI	median	0.00788296045020205061
+a	label_aware	mild_imbalanced	kmeans	federated	pooled	uncorrected	ARI	q1	0.00754509086337667046
+a	label_aware	mild_imbalanced	kmeans	federated	pooled	uncorrected	ARI	q3	0.00900924565875577989
+a	label_aware	mild_imbalanced	kmeans	federated	pooled	uncorrected	ARI	whisker_high	0.00907602146163445991
+a	label_aware	mild_imbalanced	kmeans	federated	pooled	uncorrected	ARI	whisker_low	0.00747763659485504040
+a	label_aware	strong_imbalanced	kmeans	central	pooled	label_aware	ARI	median	0.90025611045121434195
+a	label_aware	strong_imbalanced	kmeans	central	pooled	label_aware	ARI	q1	0.60017949989032082225
+a	label_aware	strong_imbalanced	kmeans	central	pooled	label_aware	ARI	q3	1.00000000000000000000
+a	label_aware	strong_imbalanced	kmeans	central	pooled	label_aware	ARI	whisker_high	1.00000000000000000000
+a	label_aware	strong_imbalanced	kmeans	central	pooled	label_aware	ARI	whisker_low	0.00506150477247761972
+a	label_aware	strong_imbalanced	kmeans	central	pooled	truth	ARI	median	1.00000000000000000000
+a	label_aware	strong_imbalanced	kmeans	central	pooled	uncorrected	ARI	median	0.21240152752101687517
+a	label_aware	strong_imbalanced	kmeans	central	pooled	uncorrected	ARI	q1	0.01550190940127109916
+a	label_aware	strong_imbalanced	kmeans	central	pooled	uncorrected	ARI	q3	0.40495110946345053149
+a	label_aware	strong_imbalanced	kmeans	central	pooled	uncorrected	ARI	whisker_high	0.51368129466920120496
+a	label_aware	strong_imbalanced	kmeans	central	pooled	uncorrected	ARI	whisker_low	0.00083182876002332005
+a	label_aware	strong_imbalanced	kmeans	federated	pooled	label_aware	ARI	median	1.00000000000000000000
+a	label_aware	strong_imbalanced	kmeans	federated	pooled	label_aware	ARI	q1	0.99108658398265370160
+a	label_aware	strong_imbalanced	kmeans	federated	pooled	label_aware	ARI	q3	1.00000000000000000000
+a	label_aware	strong_imbalanced	kmeans	federated	pooled	label_aware	ARI	whisker_high	1.00000000000000000000
+a	label_aware	strong_imbalanced	kmeans	federated	pooled	label_aware	ARI	whisker_low	0.98811544531020500948
+a	label_aware	strong_imbalanced	kmeans	federated	pooled	truth	ARI	median	1.00000000000000000000
+a	label_aware	strong_imbalanced	kmeans	federated	pooled	uncorrected	ARI	median	0.01500431099153934009
+a	label_aware	strong_imbalanced	kmeans	federated	pooled	uncorrected	ARI	q1	0.01404774070911586799
+a	label_aware	strong_imbalanced	kmeans	federated	pooled	uncorrected	ARI	q3	0.01697134283990311618
+a	label_aware	strong_imbalanced	kmeans	federated	pooled	uncorrected	ARI	whisker_high	0.01741145498862377988
+a	label_aware	strong_imbalanced	kmeans	federated	pooled	uncorrected	ARI	whisker_low	0.01394444908237530215
+a	no_label	balanced	kmeans	central	pooled	no_label	ARI	median	0.70018256139004364513
+a	no_label	balanced	kmeans	central	pooled	no_label	ARI	q1	0.60000111299074632143
+a	no_label	balanced	kmeans	central	pooled	no_label	ARI	q3	0.80000000000000004441
+a	no_label	balanced	kmeans	central	pooled	no_label	ARI	whisker_high	1.00000000000000000000
+a	no_label	balanced	kmeans	central	pooled	no_label	ARI	whisker_low	0.40000000000000002220
+a	no_label	balanced	kmeans	central	pooled	truth	ARI	median	1.00000000000000000000
+a	no_label	balanced	kmeans	central	pooled	uncorrected	ARI	median	-0.00148616013375439996
+a	no_label	balanced	kmeans	central	pooled	uncorrected	ARI	q1	-0.00148616013375439996
+a	no_label	balanced	kmeans	central	pooled	uncorrected	ARI	q3	-0.00126323611369123985
+a	no_label	balanced	kmeans	central	pooled	uncorrected	ARI	whisker_high	-0.00118892810700351988
+a	no_label	balanced	kmeans	central	pooled	uncorrected	ARI	whisker_low	-0.00148616013375439996
+a	no_label	balanced	kmeans	federated	pooled	no_label	ARI	median	1.00000000000000000000
+a	no_label	balanced	kmeans	federated	pooled	no_label	ARI	q1	0.85001725378226566932
+a	no_label	balanced	kmeans	federated	pooled	no_label	ARI	q3	1.00000000000000000000
+a	no_label	balanced	kmeans	federated	pooled	no_label	ARI	whisker_high	1.00000000000000000000
+a	no_label	balanced	kmeans	federated	pooled	no_label	ARI	whisker_low	0.79985119048724051538
+a	no_label	balanced	kmeans	federated	pooled	truth	ARI	median	1.00000000000000000000
+a	no_label	balanced	kmeans	federated	pooled	uncorrected	ARI	median	-0.00144312627126370017
+a	no_label	balanced	kmeans	federated	pooled	uncorrected	ARI	q1	-0.00147873479970690009
+a	no_label	balanced	kmeans	federated	pooled	uncorrected	ARI	q3	0.03323681523888248612
+a	no_label	balanced	kmeans	federated	pooled	uncorrected	ARI	whisker_high	0.04477899147804294266
+a	no_label	balanced	kmeans	federated	pooled	uncorrected	ARI	whisker_low	-0.00147873479970690009
+a	no_label	mild_imbalanced	kmeans	central	pooled	no_label	ARI	median	0.80005555558028651486
+a	no_label	mild_imbalanced	kmeans	central	pooled	no_label	ARI	q1	0.65001646101448495862
+a	no_label	mild_imbalanced	kmeans	central	pooled	no_label	ARI	q3	0.95010002808909033156
+a	no_label	mild_imbalanced	kmeans	central	pooled	no_label	ARI	whisker_high	1.00000000000000000000
+a	no_label	mild_imbalanced	kmeans	central	pooled	no_label	ARI	whisker_low	0.40016666674085943356
+a	no_label	mild_imbalanced	kmeans	central	pooled	truth	ARI	median	1.00000000000000000000
+a	no_label	mild_imbalanced	kmeans	central	pooled	uncorrected	ARI	median	0.00837281902790855057
+a	no_label	mild_imbalanced	kmeans	central	pooled	uncorrected	ARI	q1	0.00708082057225186898
+a	no_label	mild_imbalanced	kmeans	central	pooled	uncorrected	ARI	q3	0.00837963603965869927
+a	no_label	mild_imbalanced	kmeans	central	pooled	uncorrected	ARI	whisker_high	0.00837963603965869927
+a	no_label	mild_imbalanced	kmeans	central	pooled	uncorrected	ARI	whisker_low	0.00665242675761635888
+a	no_label	mild_imbalanced	kmeans	federated	pooled	no_label	ARI	median	1.00000000000000000000
+a	no_label	mild_imbalanced	kmeans	federated	pooled	no_label	ARI	q1	0.85056531992888184668
+a	no_label	mild_imbalanced	kmeans	federated	pooled	no_label	ARI	q3	1.00000000000000000000
+a	no_label	mild_imbalanced	kmeans	federated	pooled	no_label	ARI	whisker_high	1.00000000000000000000
+a	no_label	mild_imbalanced	kmeans	federated	pooled	no_label	ARI	whisker_low	0.79999964565761549906
+a	no_label	mild_imbalanced	kmeans	federated	pooled	truth	ARI	median	1.00000000000000000000
+a	no_label	mild_imbalanced	kmeans	federated	pooled	uncorrected	ARI	median	0.00788296045020205061
+a	no_label	mild_imbalanced	kmeans	federated	pooled	uncorrected	ARI	q1	0.00754509086337667046
+a	no_label	mild_imbalanced	kmeans	federated	pooled	uncorrected	ARI	q3	0.00900924565875577989
+a	no_label	mild_imbalanced	kmeans	federated	pooled	uncorrected	ARI	whisker_high	0.00907602146163445991
+a	no_label	mild_imbalanced	kmeans	federated	pooled	uncorrected	ARI	whisker_low	0.00747763659485504040
+a	no_label	strong_imbalanced	kmeans	central	pooled	no_label	ARI	median	0.90025611045121434195
+a	no_label	strong_imbalanced	kmeans	central	pooled	no_label	ARI	q1	0.60017949989032082225
+a	no_label	strong_imbalanced	kmeans	central	pooled	no_label	ARI	q3	1.00000000000000000000
+a	no_label	strong_imbalanced	kmeans	central	pooled	no_label	ARI	whisker_high	1.00000000000000000000
+a	no_label	strong_imbalanced	kmeans	central	pooled	no_label	ARI	whisker_low	0.18058761993131874912
+a	no_label	strong_imbalanced	kmeans	central	pooled	truth	ARI	median	1.00000000000000000000
+a	no_label	strong_imbalanced	kmeans	central	pooled	uncorrected	ARI	median	0.21240152752101687517
+a	no_label	strong_imbalanced	kmeans	central	pooled	uncorrected	ARI	q1	0.01550190940127109916
+a	no_label	strong_imbalanced	kmeans	central	pooled	uncorrected	ARI	q3	0.40495110946345053149
+a	no_label	strong_imbalanced	kmeans	central	pooled	uncorrected	ARI	whisker_high	0.51368129466920120496
+a	no_label	strong_imbalanced	kmeans	central	pooled	uncorrected	ARI	whisker_low	0.00083182876002332005
+a	no_label	strong_imbalanced	kmeans	federated	pooled	no_label	ARI	median	0.98349063601166841764
+a	no_label	strong_imbalanced	kmeans	federated	pooled	no_label	ARI	q1	0.83521170123480081848
+a	no_label	strong_imbalanced	kmeans	federated	pooled	no_label	ARI	q3	0.99403397594276543536
+a	no_label	strong_imbalanced	kmeans	federated	pooled	no_label	ARI	whisker_high	0.99733638798005441739
+a	no_label	strong_imbalanced	kmeans	federated	pooled	no_label	ARI	whisker_low	0.70491883968803159544
+a	no_label	strong_imbalanced	kmeans	federated	pooled	truth	ARI	median	1.00000000000000000000
+a	no_label	strong_imbalanced	kmeans	federated	pooled	uncorrected	ARI	median	0.01500431099153934009
+a	no_label	strong_imbalanced	kmeans	federated	pooled	uncorrected	ARI	q1	0.01404774070911586799
+a	no_label	strong_imbalanced	kmeans	federated	pooled	uncorrected	ARI	q3	0.01697134283990311618
+a	no_label	strong_imbalanced	kmeans	federated	pooled	uncorrected	ARI	whisker_high	0.01741145498862377988
+a	no_label	strong_imbalanced	kmeans	federated	pooled	uncorrected	ARI	whisker_low	0.01394444908237530215
+b	label_aware	balanced	rf	central	held-out labs	label_aware	MCC	median	1.00000000000000000000
+b	label_aware	balanced	rf	central	held-out labs	label_aware	MCC	q1	1.00000000000000000000
+b	label_aware	balanced	rf	central	held-out labs	label_aware	MCC	q3	1.00000000000000000000
+b	label_aware	balanced	rf	central	held-out labs	label_aware	MCC	whisker_high	1.00000000000000000000
+b	label_aware	balanced	rf	central	held-out labs	label_aware	MCC	whisker_low	1.00000000000000000000
+b	label_aware	balanced	rf	central	held-out labs	truth	MCC	median	1.00000000000000000000
+b	label_aware	balanced	rf	central	held-out labs	uncorrected	MCC	median	1.00000000000000000000
+b	label_aware	balanced	rf	central	held-out labs	uncorrected	MCC	q1	0.99800990074256179518
+b	label_aware	balanced	rf	central	held-out labs	uncorrected	MCC	q3	1.00000000000000000000
+b	label_aware	balanced	rf	central	held-out labs	uncorrected	MCC	whisker_high	1.00000000000000000000
+b	label_aware	balanced	rf	central	held-out labs	uncorrected	MCC	whisker_low	0.99800990074256179518
+b	label_aware	balanced	rf	federated	held-out labs	label_aware	MCC	median	1.00000000000000000000
+b	label_aware	balanced	rf	federated	held-out labs	label_aware	MCC	q1	1.00000000000000000000
+b	label_aware	balanced	rf	federated	held-out labs	label_aware	MCC	q3	1.00000000000000000000
+b	label_aware	balanced	rf	federated	held-out labs	label_aware	MCC	whisker_high	1.00000000000000000000
+b	label_aware	balanced	rf	federated	held-out labs	label_aware	MCC	whisker_low	1.00000000000000000000
+b	label_aware	balanced	rf	federated	held-out labs	truth	MCC	median	1.00000000000000000000
+b	label_aware	balanced	rf	federated	held-out labs	uncorrected	MCC	median	0.99800990074256179518
+b	label_aware	balanced	rf	federated	held-out labs	uncorrected	MCC	q1	0.98576120740840078582
+b	label_aware	balanced	rf	federated	held-out labs	uncorrected	MCC	q3	1.00000000000000000000
+b	label_aware	balanced	rf	federated	held-out labs	uncorrected	MCC	whisker_high	1.00000000000000000000
+b	label_aware	balanced	rf	federated	held-out labs	uncorrected	MCC	whisker_low	0.98432530521399885792
+b	label_aware	mild_imbalanced	rf	central	held-out labs	label_aware	MCC	median	1.00000000000000000000
+b	label_aware	mild_imbalanced	rf	central	held-out labs	label_aware	MCC	q1	1.00000000000000000000
+b	label_aware	mild_imbalanced	rf	central	held-out labs	label_aware	MCC	q3	1.00000000000000000000
+b	label_aware	mild_imbalanced	rf	central	held-out labs	label_aware	MCC	whisker_high	1.00000000000000000000
+b	label_aware	mild_imbalanced	rf	central	held-out labs	label_aware	MCC	whisker_low	1.00000000000000000000
+b	label_aware	mild_imbalanced	rf	central	held-out labs	truth	MCC	median	1.00000000000000000000
+b	label_aware	mild_imbalanced	rf	central	held-out labs	uncorrected	MCC	median	0.99615675488588506514
+b	label_aware	mild_imbalanced	rf	central	held-out labs	uncorrected	MCC	q1	0.90255220794201740375
+b	label_aware	mild_imbalanced	rf	central	held-out labs	uncorrected	MCC	q3	1.00000000000000000000
+b	label_aware	mild_imbalanced	rf	central	held-out labs	uncorrected	MCC	whisker_high	1.00000000000000000000
+b	label_aware	mild_imbalanced	rf	central	held-out labs	uncorrected	MCC	whisker_low	0.83042392382260621364
+b	label_aware	mild_imbalanced	rf	federated	held-out labs	label_aware	MCC	median	1.00000000000000000000
+b	label_aware	mild_imbalanced	rf	federated	held-out labs	label_aware	MCC	q1	1.00000000000000000000
+b	label_aware	mild_imbalanced	rf	federated	held-out labs	label_aware	MCC	q3	1.00000000000000000000
+b	label_aware	mild_imbalanced	rf	federated	held-out labs	label_aware	MCC	whisker_high	1.00000000000000000000
+b	label_aware	mild_imbalanced	rf	federated	held-out labs	label_aware	MCC	whisker_low	1.00000000000000000000
+b	label_aware	mild_imbalanced	rf	federated	held-out labs	truth	MCC	median	1.00000000000000000000
+b	label_aware	mild_imbalanced	rf	federated	held-out labs	uncorrected	MCC	median	0.99544359339256482944
+b	label_aware	mild_imbalanced	rf	federated	held-out labs	uncorrected	MCC	q1	0.93153784238391512673
+b	label_aware	mild_imbalanced	rf	federated	held-out labs	uncorrected	MCC	q3	1.00000000000000000000
+b	label_aware	mild_imbalanced	rf	federated	held-out labs	uncorrected	MCC	whisker_high	1.00000000000000000000
+b	label_aware	mild_imbalanced	rf	federated	held-out labs	uncorrected	MCC	whisker_low	0.88778653836413889966
+b	label_aware	strong_imbalanced	rf	central	held-out labs	label_aware	MCC	median	1.00000000000000000000
+b	label_aware	strong_imbalanced	rf	central	held-out labs	label_aware	MCC	q1	0.97458169276197748054
+b	label_aware	strong_imbalanced	rf	central	held-out labs	label_aware	MCC	q3	1.00000000000000000000
+b	label_aware	strong_imbalanced	rf	central	held-out labs	label_aware	MCC	whisker_high	1.00000000000000000000
+b	label_aware	strong_imbalanced	rf	central	held-out labs	label_aware	MCC	whisker_low	0.94256297789955778565
+b	label_aware	strong_imbalanced	rf	central	held-out labs	truth	MCC	median	1.00000000000000000000
+b	label_aware	strong_imbalanced	rf	central	held-out labs	uncorrected	MCC	median	0.42342339126251649084
+b	label_aware	strong_imbalanced	rf	central	held-out labs	uncorrected	MCC	q1	0.01239720707290182904
+b	label_aware	strong_imbalanced	rf	central	held-out labs	uncorrected	MCC	q3	0.95308822165590645348
+b	label_aware	strong_imbalanced	rf	central	held-out labs	uncorrected	MCC	whisker_high	1.00000000000000000000
+b	label_aware	strong_imbalanced	rf	central	held-out labs	uncorrected	MCC	whisker_low	0.00000000000000000000
+b	label_aware	strong_imbalanced	rf	federated	held-out labs	label_aware	MCC	median	0.97838821814150112033
+b	label_aware	strong_imbalanced	rf	federated	held-out labs	label_aware	MCC	q1	0.70542007242481685747
+b	label_aware	strong_imbalanced	rf	federated	held-out labs	label_aware	MCC	q3	1.00000000000000000000
+b	label_aware	strong_imbalanced	rf	federated	held-out labs	label_aware	MCC	whisker_high	1.00000000000000000000
+b	label_aware	strong_imbalanced	rf	federated	held-out labs	label_aware	MCC	whisker_low	0.44071493704807662706
+b	label_aware	strong_imbalanced	rf	federated	held-out labs	truth	MCC	median	1.00000000000000000000
+b	label_aware	strong_imbalanced	rf	federated	held-out labs	uncorrected	MCC	median	0.78052330105530232096
+b	label_aware	strong_imbalanced	rf	federated	held-out labs	uncorrected	MCC	q1	0.49440568216744490426
+b	label_aware	strong_imbalanced	rf	federated	held-out labs	uncorrected	MCC	q3	0.96104939237373088190
+b	label_aware	strong_imbalanced	rf	federated	held-out labs	uncorrected	MCC	whisker_high	1.00000000000000000000
+b	label_aware	strong_imbalanced	rf	federated	held-out labs	uncorrected	MCC	whisker_low	0.16926049605386225827
+b	no_label	balanced	rf	central	held-out labs	no_label	MCC	median	1.00000000000000000000
+b	no_label	balanced	rf	central	held-out labs	no_label	MCC	q1	1.00000000000000000000
+b	no_label	balanced	rf	central	held-out labs	no_label	MCC	q3	1.00000000000000000000
+b	no_label	balanced	rf	central	held-out labs	no_label	MCC	whisker_high	1.00000000000000000000
+b	no_label	balanced	rf	central	held-out labs	no_label	MCC	whisker_low	1.00000000000000000000
+b	no_label	balanced	rf	central	held-out labs	truth	MCC	median	1.00000000000000000000
+b	no_label	balanced	rf	central	held-out labs	uncorrected	MCC	median	1.00000000000000000000
+b	no_label	balanced	rf	central	held-out labs	uncorrected	MCC	q1	0.99800990074256179518
+b	no_label	balanced	rf	central	held-out labs	uncorrected	MCC	q3	1.00000000000000000000
+b	no_label	balanced	rf	central	held-out labs	uncorrected	MCC	whisker_high	1.00000000000000000000
+b	no_label	balanced	rf	central	held-out labs	uncorrected	MCC	whisker_low	0.99800990074256179518
+b	no_label	balanced	rf	federated	held-out labs	no_label	MCC	median	1.00000000000000000000
+b	no_label	balanced	rf	federated	held-out labs	no_label	MCC	q1	1.00000000000000000000
+b	no_label	balanced	rf	federated	held-out labs	no_label	MCC	q3	1.00000000000000000000
+b	no_label	balanced	rf	federated	held-out labs	no_label	MCC	whisker_high	1.00000000000000000000
+b	no_label	balanced	rf	federated	held-out labs	no_label	MCC	whisker_low	1.00000000000000000000
+b	no_label	balanced	rf	federated	held-out labs	truth	MCC	median	1.00000000000000000000
+b	no_label	balanced	rf	federated	held-out labs	uncorrected	MCC	median	0.99800990074256179518
+b	no_label	balanced	rf	federated	held-out labs	uncorrected	MCC	q1	0.98576120740840078582
+b	no_label	balanced	rf	federated	held-out labs	uncorrected	MCC	q3	1.00000000000000000000
+b	no_label	balanced	rf	federated	held-out labs	uncorrected	MCC	whisker_high	1.00000000000000000000
+b	no_label	balanced	rf	federated	held-out labs	uncorrected	MCC	whisker_low	0.98432530521399885792
+b	no_label	mild_imbalanced	rf	central	held-out labs	no_label	MCC	median	1.00000000000000000000
+b	no_label	mild_imbalanced	rf	central	held-out labs	no_label	MCC	q1	1.00000000000000000000
+b	no_label	mild_imbalanced	rf	central	held-out labs	no_label	MCC	q3	1.00000000000000000000
+b	no_label	mild_imbalanced	rf	central	held-out labs	no_label	MCC	whisker_high	1.00000000000000000000
+b	no_label	mild_imbalanced	rf	central	held-out labs	no_label	MCC	whisker_low	1.00000000000000000000
+b	no_label	mild_imbalanced	rf	central	held-out labs	truth	MCC	median	1.00000000000000000000
+b	no_label	mild_imbalanced	rf	central	held-out labs	uncorrected	MCC	median	0.99615675488588506514
+b	no_label	mild_imbalanced	rf	central	held-out labs	uncorrected	MCC	q1	0.90255220794201740375
+b	no_label	mild_imbalanced	rf	central	held-out labs	uncorrected	MCC	q3	1.00000000000000000000
+b	no_label	mild_imbalanced	rf	central	held-out labs	uncorrected	MCC	whisker_high	1.00000000000000000000
+b	no_label	mild_imbalanced	rf	central	held-out labs	uncorrected	MCC	whisker_low	0.83042392382260621364
+b	no_label	mild_imbalanced	rf	federated	held-out labs	no_label	MCC	median	1.00000000000000000000
+b	no_label	mild_imbalanced	rf	federated	held-out labs	no_label	MCC	q1	0.99767427774562600362
+b	no_label	mild_imbalanced	rf	federated	held-out labs	no_label	MCC	q3	1.00000000000000000000
+b	no_label	mild_imbalanced	rf	federated	held-out labs	no_label	MCC	whisker_high	1.00000000000000000000
+b	no_label	mild_imbalanced	rf	federated	held-out labs	no_label	MCC	whisker_low	0.99544359339256482944
+b	no_label	mild_imbalanced	rf	federated	held-out labs	truth	MCC	median	1.00000000000000000000
+b	no_label	mild_imbalanced	rf	federated	held-out labs	uncorrected	MCC	median	0.99544359339256482944
+b	no_label	mild_imbalanced	rf	federated	held-out labs	uncorrected	MCC	q1	0.93153784238391512673
+b	no_label	mild_imbalanced	rf	federated	held-out labs	uncorrected	MCC	q3	1.00000000000000000000
+b	no_label	mild_imbalanced	rf	federated	held-out labs	uncorrected	MCC	whisker_high	1.00000000000000000000
+b	no_label	mild_imbalanced	rf	federated	held-out labs	uncorrected	MCC	whisker_low	0.88778653836413889966
+b	no_label	strong_imbalanced	rf	central	held-out labs	no_label	MCC	median	0.99956728485884482893
+b	no_label	strong_imbalanced	rf	central	held-out labs	no_label	MCC	q1	0.94841561567457299819
+b	no_label	strong_imbalanced	rf	central	held-out labs	no_label	MCC	q3	1.00000000000000000000
+b	no_label	strong_imbalanced	rf	central	held-out labs	no_label	MCC	whisker_high	1.00000000000000000000
+b	no_label	strong_imbalanced	rf	central	held-out labs	no_label	MCC	whisker_low	0.91320837166535662188
+b	no_label	strong_imbalanced	rf	central	held-out labs	truth	MCC	median	1.00000000000000000000
+b	no_label	strong_imbalanced	rf	central	held-out labs	uncorrected	MCC	median	0.42342339126251649084
+b	no_label	strong_imbalanced	rf	central	held-out labs	uncorrected	MCC	q1	0.01239720707290182904
+b	no_label	strong_imbalanced	rf	central	held-out labs	uncorrected	MCC	q3	0.95308822165590645348
+b	no_label	strong_imbalanced	rf	central	held-out labs	uncorrected	MCC	whisker_high	1.00000000000000000000
+b	no_label	strong_imbalanced	rf	central	held-out labs	uncorrected	MCC	whisker_low	0.00000000000000000000
+b	no_label	strong_imbalanced	rf	federated	held-out labs	no_label	MCC	median	0.93429009666859030858
+b	no_label	strong_imbalanced	rf	federated	held-out labs	no_label	MCC	q1	0.51197307649054524248
+b	no_label	strong_imbalanced	rf	federated	held-out labs	no_label	MCC	q3	0.98559214542766737654
+b	no_label	strong_imbalanced	rf	federated	held-out labs	no_label	MCC	whisker_high	1.00000000000000000000
+b	no_label	strong_imbalanced	rf	federated	held-out labs	no_label	MCC	whisker_low	0.07303571681310246089
+b	no_label	strong_imbalanced	rf	federated	held-out labs	truth	MCC	median	1.00000000000000000000
+b	no_label	strong_imbalanced	rf	federated	held-out labs	uncorrected	MCC	median	0.78052330105530232096
+b	no_label	strong_imbalanced	rf	federated	held-out labs	uncorrected	MCC	q1	0.49440568216744490426
+b	no_label	strong_imbalanced	rf	federated	held-out labs	uncorrected	MCC	q3	0.96104939237373088190
+b	no_label	strong_imbalanced	rf	federated	held-out labs	uncorrected	MCC	whisker_high	1.00000000000000000000
+b	no_label	strong_imbalanced	rf	federated	held-out labs	uncorrected	MCC	whisker_low	0.16926049605386225827
+c	label_aware	balanced	rf	central	pooled	label_aware	MCC	median	1.00000000000000000000
+c	label_aware	balanced	rf	central	pooled	label_aware	MCC	q1	1.00000000000000000000
+c	label_aware	balanced	rf	central	pooled	label_aware	MCC	q3	1.00000000000000000000
+c	label_aware	balanced	rf	central	pooled	label_aware	MCC	whisker_high	1.00000000000000000000
+c	label_aware	balanced	rf	central	pooled	label_aware	MCC	whisker_low	1.00000000000000000000
+c	label_aware	balanced	rf	central	pooled	truth	MCC	median	1.00000000000000000000
+c	label_aware	balanced	rf	central	pooled	uncorrected	MCC	median	1.00000000000000000000
+c	label_aware	balanced	rf	central	pooled	uncorrected	MCC	q1	1.00000000000000000000
+c	label_aware	balanced	rf	central	pooled	uncorrected	MCC	q3	1.00000000000000000000
+c	label_aware	balanced	rf	central	pooled	uncorrected	MCC	whisker_high	1.00000000000000000000
+c	label_aware	balanced	rf	central	pooled	uncorrected	MCC	whisker_low	1.00000000000000000000
+c	label_aware	balanced	rf	federated	pooled	label_aware	MCC	median	1.00000000000000000000
+c	label_aware	balanced	rf	federated	pooled	label_aware	MCC	q1	1.00000000000000000000
+c	label_aware	balanced	rf	federated	pooled	label_aware	MCC	q3	1.00000000000000000000
+c	label_aware	balanced	rf	federated	pooled	label_aware	MCC	whisker_high	1.00000000000000000000
+c	label_aware	balanced	rf	federated	pooled	label_aware	MCC	whisker_low	1.00000000000000000000
+c	label_aware	balanced	rf	federated	pooled	truth	MCC	median	1.00000000000000000000
+c	label_aware	balanced	rf	federated	pooled	uncorrected	MCC	median	1.00000000000000000000
+c	label_aware	balanced	rf	federated	pooled	uncorrected	MCC	q1	0.98622040455035808737
+c	label_aware	balanced	rf	federated	pooled	uncorrected	MCC	q3	1.00000000000000000000
+c	label_aware	balanced	rf	federated	pooled	uncorrected	MCC	whisker_high	1.00000000000000000000
+c	label_aware	balanced	rf	federated	pooled	uncorrected	MCC	whisker_low	0.98279486335888655013
+c	label_aware	mild_imbalanced	rf	central	pooled	label_aware	MCC	median	1.00000000000000000000
+c	label_aware	mild_imbalanced	rf	central	pooled	label_aware	MCC	q1	1.00000000000000000000
+c	label_aware	mild_imbalanced	rf	central	pooled	label_aware	MCC	q3	1.00000000000000000000
+c	label_aware	mild_imbalanced	rf	central	pooled	label_aware	MCC	whisker_high	1.00000000000000000000
+c	label_aware	mild_imbalanced	rf	central	pooled	label_aware	MCC	whisker_low	1.00000000000000000000
+c	label_aware	mild_imbalanced	rf	central	pooled	truth	MCC	median	1.00000000000000000000
+c	label_aware	mild_imbalanced	rf	central	pooled	uncorrected	MCC	median	1.00000000000000000000
+c	label_aware	mild_imbalanced	rf	central	pooled	uncorrected	MCC	q1	1.00000000000000000000
+c	label_aware	mild_imbalanced	rf	central	pooled	uncorrected	MCC	q3	1.00000000000000000000
+c	label_aware	mild_imbalanced	rf	central	pooled	uncorrected	MCC	whisker_high	1.00000000000000000000
+c	label_aware	mild_imbalanced	rf	central	pooled	uncorrected	MCC	whisker_low	1.00000000000000000000
+c	label_aware	mild_imbalanced	rf	federated	pooled	label_aware	MCC	median	1.00000000000000000000
+c	label_aware	mild_imbalanced	rf	federated	pooled	label_aware	MCC	q1	1.00000000000000000000
+c	label_aware	mild_imbalanced	rf	federated	pooled	label_aware	MCC	q3	1.00000000000000000000
+c	label_aware	mild_imbalanced	rf	federated	pooled	label_aware	MCC	whisker_high	1.00000000000000000000
+c	label_aware	mild_imbalanced	rf	federated	pooled	label_aware	MCC	whisker_low	1.00000000000000000000
+c	label_aware	mild_imbalanced	rf	federated	pooled	truth	MCC	median	1.00000000000000000000
+c	label_aware	mild_imbalanced	rf	federated	pooled	uncorrected	MCC	median	0.99889336320198562902
+c	label_aware	mild_imbalanced	rf	federated	pooled	uncorrected	MCC	q1	0.99778454704598029679
+c	label_aware	mild_imbalanced	rf	federated	pooled	uncorrected	MCC	q3	1.00000000000000000000
+c	label_aware	mild_imbalanced	rf	federated	pooled	uncorrected	MCC	whisker_high	1.00000000000000000000
+c	label_aware	mild_imbalanced	rf	federated	pooled	uncorrected	MCC	whisker_low	0.99778454704598029679
+c	label_aware	strong_imbalanced	rf	central	pooled	label_aware	MCC	median	1.00000000000000000000
+c	label_aware	strong_imbalanced	rf	central	pooled	label_aware	MCC	q1	0.99434668769227774199
+c	label_aware	strong_imbalanced	rf	central	pooled	label_aware	MCC	q3	1.00000000000000000000
+c	label_aware	strong_imbalanced	rf	central	pooled	label_aware	MCC	whisker_high	1.00000000000000000000
+c	label_aware	strong_imbalanced	rf	central	pooled	label_aware	MCC	whisker_low	0.99321841838237945321
+c	label_aware	strong_imbalanced	rf	central	pooled	truth	MCC	median	1.00000000000000000000
+c	label_aware	strong_imbalanced	rf	central	pooled	uncorrected	MCC	median	0.99095181028228673803
+c	label_aware	strong_imbalanced	rf	central	pooled	uncorrected	MCC	q1	0.94488135705817832832
+c	label_aware	strong_imbalanced	rf	central	pooled	uncorrected	MCC	q3	1.00000000000000000000
+c	label_aware	strong_imbalanced	rf	central	pooled	uncorrected	MCC	whisker_high	1.00000000000000000000
+c	label_aware	strong_imbalanced	rf	central	pooled	uncorrected	MCC	whisker_low	0.92627127458617564137
+c	label_aware	strong_imbalanced	rf	federated	pooled	label_aware	MCC	median	1.00000000000000000000
+c	label_aware	strong_imbalanced	rf	federated	pooled	label_aware	MCC	q1	0.99264027466860937921
+c	label_aware	strong_imbalanced	rf	federated	pooled	label_aware	MCC	q3	1.00000000000000000000
+c	label_aware	strong_imbalanced	rf	federated	pooled	label_aware	MCC	whisker_high	1.00000000000000000000
+c	label_aware	strong_imbalanced	rf	federated	pooled	label_aware	MCC	whisker_low	0.99094320101748822882
+c	label_aware	strong_imbalanced	rf	federated	pooled	truth	MCC	median	1.00000000000000000000
+c	label_aware	strong_imbalanced	rf	federated	pooled	uncorrected	MCC	median	0.98765011064809860031
+c	label_aware	strong_imbalanced	rf	federated	pooled	uncorrected	MCC	q1	0.95862219175063922982
+c	label_aware	strong_imbalanced	rf	federated	pooled	uncorrected	MCC	q3	0.99547590514114325799
+c	label_aware	strong_imbalanced	rf	federated	pooled	uncorrected	MCC	whisker_high	0.99551176964828980154
+c	label_aware	strong_imbalanced	rf	federated	pooled	uncorrected	MCC	whisker_low	0.92061259043470988761
+c	no_label	balanced	rf	central	pooled	no_label	MCC	median	1.00000000000000000000
+c	no_label	balanced	rf	central	pooled	no_label	MCC	q1	1.00000000000000000000
+c	no_label	balanced	rf	central	pooled	no_label	MCC	q3	1.00000000000000000000
+c	no_label	balanced	rf	central	pooled	no_label	MCC	whisker_high	1.00000000000000000000
+c	no_label	balanced	rf	central	pooled	no_label	MCC	whisker_low	1.00000000000000000000
+c	no_label	balanced	rf	central	pooled	truth	MCC	median	1.00000000000000000000
+c	no_label	balanced	rf	central	pooled	uncorrected	MCC	median	1.00000000000000000000
+c	no_label	balanced	rf	central	pooled	uncorrected	MCC	q1	1.00000000000000000000
+c	no_label	balanced	rf	central	pooled	uncorrected	MCC	q3	1.00000000000000000000
+c	no_label	balanced	rf	central	pooled	uncorrected	MCC	whisker_high	1.00000000000000000000
+c	no_label	balanced	rf	central	pooled	uncorrected	MCC	whisker_low	1.00000000000000000000
+c	no_label	balanced	rf	federated	pooled	no_label	MCC	median	1.00000000000000000000
+c	no_label	balanced	rf	federated	pooled	no_label	MCC	q1	1.00000000000000000000
+c	no_label	balanced	rf	federated	pooled	no_label	MCC	q3	1.00000000000000000000
+c	no_label	balanced	rf	federated	pooled	no_label	MCC	whisker_high	1.00000000000000000000
+c	no_label	balanced	rf	federated	pooled	no_label	MCC	whisker_low	1.00000000000000000000
+c	no_label	balanced	rf	federated	pooled	truth	MCC	median	1.00000000000000000000
+c	no_label	balanced	rf	federated	pooled	uncorrected	MCC	median	1.00000000000000000000
+c	no_label	balanced	rf	federated	pooled	uncorrected	MCC	q1	0.98622040455035808737
+c	no_label	balanced	rf	federated	pooled	uncorrected	MCC	q3	1.00000000000000000000
+c	no_label	balanced	rf	federated	pooled	uncorrected	MCC	whisker_high	1.00000000000000000000
+c	no_label	balanced	rf	federated	pooled	uncorrected	MCC	whisker_low	0.98279486335888655013
+c	no_label	mild_imbalanced	rf	central	pooled	no_label	MCC	median	1.00000000000000000000
+c	no_label	mild_imbalanced	rf	central	pooled	no_label	MCC	q1	1.00000000000000000000
+c	no_label	mild_imbalanced	rf	central	pooled	no_label	MCC	q3	1.00000000000000000000
+c	no_label	mild_imbalanced	rf	central	pooled	no_label	MCC	whisker_high	1.00000000000000000000
+c	no_label	mild_imbalanced	rf	central	pooled	no_label	MCC	whisker_low	1.00000000000000000000
+c	no_label	mild_imbalanced	rf	central	pooled	truth	MCC	median	1.00000000000000000000
+c	no_label	mild_imbalanced	rf	central	pooled	uncorrected	MCC	median	1.00000000000000000000
+c	no_label	mild_imbalanced	rf	central	pooled	uncorrected	MCC	q1	1.00000000000000000000
+c	no_label	mild_imbalanced	rf	central	pooled	uncorrected	MCC	q3	1.00000000000000000000
+c	no_label	mild_imbalanced	rf	central	pooled	uncorrected	MCC	whisker_high	1.00000000000000000000
+c	no_label	mild_imbalanced	rf	central	pooled	uncorrected	MCC	whisker_low	1.00000000000000000000
+c	no_label	mild_imbalanced	rf	federated	pooled	no_label	MCC	median	1.00000000000000000000
+c	no_label	mild_imbalanced	rf	federated	pooled	no_label	MCC	q1	1.00000000000000000000
+c	no_label	mild_imbalanced	rf	federated	pooled	no_label	MCC	q3	1.00000000000000000000
+c	no_label	mild_imbalanced	rf	federated	pooled	no_label	MCC	whisker_high	1.00000000000000000000
+c	no_label	mild_imbalanced	rf	federated	pooled	no_label	MCC	whisker_low	1.00000000000000000000
+c	no_label	mild_imbalanced	rf	federated	pooled	truth	MCC	median	1.00000000000000000000
+c	no_label	mild_imbalanced	rf	federated	pooled	uncorrected	MCC	median	0.99889336320198562902
+c	no_label	mild_imbalanced	rf	federated	pooled	uncorrected	MCC	q1	0.99778454704598029679
+c	no_label	mild_imbalanced	rf	federated	pooled	uncorrected	MCC	q3	1.00000000000000000000
+c	no_label	mild_imbalanced	rf	federated	pooled	uncorrected	MCC	whisker_high	1.00000000000000000000
+c	no_label	mild_imbalanced	rf	federated	pooled	uncorrected	MCC	whisker_low	0.99778454704598029679
+c	no_label	strong_imbalanced	rf	central	pooled	no_label	MCC	median	1.00000000000000000000
+c	no_label	strong_imbalanced	rf	central	pooled	no_label	MCC	q1	1.00000000000000000000
+c	no_label	strong_imbalanced	rf	central	pooled	no_label	MCC	q3	1.00000000000000000000
+c	no_label	strong_imbalanced	rf	central	pooled	no_label	MCC	whisker_high	1.00000000000000000000
+c	no_label	strong_imbalanced	rf	central	pooled	no_label	MCC	whisker_low	1.00000000000000000000
+c	no_label	strong_imbalanced	rf	central	pooled	truth	MCC	median	1.00000000000000000000
+c	no_label	strong_imbalanced	rf	central	pooled	uncorrected	MCC	median	0.99095181028228673803
+c	no_label	strong_imbalanced	rf	central	pooled	uncorrected	MCC	q1	0.94488135705817832832
+c	no_label	strong_imbalanced	rf	central	pooled	uncorrected	MCC	q3	1.00000000000000000000
+c	no_label	strong_imbalanced	rf	central	pooled	uncorrected	MCC	whisker_high	1.00000000000000000000
+c	no_label	strong_imbalanced	rf	central	pooled	uncorrected	MCC	whisker_low	0.92627127458617564137
+c	no_label	strong_imbalanced	rf	federated	pooled	no_label	MCC	median	0.99547160050874405890
+c	no_label	strong_imbalanced	rf	federated	pooled	no_label	MCC	q1	0.96690170077394144155
+c	no_label	strong_imbalanced	rf	federated	pooled	no_label	MCC	q3	0.99773149562197294138
+c	no_label	strong_imbalanced	rf	federated	pooled	no_label	MCC	whisker_high	1.00000000000000000000
+c	no_label	strong_imbalanced	rf	federated	pooled	no_label	MCC	whisker_low	0.95513386588183857295
+c	no_label	strong_imbalanced	rf	federated	pooled	truth	MCC	median	1.00000000000000000000
+c	no_label	strong_imbalanced	rf	federated	pooled	uncorrected	MCC	median	0.98765011064809860031
+c	no_label	strong_imbalanced	rf	federated	pooled	uncorrected	MCC	q1	0.95862219175063922982
+c	no_label	strong_imbalanced	rf	federated	pooled	uncorrected	MCC	q3	0.99547590514114325799
+c	no_label	strong_imbalanced	rf	federated	pooled	uncorrected	MCC	whisker_high	0.99551176964828980154
+c	no_label	strong_imbalanced	rf	federated	pooled	uncorrected	MCC	whisker_low	0.92061259043470988761

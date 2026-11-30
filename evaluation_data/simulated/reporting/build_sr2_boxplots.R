@@ -1,9 +1,9 @@
 #!/usr/bin/env Rscript
-# Figure SR2. RF and k-means under confounding.
+# Figures S11 and S12 from the saved results. K-means and RF under sample imbalance
+# and under confounding.
 
 here <- dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE))))
 repo <- normalizePath(file.path(here, "..", "..", ".."))
-results <- file.path(repo, "evaluation_data/simulated/results/confounding_downstream")
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) != 1L) stop("Supply an output directory")
 out <- args[1]
@@ -13,49 +13,46 @@ source(file.path(repo, "evaluation_utils/figure_aggregate_utils.R"))
 source(file.path(here, "figure4_panels.R"))
 grDevices::pdf(NULL)
 
-designs <- c(confounded_p50 = "p = 0.50\nη² = 0",
-             confounded_p30 = "p = 0.30\nη² = 0.16",
-             confounded_p15 = "p = 0.15\nη² = 0.49",
-             confounded_p05 = "p = 0.05\nη² = 0.80")
+figures <- list(
+  list(stem = "Figure_S11", values = "sr2a_plotted_values.tsv", height = 119,
+       results = "imbalance_downstream",
+       designs = c(balanced = "Balanced\nη² = 0",
+                   mild_imbalanced = "Mild imbalance\nη² = 0.025",
+                   strong_imbalanced = "Strong imbalance\nη² = 0.044")),
+  list(stem = "Figure_S12", values = "sr2_plotted_values.tsv", height = 114,
+       results = "confounding_downstream",
+       designs = c(confounded_p50 = "p = 0.50\nη² = 0",
+                   confounded_p30 = "p = 0.30\nη² = 0.16",
+                   confounded_p15 = "p = 0.15\nη² = 0.49",
+                   confounded_p05 = "p = 0.05\nη² = 0.80")))
 arms <- c(no_label = "No-label correction", label_aware = "Label-aware correction")
 labs <- paste0("batch", 1:3)
-dataset_means <- function(file, task, metric, lab) {
-  scores <- read.delim(file.path(results, file), check.names = FALSE)
+dataset_means <- function(results, file, task, metric, lab) {
+  scores <- read.delim(file.path(repo, "evaluation_data/simulated/results", results, file),
+                       check.names = FALSE)
   scores <- scores[scores$task == task & scores$metric == metric & scores$lab %in% lab, ]
   stopifnot(all(scores$n_learner_seeds == 5L), all(is.finite(scores$mean)))
   scores
 }
-kmeans <- dataset_means("generated_run_means.tsv", "kmeans", "ARI", "pooled")
-loco <- dataset_means("generated_run_means.tsv", "rf", "MCC", labs)
-split <- dataset_means("generated_run_means_within_lab_70_30.tsv", "rf", "MCC", labs)
-# A within-lab 70:30 point is a dataset's mean MCC over the test samples of its labs.
-stopifnot(all(table(split[c("scenario", "run", "learner", "state")]) == length(labs)))
-split <- aggregate(mean ~ scenario + run + task + learner + state + metric, split, mean)
-split$lab <- "mean of labs"
-# Held-out labs are labelled with their B samples among all their samples.
-sizes <- read.delim(gzfile(file.path(results, "metrics.tsv.gz")), check.names = FALSE)
-sizes <- unique(sizes[sizes$task == "rf" & sizes$lab %in% labs,
-                      c("scenario", "lab", "n_samples", "n_b")])
-sizes <- sizes[order(sizes$lab), ]
-
-loco_title <- function(i, detail) {
-  paste0(if (i == 1) "b) " else "", "RF leave-one-lab-out, ", detail)
+# Panel rows of a figure: k-means on all samples, the three held-out labs of a dataset in
+# one leave-one-lab-out box, and the pooled test set of the within-lab 70:30 split.
+panel_rows <- function(results, designs) {
+  kmeans <- dataset_means(results, "generated_run_means.tsv", "kmeans", "ARI", "pooled")
+  loco <- dataset_means(results, "generated_run_means.tsv", "rf", "MCC", labs)
+  loco$test_lab <- loco$lab
+  loco$lab <- "held-out labs"
+  split <- dataset_means(results, "generated_run_means_within_lab_70_30.tsv", "rf", "MCC",
+                         "pooled")
+  list(panel_row("a", "a) k-means clustering", kmeans, "scenario", designs),
+       panel_row("b", "b) RF leave-one-lab-out", loco, "scenario", designs),
+       panel_row("c", "c) RF within-lab 70:30", split, "scenario", designs))
 }
-by_design <- lapply(seq_along(designs), function(i) {
-  current <- sizes[sizes$scenario == names(designs)[i], ]
-  lab_labels <- setNames(sprintf("lab %s (%d/%d B)", sub("batch", "", current$lab),
-                                 current$n_b, current$n_samples), current$lab)
-  panel_row("b", loco_title(i, sub("\n", ", ", designs[[i]])),
-            loco[loco$scenario == names(designs)[i], ], "lab", lab_labels)
-})
-first <- list(panel_row("a", "a) k-means clustering", kmeans, "scenario", designs))
-last <- list(panel_row("c", "c) RF within-lab 70:30", split, "scenario", designs))
-figure <- c(first, by_design, last)
 
 # One panel of an arm. The uncorrected boxes recur in both arms.
 panel <- function(row, arm) {
   built <- figure4_panel(row, after = arm,
-                         title = if (arm == names(arms)[1]) row$title else " ")
+                         title = if (arm == names(arms)[1]) row$title else " ",
+                         runs = rep(1:10, each = if (row$letter == "b") length(labs) else 1L))
   list(plot = built$plot, values = cbind(panel = row$letter, arm = arm, built$values))
 }
 
@@ -83,11 +80,12 @@ draw <- function(panels) {
   grid::popViewport(2)
 }
 
-width <- 180
-stem <- "sr2_confounding_learning"
-panels <- lapply(names(arms), function(arm) lapply(figure, panel, arm = arm))
-save_result_png(file.path(out, paste0(stem, ".png")), width, 214, draw(panels))
-values <- do.call(rbind, lapply(panels, function(arm) {
-  do.call(rbind, lapply(arm, `[[`, "values"))
-}))
-write_values(values, file.path(out, "sr2_plotted_values.tsv"))
+for (figure in figures) {
+  rows <- panel_rows(figure$results, figure$designs)
+  panels <- lapply(names(arms), function(arm) lapply(rows, panel, arm = arm))
+  save_result_png(file.path(out, paste0(figure$stem, ".png")), 180, figure$height, draw(panels))
+  values <- do.call(rbind, lapply(panels, function(arm) {
+    do.call(rbind, lapply(arm, `[[`, "values"))
+  }))
+  write_values(values, file.path(out, figure$values))
+}

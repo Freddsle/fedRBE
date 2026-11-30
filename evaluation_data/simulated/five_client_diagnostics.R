@@ -47,7 +47,7 @@ score_dataset <- function(d, panel, target, exports, upstream, root_hash) {
   dataset <- sprintf("missingness_%s_%02d_run%03d", panel, round(100 * target), root)
   directory <- file.path(exports, dataset, "inputs")
   check_export(directory, root, panel, target, root_hash)
-  x <- generator$panel_data(generator$mask_root(d, target), d, panel)
+  x <- generator$panel_data(generator$mask_root(d, target), d)
   keep <- read_matrix(directory, "uncorrected")
   corrected <- read_matrix(directory, "no_label")
   impute <- read_matrix(directory, "impute_uncorrected")
@@ -138,21 +138,20 @@ main <- function(args) {
     d <- readRDS(path)
     stopifnot(identical(d, generator$make_root(root)))
     root_hash <- strsplit(system2("sha256sum", shQuote(path), stdout = TRUE), " +")[[1]][1]
-    for (panel in generator$campaign$panels) {
-      fits <- list()
-      for (target in generator$campaign$targets) {
-        name <- paste(root, panel, target)
-        result <- score_dataset(d, panel, target, args[2], upstream, root_hash)
-        tables$reference_scores[[name]] <- result$reference
-        tables$label_aware_diagnostics[[name]] <- result$diagnostics
-        tables$label_aware_agreement[[name]] <- result$checks
-        if (target > 0) fits[[as.character(target)]] <- result$fit
-      }
-      grouped <- slopes$slopes_by_missing_fraction(fits, d, if (panel == "overlap") d$panel)
-      grouped[c("masked_truth", "corrected")] <- round(grouped[c("masked_truth", "corrected")], 6)
-      tables$common_cell_slopes[[paste(root, panel)]] <- cbind(
-        design = paste0("five_client_", panel), dataset = root, arm = "without_condition", grouped)
+    panel <- generator$campaign$panel
+    fits <- list()
+    for (target in generator$campaign$targets) {
+      name <- paste(root, panel, target)
+      result <- score_dataset(d, panel, target, args[2], upstream, root_hash)
+      tables$reference_scores[[name]] <- result$reference
+      tables$label_aware_diagnostics[[name]] <- result$diagnostics
+      tables$label_aware_agreement[[name]] <- result$checks
+      if (target > 0) fits[[as.character(target)]] <- result$fit
     }
+    grouped <- slopes$slopes_by_missing_fraction(fits, d, d$panel)
+    grouped[c("masked_truth", "corrected")] <- round(grouped[c("masked_truth", "corrected")], 6)
+    tables$common_cell_slopes[[paste(root, panel)]] <- cbind(
+      design = paste0("five_client_", panel), dataset = root, arm = "without_condition", grouped)
     message("Scored root ", root)
   }
   staging <- tempfile(pattern = ".diagnostics-", tmpdir = dirname(out))

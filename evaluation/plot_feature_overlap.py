@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Supplementary Figure S11: feature overlap across clients in the real datasets.
+"""Supplementary Figure S1: feature overlap across clients in the real datasets.
 
 Counts the features each client observes (at least one finite value) in the prepared
 inputs, compares them with the features fedRBE corrected (the label-free federated
-output), writes both count tables under figures/ and draws figures/suppl/Figure_S11.png.
+output), writes both count tables under figures/ and draws figures/suppl/Figure_S1.png.
 
 Run from the repository root with Liberation Sans installed:
     pixi run python evaluation/plot_feature_overlap.py
@@ -277,7 +277,7 @@ def main():
     plot_upset(figure, intersections["ccRCC"], "c", DATASET_LABELS["ccRCC"], 24, 26, 55, 3, 63)
     plot_upset(figure, intersections["Ovarian cancer"], "d", DATASET_LABELS["Ovarian cancer"],
                109, 26, 47, 84, 63)
-    figure.savefig(figure_dir / "Figure_S11.png", dpi=PNG_DPI)
+    figure.savefig(figure_dir / "Figure_S1.png", dpi=PNG_DPI)
     plt.close(figure)
 
 

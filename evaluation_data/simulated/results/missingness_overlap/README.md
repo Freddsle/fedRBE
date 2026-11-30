@@ -1,19 +1,18 @@
 # Missingness severity and partial feature overlap
 
-Ten roots × two feature panels × four nominal missingness levels (0%, 10%, 30%,
-50%) across five balanced clients. [Simulation protocol](../../README.md#five-client-missingness-and-feature-overlap)
+Ten roots × four nominal missingness levels (0%, 10%, 30%, 50%) with partially
+overlapping panels across five balanced clients. [Simulation protocol](../../README.md#five-client-missingness-and-feature-overlap)
 
 ## Files
 
 [Recovery summary](informative_summary.tsv) · [Feature eligibility](informative_eligibility.tsv.gz) · [Observed missingness](informative_missingness.tsv) · [fedRBE–limma checks](informative_status.tsv)
 
-Random forests use label-free correction on keep, drop, and impute routes.
+Random forests use label-free correction of all samples on keep, drop, and impute routes.
 The d-ComBat comparison covers drop and impute.
+[Leave-one-lab-out summary](informative_dcombat_summary.tsv) · [Within-lab 70:30 summary](informative_dcombat_summary_within_lab_70_30.tsv)
 
-| RF summary | Training-only correction | Joint correction |
-| --- | --- | --- |
-| Leave-one-lab-out | [Summary](informative_training_only_summary.tsv) | [Summary](informative_dcombat_summary.tsv) |
-| Within-lab 70:30 | [Summary](informative_training_only_summary_within_lab_70_30.tsv) | [Summary](informative_dcombat_summary_within_lab_70_30.tsv) |
+At 0%, the 1,800 features assigned to all five labs form the
+[complete-feature baseline](../reported/complete_feature_baseline.tsv).
 
 [Predictions](predictions.zip) are stored in Git LFS. [Extraction instructions](../README.md#sample-level-predictions)
 
@@ -27,7 +26,8 @@ pixi run --frozen Rscript evaluation_data/simulated/missingness_overlap.R \
 ```
 
 Pass `/tmp/fedrbe_missingness/runs` to `--saved-inputs` in the learner command.
-Use `--dcombat DIR` to include d-ComBat and `--correction joint` to fit on all samples.
+Use `--correction joint` to fit on all samples, as in the saved results, and
+`--dcombat DIR` to include d-ComBat.
 [Learner protocol](../../README.md#downstream-utility-with-missingness-and-partial-overlap)
 
 ## Correction scores on shared measurements

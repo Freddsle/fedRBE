@@ -445,6 +445,21 @@ class DownstreamSimulationTests(unittest.TestCase):
                 self.assertEqual(error.exception.code, 2)
                 self.assertIn(message, stderr.getvalue())
 
+    def test_missingness_selects_the_partial_panels(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            saved = Path(temporary)
+            (saved / "root001_inputs.rds").touch()
+            reference = saved / "missingness.tsv"
+            reference.touch()
+            arguments = ["--analysis", "missingness_overlap", "--saved-inputs", str(saved),
+                         "--reference", str(reference), "--out", str(saved / "rf"),
+                         "--dcombat", str(saved)]
+            with patch.object(downstream, "run_campaign") as launch:
+                main(arguments)
+                partial = launch.call_args.args[0]
+                self.assertEqual(partial.scenarios, [f"missingness_overlap_{p}" for p in
+                                                     ("00", "10", "30", "50")])
+
 def fixture():
     rows = []
     for scenario, data_seed in (("confounded_p50", 5), ("confounded_p30", 6)):
@@ -601,10 +616,10 @@ class DownstreamCheckpointTests(unittest.TestCase):
 
             def export(command, **unused):
                 options = dict(zip(command[2::2], command[3::2]))
-                self.assertEqual(options["--scenario"], "missingness_full_00")
+                self.assertEqual(options["--scenario"], "missingness_overlap_00")
                 self.assertEqual(options["--analysis"], "missingness_overlap")
                 self.assertEqual(options["--target"], "0")
-                self.assertEqual(options["--panel"], "full")
+                self.assertNotIn("--panel", options)
                 self.assertEqual(options["--run"], "8")
                 self.assertEqual(Path(options["--inputs"]), saved_root)
                 destination = Path(options["--out"])
@@ -616,7 +631,7 @@ class DownstreamCheckpointTests(unittest.TestCase):
                     patch.object(downstream, "evaluate_inputs", return_value=result), \
                     patch.object(downstream.subprocess, "run", side_effect=export) as generation, \
                     contextlib.redirect_stdout(io.StringIO()):
-                _, timing, _ = downstream.evaluate_dataset_job(("missingness_full_00", 8, args))
+                _, timing, _ = downstream.evaluate_dataset_job(("missingness_overlap_00", 8, args))
                 generation.assert_called_once()
             self.assertFalse(timing["inputs_reused"])
 

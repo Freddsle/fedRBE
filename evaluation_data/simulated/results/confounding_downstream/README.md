@@ -24,9 +24,10 @@ The full RF run takes about a day with one worker.
 
 ```bash
 pixi run --frozen python evaluation_data/simulated/downstream_simulation.py \
+  --scenarios confounded_p50 confounded_p30 confounded_p15 confounded_p05 \
   --rf-protocols loco within_lab_70_30 \
   --runs 1,2,3,4,5,6,7,8,9,10 --learner-seeds 101,211,321,431,541 \
-  --reference evaluation_data/simulated/results/confounding_downstream/reference_metrics.tsv.gz \
+  --reference evaluation_data/simulated/robustness/run_metrics.tsv.gz \
   --out /tmp/fedrbe_confounding_rf
 ```
 

@@ -1,705 +1,433 @@
 panel	scenario	task	learner	lab	state	metric	statistic	value
-a	overlap drop 0	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	median	0.99459053029269173241
-a	overlap drop 0	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	q1	0.96429253981840457044
-a	overlap drop 0	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	q3	0.99945905302926918434
-a	overlap drop 0	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_high	1.00000000000000000000
-a	overlap drop 0	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_low	0.93269681588337594036
-a	overlap drop 0	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.99257550932872373739
-a	overlap drop 0	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.95689271224444816255
-a	overlap drop 0	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	1.00000000000000000000
-a	overlap drop 0	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-a	overlap drop 0	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.90883107576597721433
-a	overlap drop 0	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	1.00000000000000000000
-a	overlap drop 0	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	median	0.98153372606902200559
-a	overlap drop 0	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	q1	0.93441882585922764193
-a	overlap drop 0	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	q3	0.99575092178853585878
-a	overlap drop 0	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_high	1.00000000000000000000
-a	overlap drop 0	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_low	0.90102747724135812124
-a	overlap drop 0	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.93157417179669788077
-a	overlap drop 0	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.90011446148138740675
-a	overlap drop 0	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.96078492940534676592
-a	overlap drop 0	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	0.98947859442329400004
-a	overlap drop 0	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.84277187546709797505
-a	overlap drop 0	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99680664987853662140
-a	overlap drop 0.1	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	median	0.95816795796656661910
-a	overlap drop 0.1	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	q1	0.88250862447157008006
-a	overlap drop 0.1	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	q3	0.99239447392193025355
-a	overlap drop 0.1	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_high	1.00000000000000000000
-a	overlap drop 0.1	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_low	0.80756127875330174781
-a	overlap drop 0.1	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.93740915313075301452
-a	overlap drop 0.1	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.88264643013270960292
-a	overlap drop 0.1	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.97890971984667740635
-a	overlap drop 0.1	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-a	overlap drop 0.1	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.77719814037206935708
-a	overlap drop 0.1	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99783621211707673737
-a	overlap drop 0.1	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	median	0.92300836768010308120
-a	overlap drop 0.1	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	q1	0.86877312808308837511
-a	overlap drop 0.1	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	q3	0.96660810165429600360
-a	overlap drop 0.1	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_high	0.99134484846830672744
-a	overlap drop 0.1	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_low	0.73261878886272313594
-a	overlap drop 0.1	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.84569143332399843160
-a	overlap drop 0.1	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.75773534009055409921
-a	overlap drop 0.1	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.86686920625429686460
-a	overlap drop 0.1	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	0.97660264711881517030
-a	overlap drop 0.1	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.62117625863293712829
-a	overlap drop 0.1	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99365740327018536870
-a	overlap drop 0.3	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	median	0.74666283075851569428
-a	overlap drop 0.3	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	q1	0.67364387267082237454
-a	overlap drop 0.3	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	q3	0.85176866916533300333
-a	overlap drop 0.3	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_high	0.92527897642214917973
-a	overlap drop 0.3	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_low	0.43035510467421816960
-a	overlap drop 0.3	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.73583704623971113445
-a	overlap drop 0.3	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.62949296147930255962
-a	overlap drop 0.3	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.82184295222745462617
-a	overlap drop 0.3	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	0.90291094704727126175
-a	overlap drop 0.3	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.61561177932219457443
-a	overlap drop 0.3	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99350863635123010109
-a	overlap drop 0.3	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	median	0.72465038620180100004
-a	overlap drop 0.3	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	q1	0.60217878296918381231
-a	overlap drop 0.3	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	q3	0.83727844789626049149
-a	overlap drop 0.3	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_high	0.91055486582787248384
-a	overlap drop 0.3	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_low	0.26556700547000433588
-a	overlap drop 0.3	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.62881481788627424656
-a	overlap drop 0.3	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.44305835945617139116
-a	overlap drop 0.3	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.73371142467685890320
-a	overlap drop 0.3	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	0.86090693671635187822
-a	overlap drop 0.3	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.08746793900880316108
-a	overlap drop 0.3	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.97313467018442811884
-a	overlap drop 0.5	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	median	0.51558926703215035570
-a	overlap drop 0.5	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	q1	0.22664041595617440139
-a	overlap drop 0.5	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	q3	0.62962565296328987241
-a	overlap drop 0.5	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_high	0.82251843190167950315
-a	overlap drop 0.5	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_low	0.00028973324736168704
-a	overlap drop 0.5	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.44755312246784217933
-a	overlap drop 0.5	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.18529876375366607921
-a	overlap drop 0.5	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.60358312550268811147
-a	overlap drop 0.5	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	0.81959308117317086761
-a	overlap drop 0.5	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.04816574212276884120
-a	overlap drop 0.5	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.97420567061377938423
-a	overlap drop 0.5	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	median	0.48979383867210080084
-a	overlap drop 0.5	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	q1	0.18275798084909614105
-a	overlap drop 0.5	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	q3	0.62601412801886957560
-a	overlap drop 0.5	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_high	0.83133159685917223936
-a	overlap drop 0.5	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_low	-0.04116794568037441399
-a	overlap drop 0.5	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.33685420926721243440
-a	overlap drop 0.5	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.12533855770902205262
-a	overlap drop 0.5	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.55278385164580035038
-a	overlap drop 0.5	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	0.74335370587314597568
-a	overlap drop 0.5	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.01106163571350520826
-a	overlap drop 0.5	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.89933540960377311713
-b	overlap drop 0	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	median	0.99567242423415336372
-b	overlap drop 0	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	q1	0.97998250808305908954
-b	overlap drop 0	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	q3	0.99945905302926918434
-b	overlap drop 0	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_high	1.00000000000000000000
-b	overlap drop 0	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_low	0.95594188571772031882
-b	overlap drop 0	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.99257550932872373739
-b	overlap drop 0	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.95689271224444816255
-b	overlap drop 0	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	1.00000000000000000000
-b	overlap drop 0	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-b	overlap drop 0	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.90883107576597721433
-b	overlap drop 0	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	1.00000000000000000000
-b	overlap drop 0	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	median	0.98467818180164012887
-b	overlap drop 0	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	q1	0.94221203535926834061
-b	overlap drop 0	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	q3	0.99729526514634592171
-b	overlap drop 0	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_high	1.00000000000000000000
-b	overlap drop 0	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_low	0.88986886215499216846
-b	overlap drop 0	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.93157417179669788077
-b	overlap drop 0	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.90011446148138740675
-b	overlap drop 0	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.96078492940534676592
-b	overlap drop 0	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	0.98947859442329400004
-b	overlap drop 0	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.84277187546709797505
-b	overlap drop 0	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99680664987853662140
-b	overlap drop 0.1	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	median	0.96204476195160715246
-b	overlap drop 0.1	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	q1	0.89555492371103873062
-b	overlap drop 0.1	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	q3	0.98865845817269792928
-b	overlap drop 0.1	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_high	1.00000000000000000000
-b	overlap drop 0.1	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_low	0.82174475272289726480
-b	overlap drop 0.1	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.93740915313075301452
-b	overlap drop 0.1	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.88264643013270960292
-b	overlap drop 0.1	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.97890971984667740635
-b	overlap drop 0.1	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-b	overlap drop 0.1	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.77719814037206935708
-b	overlap drop 0.1	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99783621211707673737
-b	overlap drop 0.1	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	median	0.93243711784136995568
-b	overlap drop 0.1	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	q1	0.86906638475741049277
-b	overlap drop 0.1	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	q3	0.96775288048833840726
-b	overlap drop 0.1	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_high	0.99134484846830672744
-b	overlap drop 0.1	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_low	0.80006298399997088922
-b	overlap drop 0.1	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.84569143332399843160
-b	overlap drop 0.1	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.75773534009055409921
-b	overlap drop 0.1	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.86686920625429686460
-b	overlap drop 0.1	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	0.97660264711881517030
-b	overlap drop 0.1	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.62117625863293712829
-b	overlap drop 0.1	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99365740327018536870
-b	overlap drop 0.3	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	median	0.76110556035497456406
-b	overlap drop 0.3	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	q1	0.67165144638200824367
-b	overlap drop 0.3	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	q3	0.85049193427304081716
-b	overlap drop 0.3	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_high	0.92821636919395311693
-b	overlap drop 0.3	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_low	0.41492181134547140298
-b	overlap drop 0.3	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.73583704623971113445
-b	overlap drop 0.3	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.62949296147930255962
-b	overlap drop 0.3	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.82184295222745462617
-b	overlap drop 0.3	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	0.90291094704727126175
-b	overlap drop 0.3	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.61561177932219457443
-b	overlap drop 0.3	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99350863635123010109
-b	overlap drop 0.3	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	median	0.73772019166392166500
-b	overlap drop 0.3	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	q1	0.57824644913711764627
-b	overlap drop 0.3	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	q3	0.83632356336964497334
-b	overlap drop 0.3	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_high	0.91733827537024459353
-b	overlap drop 0.3	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_low	0.25518363191621801223
-b	overlap drop 0.3	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.62881481788627424656
-b	overlap drop 0.3	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.44305835945617139116
-b	overlap drop 0.3	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.73371142467685890320
-b	overlap drop 0.3	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	0.86090693671635187822
-b	overlap drop 0.3	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.08746793900880316108
-b	overlap drop 0.3	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.97313467018442811884
-b	overlap drop 0.5	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	median	0.53295885821368371715
-b	overlap drop 0.5	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	q1	0.20723556611893778623
-b	overlap drop 0.5	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	q3	0.63783767885185405078
-b	overlap drop 0.5	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_high	0.82536717554055738510
-b	overlap drop 0.5	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_low	-0.00439534965612724347
-b	overlap drop 0.5	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.44755312246784217933
-b	overlap drop 0.5	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.18529876375366607921
-b	overlap drop 0.5	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.60358312550268811147
-b	overlap drop 0.5	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	0.81959308117317086761
-b	overlap drop 0.5	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.04816574212276884120
-b	overlap drop 0.5	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.97420567061377938423
-b	overlap drop 0.5	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	median	0.50150936267383505740
-b	overlap drop 0.5	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	q1	0.15126455066589011844
-b	overlap drop 0.5	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	q3	0.62700202387387415914
-b	overlap drop 0.5	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_high	0.81915487798745378889
-b	overlap drop 0.5	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_low	-0.04202897832379340337
-b	overlap drop 0.5	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.33685420926721243440
-b	overlap drop 0.5	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.12533855770902205262
-b	overlap drop 0.5	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.55278385164580035038
-b	overlap drop 0.5	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	0.74335370587314597568
-b	overlap drop 0.5	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.01106163571350520826
-b	overlap drop 0.5	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.89933540960377311713
-c	overlap impute 0	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	median	0.99459053029269173241
-c	overlap impute 0	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	q1	0.96429253981840457044
-c	overlap impute 0	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	q3	0.99945905302926918434
-c	overlap impute 0	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_high	1.00000000000000000000
-c	overlap impute 0	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_low	0.93269681588337594036
-c	overlap impute 0	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.99257550932872373739
-c	overlap impute 0	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.95689271224444816255
-c	overlap impute 0	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	1.00000000000000000000
-c	overlap impute 0	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-c	overlap impute 0	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.90883107576597721433
-c	overlap impute 0	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	1.00000000000000000000
-c	overlap impute 0	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	median	0.98153372606902200559
-c	overlap impute 0	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	q1	0.93441882585922764193
-c	overlap impute 0	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	q3	0.99575092178853585878
-c	overlap impute 0	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_high	1.00000000000000000000
-c	overlap impute 0	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_low	0.90102747724135812124
-c	overlap impute 0	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.93157417179669788077
-c	overlap impute 0	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.90011446148138740675
-c	overlap impute 0	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	0.96078492940534676592
-c	overlap impute 0	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	0.98947859442329400004
-c	overlap impute 0	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.84277187546709797505
-c	overlap impute 0	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99680664987853662140
-c	overlap impute 0.1	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	median	0.99236830807046949587
-c	overlap impute 0.1	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	q1	0.95853194225424409591
-c	overlap impute 0.1	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	q3	0.99837715908780755303
-c	overlap impute 0.1	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_high	1.00000000000000000000
-c	overlap impute 0.1	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_low	0.91723601327187931354
-c	overlap impute 0.1	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.98917495794900611727
-c	overlap impute 0.1	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.94763413756927916687
-c	overlap impute 0.1	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	1.00000000000000000000
-c	overlap impute 0.1	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-c	overlap impute 0.1	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.91071093275427383862
-c	overlap impute 0.1	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99783621211707673737
-c	overlap impute 0.1	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	median	0.97957713944435287345
-c	overlap impute 0.1	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	q1	0.93312073563269692933
-c	overlap impute 0.1	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	q3	0.99250523996415096484
-c	overlap impute 0.1	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_high	0.99783621211707673737
-c	overlap impute 0.1	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_low	0.86497334479846688104
-c	overlap impute 0.1	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.91907696468400168488
-c	overlap impute 0.1	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.84739358420539545591
-c	overlap impute 0.1	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	0.96776692539916686631
-c	overlap impute 0.1	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	0.98712193610830345492
-c	overlap impute 0.1	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.78872557489604488978
-c	overlap impute 0.1	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99365740327018536870
-c	overlap impute 0.3	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	median	0.97486972472465627249
-c	overlap impute 0.3	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	q1	0.91567401316646535037
-c	overlap impute 0.3	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	q3	0.98868767534234747174
-c	overlap impute 0.3	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_high	1.00000000000000000000
-c	overlap impute 0.3	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_low	0.87887366605200312186
-c	overlap impute 0.3	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.97418065329561098764
-c	overlap impute 0.3	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.94007743298112067531
-c	overlap impute 0.3	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	0.99188274412084898035
-c	overlap impute 0.3	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-c	overlap impute 0.3	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.86328578653878185190
-c	overlap impute 0.3	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99350863635123010109
-c	overlap impute 0.3	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	median	0.92799084957751820646
-c	overlap impute 0.3	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	q1	0.85982387792931724846
-c	overlap impute 0.3	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	q3	0.96922124934042264144
-c	overlap impute 0.3	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_high	0.99134484846830672744
-c	overlap impute 0.3	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_low	0.82853479512349859082
-c	overlap impute 0.3	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.88383418421803794374
-c	overlap impute 0.3	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.81153634181228240241
-c	overlap impute 0.3	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	0.91215850371574036526
-c	overlap impute 0.3	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	0.98395669548161535101
-c	overlap impute 0.3	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.73828859042558780956
-c	overlap impute 0.3	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.97313467018442811884
-c	overlap impute 0.5	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	median	0.84915018917547968602
-c	overlap impute 0.5	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	q1	0.82207469047539749596
-c	overlap impute 0.5	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	q3	0.90828590062813208128
-c	overlap impute 0.5	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_high	0.96128253049110246042
-c	overlap impute 0.5	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_low	0.78762061076177269925
-c	overlap impute 0.5	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.88946296340385289092
-c	overlap impute 0.5	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.81886167428293177295
-c	overlap impute 0.5	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	0.95110834493953178015
-c	overlap impute 0.5	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	0.99350863635123010109
-c	overlap impute 0.5	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.77235483994044495937
-c	overlap impute 0.5	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.97420567061377938423
-c	overlap impute 0.5	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	median	0.76873089228652624616
-c	overlap impute 0.5	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	q1	0.73209080852243024751
-c	overlap impute 0.5	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	q3	0.84911937193169328975
-c	overlap impute 0.5	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_high	0.93733709332174042217
-c	overlap impute 0.5	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_low	0.62757135496998972535
-c	overlap impute 0.5	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.78948681168192957891
-c	overlap impute 0.5	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.69264719734313251465
-c	overlap impute 0.5	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	0.85879269965105109463
-c	overlap impute 0.5	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	0.94646908542907648432
-c	overlap impute 0.5	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.52136771153272076784
-c	overlap impute 0.5	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.89933540960377311713
-d	overlap impute 0	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	median	0.99567242423415336372
-d	overlap impute 0	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	q1	0.97998250808305908954
-d	overlap impute 0	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	q3	0.99945905302926918434
-d	overlap impute 0	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_high	1.00000000000000000000
-d	overlap impute 0	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_low	0.95594188571772031882
-d	overlap impute 0	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.99257550932872373739
-d	overlap impute 0	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.95689271224444816255
-d	overlap impute 0	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	1.00000000000000000000
-d	overlap impute 0	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-d	overlap impute 0	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.90883107576597721433
-d	overlap impute 0	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	1.00000000000000000000
-d	overlap impute 0	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	median	0.98467818180164012887
-d	overlap impute 0	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	q1	0.94221203535926834061
-d	overlap impute 0	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	q3	0.99729526514634592171
-d	overlap impute 0	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_high	1.00000000000000000000
-d	overlap impute 0	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_low	0.88986886215499216846
-d	overlap impute 0	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.93157417179669788077
-d	overlap impute 0	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.90011446148138740675
-d	overlap impute 0	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	0.96078492940534676592
-d	overlap impute 0	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	0.98947859442329400004
-d	overlap impute 0	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.84277187546709797505
-d	overlap impute 0	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99680664987853662140
-d	overlap impute 0.1	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	median	0.99459053029269173241
-d	overlap impute 0.1	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	q1	0.96794260439127000062
-d	overlap impute 0.1	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	q3	0.99891810605853836869
-d	overlap impute 0.1	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_high	1.00000000000000000000
-d	overlap impute 0.1	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_low	0.94516513863657181105
-d	overlap impute 0.1	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.98917495794900611727
-d	overlap impute 0.1	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.94763413756927916687
-d	overlap impute 0.1	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	1.00000000000000000000
-d	overlap impute 0.1	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-d	overlap impute 0.1	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.91071093275427383862
-d	overlap impute 0.1	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99783621211707673737
-d	overlap impute 0.1	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	median	0.97937337550017500298
-d	overlap impute 0.1	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	q1	0.94865328119984115851
-d	overlap impute 0.1	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	q3	0.99193096172886574546
-d	overlap impute 0.1	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_high	0.99783621211707673737
-d	overlap impute 0.1	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_low	0.94755792749898970495
-d	overlap impute 0.1	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.91907696468400168488
-d	overlap impute 0.1	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.84739358420539545591
-d	overlap impute 0.1	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	0.96776692539916686631
-d	overlap impute 0.1	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	0.98712193610830345492
-d	overlap impute 0.1	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.78872557489604488978
-d	overlap impute 0.1	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99365740327018536870
-d	overlap impute 0.3	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	median	0.97812838381357125606
-d	overlap impute 0.3	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	q1	0.94251358114674366195
-d	overlap impute 0.3	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	q3	0.99455959446600405993
-d	overlap impute 0.3	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_high	1.00000000000000000000
-d	overlap impute 0.3	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_low	0.89412387030639728369
-d	overlap impute 0.3	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.97418065329561098764
-d	overlap impute 0.3	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.94007743298112067531
-d	overlap impute 0.3	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	0.99188274412084898035
-d	overlap impute 0.3	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-d	overlap impute 0.3	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.86328578653878185190
-d	overlap impute 0.3	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99350863635123010109
-d	overlap impute 0.3	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	median	0.93628748922160420776
-d	overlap impute 0.3	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	q1	0.87200093367226083618
-d	overlap impute 0.3	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	q3	0.96584495090904387560
-d	overlap impute 0.3	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_high	0.98701727270246020218
-d	overlap impute 0.3	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_low	0.84103757840571735649
-d	overlap impute 0.3	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.88383418421803794374
-d	overlap impute 0.3	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.81153634181228240241
-d	overlap impute 0.3	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	0.91215850371574036526
-d	overlap impute 0.3	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	0.98395669548161535101
-d	overlap impute 0.3	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.73828859042558780956
-d	overlap impute 0.3	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.97313467018442811884
-d	overlap impute 0.5	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	median	0.86637995011774937559
-d	overlap impute 0.5	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	q1	0.82991689673923296766
-d	overlap impute 0.5	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	q3	0.93944657755807348121
-d	overlap impute 0.5	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_high	0.95858059678492013589
-d	overlap impute 0.5	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_low	0.75849930433645729178
-d	overlap impute 0.5	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.88946296340385289092
-d	overlap impute 0.5	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.81886167428293177295
-d	overlap impute 0.5	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	0.95110834493953178015
-d	overlap impute 0.5	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	0.99350863635123010109
-d	overlap impute 0.5	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.77235483994044495937
-d	overlap impute 0.5	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.97420567061377938423
-d	overlap impute 0.5	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	median	0.78171983331172345544
-d	overlap impute 0.5	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	q1	0.75882495667182481291
-d	overlap impute 0.5	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	q3	0.87969364990791820702
-d	overlap impute 0.5	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_high	0.92999758040164148820
-d	overlap impute 0.5	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_low	0.64720325076860507618
-d	overlap impute 0.5	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.78948681168192957891
-d	overlap impute 0.5	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.69264719734313251465
-d	overlap impute 0.5	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	0.85879269965105109463
-d	overlap impute 0.5	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	0.94646908542907648432
-d	overlap impute 0.5	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.52136771153272076784
-d	overlap impute 0.5	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.89933540960377311713
-e	full drop 0	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	median	1.00000000000000000000
-e	full drop 0	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	q1	0.98218301500710225582
-e	full drop 0	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	q3	1.00000000000000000000
-e	full drop 0	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_high	1.00000000000000000000
-e	full drop 0	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_low	0.97624402000946974844
-e	full drop 0	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	1.00000000000000000000
-e	full drop 0	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.98147591897304065078
-e	full drop 0	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	1.00000000000000000000
-e	full drop 0	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-e	full drop 0	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.97602248792502865893
-e	full drop 0	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	1.00000000000000000000
-e	full drop 0	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	median	0.99675431817561510606
-e	full drop 0	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	q1	0.96772621171557737796
-e	full drop 0	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	q3	1.00000000000000000000
-e	full drop 0	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_high	1.00000000000000000000
-e	full drop 0	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_low	0.92577383010747715808
-e	full drop 0	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.97571973521201271762
-e	full drop 0	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.94788295310444770081
-e	full drop 0	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.99366151736509022996
-e	full drop 0	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-e	full drop 0	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.92202259416910714585
-e	full drop 0	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99675431817561510606
-e	full drop 0.1	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	median	1.00000000000000000000
-e	full drop 0.1	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	q1	0.96972137892353604816
-e	full drop 0.1	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	q3	1.00000000000000000000
-e	full drop 0.1	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_high	1.00000000000000000000
-e	full drop 0.1	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_low	0.93211658298330224426
-e	full drop 0.1	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.99788854381999825272
-e	full drop 0.1	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.96318420513599156685
-e	full drop 0.1	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	1.00000000000000000000
-e	full drop 0.1	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-e	full drop 0.1	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.90861998335319271725
-e	full drop 0.1	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	1.00000000000000000000
-e	full drop 0.1	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	median	0.99675431817561510606
-e	full drop 0.1	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	q1	0.95592974205711489510
-e	full drop 0.1	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	q3	0.99783621211707673737
-e	full drop 0.1	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_high	1.00000000000000000000
-e	full drop 0.1	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_low	0.90532585050282110561
-e	full drop 0.1	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.95414038204676243637
-e	full drop 0.1	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.93002918819788860105
-e	full drop 0.1	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.98637361942478940513
-e	full drop 0.1	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	0.99577708763999661645
-e	full drop 0.1	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.91967731984951273105
-e	full drop 0.1	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99675431817561510606
-e	full drop 0.3	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	median	0.95487275819372618990
-e	full drop 0.3	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	q1	0.93551548366668302315
-e	full drop 0.3	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	q3	0.98440804730008335532
-e	full drop 0.3	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_high	0.99783621211707673737
-e	full drop 0.3	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_low	0.86546803714610831548
-e	full drop 0.3	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.94687916687023654383
-e	full drop 0.3	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.91071265768465947676
-e	full drop 0.3	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.98539443179026764419
-e	full drop 0.3	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-e	full drop 0.3	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.82734389237130478989
-e	full drop 0.3	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	1.00000000000000000000
-e	full drop 0.3	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	median	0.90872379645542222804
-e	full drop 0.3	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	q1	0.88775867775586803088
-e	full drop 0.3	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	q3	0.97032562928381405065
-e	full drop 0.3	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_high	0.97434853562245005154
-e	full drop 0.3	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_low	0.80277589391292270005
-e	full drop 0.3	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.81934643217875757770
-e	full drop 0.3	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.79665840349925365338
-e	full drop 0.3	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.89975430640765452495
-e	full drop 0.3	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	0.94263387195701686672
-e	full drop 0.3	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.66040501071624713170
-e	full drop 0.3	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99128641412900786456
-e	full drop 0.5	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	median	0.79298827138003336046
-e	full drop 0.5	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	q1	0.77717516054039670337
-e	full drop 0.5	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	q3	0.86829423365454816430
-e	full drop 0.5	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_high	0.92228649764928327670
-e	full drop 0.5	rf	central	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_low	0.76012990328825746911
-e	full drop 0.5	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.73239299098434873514
-e	full drop 0.5	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.70764612355965872403
-e	full drop 0.5	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.86850219007536044735
-e	full drop 0.5	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	0.89660213310056757763
-e	full drop 0.5	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.56341937799747465743
-e	full drop 0.5	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99680664987853662140
-e	full drop 0.5	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	median	0.75808769240462470229
-e	full drop 0.5	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	q1	0.70210590827093399824
-e	full drop 0.5	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	q3	0.84226188328675632988
-e	full drop 0.5	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_high	0.87307237825982952906
-e	full drop 0.5	rf	federated	test samples of five labs	drop_no_label	MCC, mean of five labs	whisker_low	0.55865972769536076381
-e	full drop 0.5	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.62017754141675407453
-e	full drop 0.5	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.51738155757298964765
-e	full drop 0.5	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.72519890742403680939
-e	full drop 0.5	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	0.79719911584244818048
-e	full drop 0.5	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.41346980196821081499
-e	full drop 0.5	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.97829148155871348269
-f	full drop 0	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	median	1.00000000000000000000
-f	full drop 0	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	q1	0.99373178672966300251
-f	full drop 0	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	q3	1.00000000000000000000
-f	full drop 0	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_high	1.00000000000000000000
-f	full drop 0	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_low	0.99164238230621737369
-f	full drop 0	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	1.00000000000000000000
-f	full drop 0	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.98147591897304065078
-f	full drop 0	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	1.00000000000000000000
-f	full drop 0	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-f	full drop 0	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.97602248792502865893
-f	full drop 0	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	1.00000000000000000000
-f	full drop 0	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	median	0.99561055258077812979
-f	full drop 0	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	q1	0.96566095424290976368
-f	full drop 0	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	q3	1.00000000000000000000
-f	full drop 0	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_high	1.00000000000000000000
-f	full drop 0	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_low	0.93243679528972844839
-f	full drop 0	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.97571973521201271762
-f	full drop 0	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.94788295310444770081
-f	full drop 0	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.99366151736509022996
-f	full drop 0	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-f	full drop 0	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.92202259416910714585
-f	full drop 0	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99675431817561510606
-f	full drop 0.1	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	median	1.00000000000000000000
-f	full drop 0.1	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	q1	0.98350348038011548013
-f	full drop 0.1	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	q3	1.00000000000000000000
-f	full drop 0.1	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_high	1.00000000000000000000
-f	full drop 0.1	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_low	0.96765799560309317950
-f	full drop 0.1	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.99788854381999825272
-f	full drop 0.1	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.96318420513599156685
-f	full drop 0.1	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	1.00000000000000000000
-f	full drop 0.1	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-f	full drop 0.1	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.90861998335319271725
-f	full drop 0.1	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	1.00000000000000000000
-f	full drop 0.1	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	median	0.99561398989485450084
-f	full drop 0.1	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	q1	0.95946199071081805787
-f	full drop 0.1	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	q3	0.99783621211707673737
-f	full drop 0.1	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_high	1.00000000000000000000
-f	full drop 0.1	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_low	0.90567041992253316529
-f	full drop 0.1	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.95414038204676243637
-f	full drop 0.1	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.93002918819788860105
-f	full drop 0.1	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.98637361942478940513
-f	full drop 0.1	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	0.99577708763999661645
-f	full drop 0.1	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.91967731984951273105
-f	full drop 0.1	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99675431817561510606
-f	full drop 0.3	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	median	0.96717741562838566161
-f	full drop 0.3	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	q1	0.93568477613719636121
-f	full drop 0.3	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	q3	0.98584772725205016553
-f	full drop 0.3	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_high	0.99783621211707673737
-f	full drop 0.3	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_low	0.91685873142803175906
-f	full drop 0.3	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.94687916687023654383
-f	full drop 0.3	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.91071265768465947676
-f	full drop 0.3	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.98539443179026764419
-f	full drop 0.3	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-f	full drop 0.3	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.82734389237130478989
-f	full drop 0.3	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	1.00000000000000000000
-f	full drop 0.3	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	median	0.92019110690338556946
-f	full drop 0.3	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	q1	0.89713810303299701410
-f	full drop 0.3	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	q3	0.96505074556983139189
-f	full drop 0.3	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_high	0.97660053053159745495
-f	full drop 0.3	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_low	0.82566964539928577871
-f	full drop 0.3	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.81934643217875757770
-f	full drop 0.3	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.79665840349925365338
-f	full drop 0.3	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.89975430640765452495
-f	full drop 0.3	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	0.94263387195701686672
-f	full drop 0.3	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.66040501071624713170
-f	full drop 0.3	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99128641412900786456
-f	full drop 0.5	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	median	0.80068203441882734861
-f	full drop 0.5	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	q1	0.77252196086611324422
-f	full drop 0.5	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	q3	0.88663401275468656237
-f	full drop 0.5	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_high	0.91493079268696997364
-f	full drop 0.5	rf	central	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_low	0.76427474254083227478
-f	full drop 0.5	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.73239299098434873514
-f	full drop 0.5	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.70764612355965872403
-f	full drop 0.5	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.86850219007536044735
-f	full drop 0.5	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	0.89660213310056757763
-f	full drop 0.5	rf	central	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.56341937799747465743
-f	full drop 0.5	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99680664987853662140
-f	full drop 0.5	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	median	0.75768766484033134301
-f	full drop 0.5	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	q1	0.70813076678029829303
-f	full drop 0.5	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	q3	0.84248096252318271926
-f	full drop 0.5	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_high	0.87389885204445072464
-f	full drop 0.5	rf	federated	test samples of five labs	drop_dcombat	MCC, mean of five labs	whisker_low	0.58245761629389747327
-f	full drop 0.5	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	median	0.62017754141675407453
-f	full drop 0.5	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q1	0.51738155757298964765
-f	full drop 0.5	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	q3	0.72519890742403680939
-f	full drop 0.5	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_high	0.79719911584244818048
-f	full drop 0.5	rf	federated	test samples of five labs	drop_uncorrected	MCC, mean of five labs	whisker_low	0.41346980196821081499
-f	full drop 0.5	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.97829148155871348269
-g	full impute 0	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	median	1.00000000000000000000
-g	full impute 0	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	q1	0.98218301500710225582
-g	full impute 0	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	q3	1.00000000000000000000
-g	full impute 0	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_high	1.00000000000000000000
-g	full impute 0	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_low	0.97624402000946974844
-g	full impute 0	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	1.00000000000000000000
-g	full impute 0	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.98147591897304065078
-g	full impute 0	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	1.00000000000000000000
-g	full impute 0	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-g	full impute 0	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.97602248792502865893
-g	full impute 0	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	1.00000000000000000000
-g	full impute 0	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	median	0.99675431817561510606
-g	full impute 0	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	q1	0.96772621171557737796
-g	full impute 0	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	q3	1.00000000000000000000
-g	full impute 0	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_high	1.00000000000000000000
-g	full impute 0	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_low	0.92577383010747715808
-g	full impute 0	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.97571973521201271762
-g	full impute 0	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.94788295310444770081
-g	full impute 0	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	0.99366151736509022996
-g	full impute 0	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-g	full impute 0	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.92202259416910714585
-g	full impute 0	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99675431817561510606
-g	full impute 0.1	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	median	1.00000000000000000000
-g	full impute 0.1	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	q1	0.98172899193895590830
-g	full impute 0.1	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	q3	1.00000000000000000000
-g	full impute 0.1	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_high	1.00000000000000000000
-g	full impute 0.1	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_low	0.97635991854624892827
-g	full impute 0.1	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	1.00000000000000000000
-g	full impute 0.1	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.98436111281570626286
-g	full impute 0.1	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	1.00000000000000000000
-g	full impute 0.1	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-g	full impute 0.1	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.98059067567622382189
-g	full impute 0.1	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	1.00000000000000000000
-g	full impute 0.1	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	median	0.99675431817561510606
-g	full impute 0.1	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	q1	0.96094045987426257582
-g	full impute 0.1	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	q3	1.00000000000000000000
-g	full impute 0.1	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_high	1.00000000000000000000
-g	full impute 0.1	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_low	0.93616321490422949037
-g	full impute 0.1	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.97912733273303564907
-g	full impute 0.1	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.94659451632533586629
-g	full impute 0.1	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	0.99675431817561510606
-g	full impute 0.1	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-g	full impute 0.1	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.87926383668917240666
-g	full impute 0.1	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99675431817561510606
-g	full impute 0.3	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	median	1.00000000000000000000
-g	full impute 0.3	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	q1	0.96940323956550833451
-g	full impute 0.3	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	q3	1.00000000000000000000
-g	full impute 0.3	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_high	1.00000000000000000000
-g	full impute 0.3	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_low	0.93597792349282860069
-g	full impute 0.3	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	1.00000000000000000000
-g	full impute 0.3	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.97228121970570968724
-g	full impute 0.3	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	1.00000000000000000000
-g	full impute 0.3	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-g	full impute 0.3	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.94109366362534607742
-g	full impute 0.3	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	1.00000000000000000000
-g	full impute 0.3	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	median	0.98911918893200811986
-g	full impute 0.3	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	q1	0.94102309752584101243
-g	full impute 0.3	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	q3	0.99675431817561510606
-g	full impute 0.3	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_high	1.00000000000000000000
-g	full impute 0.3	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_low	0.90083591723919587135
-g	full impute 0.3	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.96937721979041513443
-g	full impute 0.3	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.93655843262154481188
-g	full impute 0.3	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	0.98124485593369448200
-g	full impute 0.3	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-g	full impute 0.3	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.91981232977504445714
-g	full impute 0.3	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99128641412900786456
-g	full impute 0.5	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	median	0.99122797978970900168
-g	full impute 0.5	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	q1	0.96602539453464408847
-g	full impute 0.5	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	q3	0.99729526514634592171
-g	full impute 0.5	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_high	1.00000000000000000000
-g	full impute 0.5	rf	central	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_low	0.95219904677672395632
-g	full impute 0.5	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.99350863635122999007
-g	full impute 0.5	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.94861786673796577585
-g	full impute 0.5	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	0.99732143099780667939
-g	full impute 0.5	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-g	full impute 0.5	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.88712211722688216753
-g	full impute 0.5	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99680664987853662140
-g	full impute 0.5	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	median	0.95878475187708489536
-g	full impute 0.5	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	q1	0.91124876993087644550
-g	full impute 0.5	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	q3	0.97127231127665747401
-g	full impute 0.5	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_high	0.98112097672951137373
-g	full impute 0.5	rf	federated	test samples of five labs	impute_no_label	MCC, mean of five labs	whisker_low	0.86256281619986552300
-g	full impute 0.5	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.93180704564564842407
-g	full impute 0.5	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.89058350726045909518
-g	full impute 0.5	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	0.96420930731757359400
-g	full impute 0.5	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	0.98928572399122671754
-g	full impute 0.5	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.86644254427032674215
-g	full impute 0.5	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.97829148155871348269
-h	full impute 0	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	median	1.00000000000000000000
-h	full impute 0	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	q1	0.99373178672966300251
-h	full impute 0	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	q3	1.00000000000000000000
-h	full impute 0	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_high	1.00000000000000000000
-h	full impute 0	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_low	0.99164238230621737369
-h	full impute 0	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	1.00000000000000000000
-h	full impute 0	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.98147591897304065078
-h	full impute 0	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	1.00000000000000000000
-h	full impute 0	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-h	full impute 0	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.97602248792502865893
-h	full impute 0	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	1.00000000000000000000
-h	full impute 0	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	median	0.99561055258077812979
-h	full impute 0	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	q1	0.96566095424290976368
-h	full impute 0	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	q3	1.00000000000000000000
-h	full impute 0	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_high	1.00000000000000000000
-h	full impute 0	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_low	0.93243679528972844839
-h	full impute 0	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.97571973521201271762
-h	full impute 0	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.94788295310444770081
-h	full impute 0	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	0.99366151736509022996
-h	full impute 0	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-h	full impute 0	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.92202259416910714585
-h	full impute 0	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99675431817561510606
-h	full impute 0.1	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	median	1.00000000000000000000
-h	full impute 0.1	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	q1	0.99349948239666407979
-h	full impute 0.1	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	q3	1.00000000000000000000
-h	full impute 0.1	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_high	1.00000000000000000000
-h	full impute 0.1	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_low	0.99133264319555214339
-h	full impute 0.1	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	1.00000000000000000000
-h	full impute 0.1	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.98436111281570626286
-h	full impute 0.1	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	1.00000000000000000000
-h	full impute 0.1	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-h	full impute 0.1	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.98059067567622382189
-h	full impute 0.1	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	1.00000000000000000000
-h	full impute 0.1	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	median	0.99459053029269173241
-h	full impute 0.1	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	q1	0.96827156679270998119
-h	full impute 0.1	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	q3	1.00000000000000000000
-h	full impute 0.1	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_high	1.00000000000000000000
-h	full impute 0.1	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_low	0.94102354340157068346
-h	full impute 0.1	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.97912733273303564907
-h	full impute 0.1	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.94659451632533586629
-h	full impute 0.1	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	0.99675431817561510606
-h	full impute 0.1	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-h	full impute 0.1	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.87926383668917240666
-h	full impute 0.1	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99675431817561510606
-h	full impute 0.3	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	median	1.00000000000000000000
-h	full impute 0.3	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	q1	0.99125719695935843312
-h	full impute 0.3	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	q3	1.00000000000000000000
-h	full impute 0.3	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_high	1.00000000000000000000
-h	full impute 0.3	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_low	0.98906419190678562803
-h	full impute 0.3	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	1.00000000000000000000
-h	full impute 0.3	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.97228121970570968724
-h	full impute 0.3	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	1.00000000000000000000
-h	full impute 0.3	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-h	full impute 0.3	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.94109366362534607742
-h	full impute 0.3	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	1.00000000000000000000
-h	full impute 0.3	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	median	0.99459053029269173241
-h	full impute 0.3	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	q1	0.95421701812486559025
-h	full impute 0.3	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	q3	0.99945905302926918434
-h	full impute 0.3	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_high	1.00000000000000000000
-h	full impute 0.3	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_low	0.90525724895644532619
-h	full impute 0.3	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.96937721979041513443
-h	full impute 0.3	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.93655843262154481188
-h	full impute 0.3	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	0.98124485593369448200
-h	full impute 0.3	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-h	full impute 0.3	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.91981232977504445714
-h	full impute 0.3	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99128641412900786456
-h	full impute 0.5	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	median	0.99567242423415336372
-h	full impute 0.5	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	q1	0.95889460800419212827
-h	full impute 0.5	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	q3	0.99729526514634592171
-h	full impute 0.5	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_high	1.00000000000000000000
-h	full impute 0.5	rf	central	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_low	0.91292281524368013024
-h	full impute 0.5	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.99350863635122999007
-h	full impute 0.5	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.94861786673796577585
-h	full impute 0.5	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	0.99732143099780667939
-h	full impute 0.5	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	1.00000000000000000000
-h	full impute 0.5	rf	central	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.88712211722688216753
-h	full impute 0.5	rf	central	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.99680664987853662140
-h	full impute 0.5	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	median	0.96164987219084685499
-h	full impute 0.5	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	q1	0.91404115070251679143
-h	full impute 0.5	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	q3	0.97437244438426284798
-h	full impute 0.5	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_high	0.98039683510233788244
-h	full impute 0.5	rf	federated	test samples of five labs	impute_dcombat	MCC, mean of five labs	whisker_low	0.86653046184908788518
-h	full impute 0.5	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	median	0.93180704564564842407
-h	full impute 0.5	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q1	0.89058350726045909518
-h	full impute 0.5	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	q3	0.96420930731757359400
-h	full impute 0.5	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_high	0.98928572399122671754
-h	full impute 0.5	rf	federated	test samples of five labs	impute_uncorrected	MCC, mean of five labs	whisker_low	0.86644254427032674215
-h	full impute 0.5	rf	federated	test samples of five labs	keep_no_label	MCC, mean of five labs	median	0.97829148155871348269
+a	overlap keep 0	rf	central	pooled test set	no_label	MCC, pooled test set	median	1.0000000000000000e+00
+a	overlap keep 0	rf	central	pooled test set	no_label	MCC, pooled test set	q1	9.8007265053551385e-01
+a	overlap keep 0	rf	central	pooled test set	no_label	MCC, pooled test set	q3	1.0000000000000000e+00
+a	overlap keep 0	rf	central	pooled test set	no_label	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+a	overlap keep 0	rf	central	pooled test set	no_label	MCC, pooled test set	whisker_low	9.7564021330090611e-01
+a	overlap keep 0	rf	central	pooled test set	uncorrected	MCC, pooled test set	median	1.0000000000000000e+00
+a	overlap keep 0	rf	central	pooled test set	uncorrected	MCC, pooled test set	q1	9.6117683370747442e-01
+a	overlap keep 0	rf	central	pooled test set	uncorrected	MCC, pooled test set	q3	1.0000000000000000e+00
+a	overlap keep 0	rf	central	pooled test set	uncorrected	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+a	overlap keep 0	rf	central	pooled test set	uncorrected	MCC, pooled test set	whisker_low	9.2238981287804633e-01
+a	overlap keep 0	rf	federated	pooled test set	no_label	MCC, pooled test set	median	9.9669692309092128e-01
+a	overlap keep 0	rf	federated	pooled test set	no_label	MCC, pooled test set	q1	9.7141673168257103e-01
+a	overlap keep 0	rf	federated	pooled test set	no_label	MCC, pooled test set	q3	1.0000000000000000e+00
+a	overlap keep 0	rf	federated	pooled test set	no_label	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+a	overlap keep 0	rf	federated	pooled test set	no_label	MCC, pooled test set	whisker_low	9.6703018867287793e-01
+a	overlap keep 0	rf	federated	pooled test set	uncorrected	MCC, pooled test set	median	9.6828133427806096e-01
+a	overlap keep 0	rf	federated	pooled test set	uncorrected	MCC, pooled test set	q1	9.5458687318624369e-01
+a	overlap keep 0	rf	federated	pooled test set	uncorrected	MCC, pooled test set	q3	9.7646111031963012e-01
+a	overlap keep 0	rf	federated	pooled test set	uncorrected	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+a	overlap keep 0	rf	federated	pooled test set	uncorrected	MCC, pooled test set	whisker_low	9.5194320608457428e-01
+a	overlap keep 0.1	rf	central	pooled test set	no_label	MCC, pooled test set	median	9.9778998741311231e-01
+a	overlap keep 0.1	rf	central	pooled test set	no_label	MCC, pooled test set	q1	9.6700372711087079e-01
+a	overlap keep 0.1	rf	central	pooled test set	no_label	MCC, pooled test set	q3	1.0000000000000000e+00
+a	overlap keep 0.1	rf	central	pooled test set	no_label	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+a	overlap keep 0.1	rf	central	pooled test set	no_label	MCC, pooled test set	whisker_low	9.5821498206804867e-01
+a	overlap keep 0.1	rf	central	pooled test set	uncorrected	MCC, pooled test set	median	9.9559191679747738e-01
+a	overlap keep 0.1	rf	central	pooled test set	uncorrected	MCC, pooled test set	q1	9.5974100864461209e-01
+a	overlap keep 0.1	rf	central	pooled test set	uncorrected	MCC, pooled test set	q3	9.9944749685327805e-01
+a	overlap keep 0.1	rf	central	pooled test set	uncorrected	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+a	overlap keep 0.1	rf	central	pooled test set	uncorrected	MCC, pooled test set	whisker_low	9.3403961933323176e-01
+a	overlap keep 0.1	rf	federated	pooled test set	no_label	MCC, pooled test set	median	9.9340539628460367e-01
+a	overlap keep 0.1	rf	federated	pooled test set	no_label	MCC, pooled test set	q1	9.4658538235287815e-01
+a	overlap keep 0.1	rf	federated	pooled test set	no_label	MCC, pooled test set	q3	9.9944749685327805e-01
+a	overlap keep 0.1	rf	federated	pooled test set	no_label	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+a	overlap keep 0.1	rf	federated	pooled test set	no_label	MCC, pooled test set	whisker_low	8.8875972911709267e-01
+a	overlap keep 0.1	rf	federated	pooled test set	uncorrected	MCC, pooled test set	median	9.5763695019417094e-01
+a	overlap keep 0.1	rf	federated	pooled test set	uncorrected	MCC, pooled test set	q1	9.1079980849631659e-01
+a	overlap keep 0.1	rf	federated	pooled test set	uncorrected	MCC, pooled test set	q3	9.7323877866253561e-01
+a	overlap keep 0.1	rf	federated	pooled test set	uncorrected	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+a	overlap keep 0.1	rf	federated	pooled test set	uncorrected	MCC, pooled test set	whisker_low	8.8090433948497093e-01
+a	overlap keep 0.3	rf	central	pooled test set	no_label	MCC, pooled test set	median	9.9336996223933693e-01
+a	overlap keep 0.3	rf	central	pooled test set	no_label	MCC, pooled test set	q1	9.6250090959287671e-01
+a	overlap keep 0.3	rf	central	pooled test set	no_label	MCC, pooled test set	q3	1.0000000000000000e+00
+a	overlap keep 0.3	rf	central	pooled test set	no_label	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+a	overlap keep 0.3	rf	central	pooled test set	no_label	MCC, pooled test set	whisker_low	9.1441212152006801e-01
+a	overlap keep 0.3	rf	central	pooled test set	uncorrected	MCC, pooled test set	median	9.9011426134677782e-01
+a	overlap keep 0.3	rf	central	pooled test set	uncorrected	MCC, pooled test set	q1	9.5356800194425517e-01
+a	overlap keep 0.3	rf	central	pooled test set	uncorrected	MCC, pooled test set	q3	9.9833631714871007e-01
+a	overlap keep 0.3	rf	central	pooled test set	uncorrected	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+a	overlap keep 0.3	rf	central	pooled test set	uncorrected	MCC, pooled test set	whisker_low	8.9820429184232220e-01
+a	overlap keep 0.3	rf	federated	pooled test set	no_label	MCC, pooled test set	median	9.7255846307765959e-01
+a	overlap keep 0.3	rf	federated	pooled test set	no_label	MCC, pooled test set	q1	9.1996249641873518e-01
+a	overlap keep 0.3	rf	federated	pooled test set	no_label	MCC, pooled test set	q3	9.9391629197493470e-01
+a	overlap keep 0.3	rf	federated	pooled test set	no_label	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+a	overlap keep 0.3	rf	federated	pooled test set	no_label	MCC, pooled test set	whisker_low	8.7411935843279687e-01
+a	overlap keep 0.3	rf	federated	pooled test set	uncorrected	MCC, pooled test set	median	9.0703660744570125e-01
+a	overlap keep 0.3	rf	federated	pooled test set	uncorrected	MCC, pooled test set	q1	9.0003678151765043e-01
+a	overlap keep 0.3	rf	federated	pooled test set	uncorrected	MCC, pooled test set	q3	9.4331552614997483e-01
+a	overlap keep 0.3	rf	federated	pooled test set	uncorrected	MCC, pooled test set	whisker_high	9.9115994965244913e-01
+a	overlap keep 0.3	rf	federated	pooled test set	uncorrected	MCC, pooled test set	whisker_low	8.6535829452349089e-01
+a	overlap keep 0.5	rf	central	pooled test set	no_label	MCC, pooled test set	median	9.7350131662388950e-01
+a	overlap keep 0.5	rf	central	pooled test set	no_label	MCC, pooled test set	q1	9.2465578059421039e-01
+a	overlap keep 0.5	rf	central	pooled test set	no_label	MCC, pooled test set	q3	9.9338787519621607e-01
+a	overlap keep 0.5	rf	central	pooled test set	no_label	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+a	overlap keep 0.5	rf	central	pooled test set	no_label	MCC, pooled test set	whisker_low	8.7597603188984574e-01
+a	overlap keep 0.5	rf	central	pooled test set	uncorrected	MCC, pooled test set	median	9.4916927045417698e-01
+a	overlap keep 0.5	rf	central	pooled test set	uncorrected	MCC, pooled test set	q1	9.2311250435155912e-01
+a	overlap keep 0.5	rf	central	pooled test set	uncorrected	MCC, pooled test set	q3	9.7457995490185867e-01
+a	overlap keep 0.5	rf	central	pooled test set	uncorrected	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+a	overlap keep 0.5	rf	central	pooled test set	uncorrected	MCC, pooled test set	whisker_low	8.4610460314437308e-01
+a	overlap keep 0.5	rf	federated	pooled test set	no_label	MCC, pooled test set	median	8.9252070701020481e-01
+a	overlap keep 0.5	rf	federated	pooled test set	no_label	MCC, pooled test set	q1	8.5986150352548274e-01
+a	overlap keep 0.5	rf	federated	pooled test set	no_label	MCC, pooled test set	q3	9.5122002983618881e-01
+a	overlap keep 0.5	rf	federated	pooled test set	no_label	MCC, pooled test set	whisker_high	9.8902080515609492e-01
+a	overlap keep 0.5	rf	federated	pooled test set	no_label	MCC, pooled test set	whisker_low	7.9123323727358041e-01
+a	overlap keep 0.5	rf	federated	pooled test set	uncorrected	MCC, pooled test set	median	7.8561149220674920e-01
+a	overlap keep 0.5	rf	federated	pooled test set	uncorrected	MCC, pooled test set	q1	7.3299803005602582e-01
+a	overlap keep 0.5	rf	federated	pooled test set	uncorrected	MCC, pooled test set	q3	8.1242783745577574e-01
+a	overlap keep 0.5	rf	federated	pooled test set	uncorrected	MCC, pooled test set	whisker_high	8.1359616239979005e-01
+a	overlap keep 0.5	rf	federated	pooled test set	uncorrected	MCC, pooled test set	whisker_low	6.3663151474553048e-01
+b	overlap drop 0	rf	central	pooled test set	drop_no_label	MCC, pooled test set	median	9.9447496853278072e-01
+b	overlap drop 0	rf	central	pooled test set	drop_no_label	MCC, pooled test set	q1	9.6356390619563836e-01
+b	overlap drop 0	rf	central	pooled test set	drop_no_label	MCC, pooled test set	q3	9.9944749685327805e-01
+b	overlap drop 0	rf	central	pooled test set	drop_no_label	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+b	overlap drop 0	rf	central	pooled test set	drop_no_label	MCC, pooled test set	whisker_low	9.3159721667221795e-01
+b	overlap drop 0	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	median	9.9230038999115977e-01
+b	overlap drop 0	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	q1	9.5588450376535739e-01
+b	overlap drop 0	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	q3	1.0000000000000000e+00
+b	overlap drop 0	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+b	overlap drop 0	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_low	9.0734321039873966e-01
+b	overlap drop 0	rf	central	pooled test set	keep_no_label	MCC, pooled test set	median	1.0000000000000000e+00
+b	overlap drop 0	rf	federated	pooled test set	drop_no_label	MCC, pooled test set	median	9.8122522856122896e-01
+b	overlap drop 0	rf	federated	pooled test set	drop_no_label	MCC, pooled test set	q1	9.3194207291001341e-01
+b	overlap drop 0	rf	federated	pooled test set	drop_no_label	MCC, pooled test set	q3	9.9559788778310376e-01
+b	overlap drop 0	rf	federated	pooled test set	drop_no_label	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+b	overlap drop 0	rf	federated	pooled test set	drop_no_label	MCC, pooled test set	whisker_low	9.0032418560708471e-01
+b	overlap drop 0	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	median	9.2508202114499527e-01
+b	overlap drop 0	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	q1	8.9064914072488610e-01
+b	overlap drop 0	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	q3	9.5909088813023025e-01
+b	overlap drop 0	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_high	9.8899638588542582e-01
+b	overlap drop 0	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_low	8.3156379214557730e-01
+b	overlap drop 0	rf	federated	pooled test set	keep_no_label	MCC, pooled test set	median	9.9669692309092128e-01
+b	overlap drop 0.1	rf	central	pooled test set	drop_no_label	MCC, pooled test set	median	9.5712940433911808e-01
+b	overlap drop 0.1	rf	central	pooled test set	drop_no_label	MCC, pooled test set	q1	8.8057253859521856e-01
+b	overlap drop 0.1	rf	central	pooled test set	drop_no_label	MCC, pooled test set	q3	9.9225871729618498e-01
+b	overlap drop 0.1	rf	central	pooled test set	drop_no_label	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+b	overlap drop 0.1	rf	central	pooled test set	drop_no_label	MCC, pooled test set	whisker_low	8.0504730218863396e-01
+b	overlap drop 0.1	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	median	9.3594396205251762e-01
+b	overlap drop 0.1	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	q1	8.8118537028631772e-01
+b	overlap drop 0.1	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	q3	9.7847425979400149e-01
+b	overlap drop 0.1	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+b	overlap drop 0.1	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_low	7.7402349279177574e-01
+b	overlap drop 0.1	rf	central	pooled test set	keep_no_label	MCC, pooled test set	median	9.9778998741311231e-01
+b	overlap drop 0.1	rf	federated	pooled test set	drop_no_label	MCC, pooled test set	median	9.2154604754881309e-01
+b	overlap drop 0.1	rf	federated	pooled test set	drop_no_label	MCC, pooled test set	q1	8.6773227766311745e-01
+b	overlap drop 0.1	rf	federated	pooled test set	drop_no_label	MCC, pooled test set	q3	9.6615559717031252e-01
+b	overlap drop 0.1	rf	federated	pooled test set	drop_no_label	MCC, pooled test set	whisker_high	9.9118383359495488e-01
+b	overlap drop 0.1	rf	federated	pooled test set	drop_no_label	MCC, pooled test set	whisker_low	7.2810487450719752e-01
+b	overlap drop 0.1	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	median	8.3224569939105275e-01
+b	overlap drop 0.1	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	q1	7.5394092581010042e-01
+b	overlap drop 0.1	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	q3	8.6152769442112820e-01
+b	overlap drop 0.1	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_high	9.7422995942528501e-01
+b	overlap drop 0.1	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_low	5.9744578708795193e-01
+b	overlap drop 0.1	rf	federated	pooled test set	keep_no_label	MCC, pooled test set	median	9.9340539628460367e-01
+b	overlap drop 0.3	rf	central	pooled test set	drop_no_label	MCC, pooled test set	median	7.4373967454555978e-01
+b	overlap drop 0.3	rf	central	pooled test set	drop_no_label	MCC, pooled test set	q1	6.6978909666200548e-01
+b	overlap drop 0.3	rf	central	pooled test set	drop_no_label	MCC, pooled test set	q3	8.5018252695246821e-01
+b	overlap drop 0.3	rf	central	pooled test set	drop_no_label	MCC, pooled test set	whisker_high	9.2462424595649928e-01
+b	overlap drop 0.3	rf	central	pooled test set	drop_no_label	MCC, pooled test set	whisker_low	4.2480065110210330e-01
+b	overlap drop 0.3	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	median	7.3359121417320261e-01
+b	overlap drop 0.3	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	q1	6.2123480241693474e-01
+b	overlap drop 0.3	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	q3	8.1925813216930932e-01
+b	overlap drop 0.3	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_high	9.0123284520518820e-01
+b	overlap drop 0.3	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_low	3.3170379241848036e-01
+b	overlap drop 0.3	rf	central	pooled test set	keep_no_label	MCC, pooled test set	median	9.9336996223933693e-01
+b	overlap drop 0.3	rf	federated	pooled test set	drop_no_label	MCC, pooled test set	median	7.2180798185441597e-01
+b	overlap drop 0.3	rf	federated	pooled test set	drop_no_label	MCC, pooled test set	q1	5.9738051787536273e-01
+b	overlap drop 0.3	rf	federated	pooled test set	drop_no_label	MCC, pooled test set	q3	8.3542364412785641e-01
+b	overlap drop 0.3	rf	federated	pooled test set	drop_no_label	MCC, pooled test set	whisker_high	9.0919265866992593e-01
+b	overlap drop 0.3	rf	federated	pooled test set	drop_no_label	MCC, pooled test set	whisker_low	2.6273411680953185e-01
+b	overlap drop 0.3	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	median	6.0344026149469698e-01
+b	overlap drop 0.3	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	q1	4.0175006173616079e-01
+b	overlap drop 0.3	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	q3	7.1532767214288506e-01
+b	overlap drop 0.3	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_high	8.5684797307301697e-01
+b	overlap drop 0.3	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_low	7.9312785759618920e-02
+b	overlap drop 0.3	rf	federated	pooled test set	keep_no_label	MCC, pooled test set	median	9.7255846307765959e-01
+b	overlap drop 0.5	rf	central	pooled test set	drop_no_label	MCC, pooled test set	median	5.1228135945925279e-01
+b	overlap drop 0.5	rf	central	pooled test set	drop_no_label	MCC, pooled test set	q1	2.2428406555129618e-01
+b	overlap drop 0.5	rf	central	pooled test set	drop_no_label	MCC, pooled test set	q3	6.2589861006697378e-01
+b	overlap drop 0.5	rf	central	pooled test set	drop_no_label	MCC, pooled test set	whisker_high	8.2075362554162690e-01
+b	overlap drop 0.5	rf	central	pooled test set	drop_no_label	MCC, pooled test set	whisker_low	-4.8994645857841633e-05
+b	overlap drop 0.5	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	median	4.3708296310233219e-01
+b	overlap drop 0.5	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	q1	1.8161563930079166e-01
+b	overlap drop 0.5	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	q3	5.9906178392689791e-01
+b	overlap drop 0.5	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_high	8.1647900293483799e-01
+b	overlap drop 0.5	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_low	4.6709210738374737e-02
+b	overlap drop 0.5	rf	central	pooled test set	keep_no_label	MCC, pooled test set	median	9.7350131662388950e-01
+b	overlap drop 0.5	rf	federated	pooled test set	drop_no_label	MCC, pooled test set	median	4.8593930528417950e-01
+b	overlap drop 0.5	rf	federated	pooled test set	drop_no_label	MCC, pooled test set	q1	1.8082562264731111e-01
+b	overlap drop 0.5	rf	federated	pooled test set	drop_no_label	MCC, pooled test set	q3	6.2344012172629326e-01
+b	overlap drop 0.5	rf	federated	pooled test set	drop_no_label	MCC, pooled test set	whisker_high	8.2850984992851573e-01
+b	overlap drop 0.5	rf	federated	pooled test set	drop_no_label	MCC, pooled test set	whisker_low	-3.9981735535058502e-02
+b	overlap drop 0.5	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	median	3.1945975938711607e-01
+b	overlap drop 0.5	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	q1	1.0736933296080416e-01
+b	overlap drop 0.5	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	q3	5.2897569212354001e-01
+b	overlap drop 0.5	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_high	7.3313617209587023e-01
+b	overlap drop 0.5	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_low	7.5317161452535366e-03
+b	overlap drop 0.5	rf	federated	pooled test set	keep_no_label	MCC, pooled test set	median	8.9252070701020481e-01
+c	overlap drop 0	rf	central	pooled test set	drop_dcombat	MCC, pooled test set	median	9.9557997482622462e-01
+c	overlap drop 0	rf	central	pooled test set	drop_dcombat	MCC, pooled test set	q1	9.7956214000392861e-01
+c	overlap drop 0	rf	central	pooled test set	drop_dcombat	MCC, pooled test set	q3	9.9944749685327805e-01
+c	overlap drop 0	rf	central	pooled test set	drop_dcombat	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+c	overlap drop 0	rf	central	pooled test set	drop_dcombat	MCC, pooled test set	whisker_low	9.5564995326680258e-01
+c	overlap drop 0	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	median	9.9230038999115977e-01
+c	overlap drop 0	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	q1	9.5588450376535739e-01
+c	overlap drop 0	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	q3	1.0000000000000000e+00
+c	overlap drop 0	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+c	overlap drop 0	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_low	9.0734321039873966e-01
+c	overlap drop 0	rf	central	pooled test set	keep_no_label	MCC, pooled test set	median	1.0000000000000000e+00
+c	overlap drop 0	rf	federated	pooled test set	drop_dcombat	MCC, pooled test set	median	9.8448093616353405e-01
+c	overlap drop 0	rf	federated	pooled test set	drop_dcombat	MCC, pooled test set	q1	9.4138003324897079e-01
+c	overlap drop 0	rf	federated	pooled test set	drop_dcombat	MCC, pooled test set	q3	9.9723748426639025e-01
+c	overlap drop 0	rf	federated	pooled test set	drop_dcombat	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+c	overlap drop 0	rf	federated	pooled test set	drop_dcombat	MCC, pooled test set	whisker_low	8.8926320570362072e-01
+c	overlap drop 0	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	median	9.2508202114499527e-01
+c	overlap drop 0	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	q1	8.9064914072488610e-01
+c	overlap drop 0	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	q3	9.5909088813023025e-01
+c	overlap drop 0	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_high	9.8899638588542582e-01
+c	overlap drop 0	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_low	8.3156379214557730e-01
+c	overlap drop 0	rf	federated	pooled test set	keep_no_label	MCC, pooled test set	median	9.9669692309092128e-01
+c	overlap drop 0.1	rf	central	pooled test set	drop_dcombat	MCC, pooled test set	median	9.6140048818266022e-01
+c	overlap drop 0.1	rf	central	pooled test set	drop_dcombat	MCC, pooled test set	q1	8.9491681092490072e-01
+c	overlap drop 0.1	rf	central	pooled test set	drop_dcombat	MCC, pooled test set	q3	9.8840897103909686e-01
+c	overlap drop 0.1	rf	central	pooled test set	drop_dcombat	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+c	overlap drop 0.1	rf	central	pooled test set	drop_dcombat	MCC, pooled test set	whisker_low	8.1870093072303496e-01
+c	overlap drop 0.1	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	median	9.3594396205251762e-01
+c	overlap drop 0.1	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	q1	8.8118537028631772e-01
+c	overlap drop 0.1	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	q3	9.7847425979400149e-01
+c	overlap drop 0.1	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+c	overlap drop 0.1	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_low	7.7402349279177574e-01
+c	overlap drop 0.1	rf	central	pooled test set	keep_no_label	MCC, pooled test set	median	9.9778998741311231e-01
+c	overlap drop 0.1	rf	federated	pooled test set	drop_dcombat	MCC, pooled test set	median	9.3137188256199521e-01
+c	overlap drop 0.1	rf	federated	pooled test set	drop_dcombat	MCC, pooled test set	q1	8.6791640602637221e-01
+c	overlap drop 0.1	rf	federated	pooled test set	drop_dcombat	MCC, pooled test set	q3	9.6730747842364995e-01
+c	overlap drop 0.1	rf	federated	pooled test set	drop_dcombat	MCC, pooled test set	whisker_high	9.9118383359495488e-01
+c	overlap drop 0.1	rf	federated	pooled test set	drop_dcombat	MCC, pooled test set	whisker_low	7.9834630781851545e-01
+c	overlap drop 0.1	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	median	8.3224569939105275e-01
+c	overlap drop 0.1	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	q1	7.5394092581010042e-01
+c	overlap drop 0.1	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	q3	8.6152769442112820e-01
+c	overlap drop 0.1	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_high	9.7422995942528501e-01
+c	overlap drop 0.1	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_low	5.9744578708795193e-01
+c	overlap drop 0.1	rf	federated	pooled test set	keep_no_label	MCC, pooled test set	median	9.9340539628460367e-01
+c	overlap drop 0.3	rf	central	pooled test set	drop_dcombat	MCC, pooled test set	median	7.5959313984140597e-01
+c	overlap drop 0.3	rf	central	pooled test set	drop_dcombat	MCC, pooled test set	q1	6.6750164823635405e-01
+c	overlap drop 0.3	rf	central	pooled test set	drop_dcombat	MCC, pooled test set	q3	8.4899913426977835e-01
+c	overlap drop 0.3	rf	central	pooled test set	drop_dcombat	MCC, pooled test set	whisker_high	9.2692744782545478e-01
+c	overlap drop 0.3	rf	central	pooled test set	drop_dcombat	MCC, pooled test set	whisker_low	4.1019435208842125e-01
+c	overlap drop 0.3	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	median	7.3359121417320261e-01
+c	overlap drop 0.3	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	q1	6.2123480241693474e-01
+c	overlap drop 0.3	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	q3	8.1925813216930932e-01
+c	overlap drop 0.3	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_high	9.0123284520518820e-01
+c	overlap drop 0.3	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_low	3.3170379241848036e-01
+c	overlap drop 0.3	rf	central	pooled test set	keep_no_label	MCC, pooled test set	median	9.9336996223933693e-01
+c	overlap drop 0.3	rf	federated	pooled test set	drop_dcombat	MCC, pooled test set	median	7.3545997817636399e-01
+c	overlap drop 0.3	rf	federated	pooled test set	drop_dcombat	MCC, pooled test set	q1	5.7379436997230004e-01
+c	overlap drop 0.3	rf	federated	pooled test set	drop_dcombat	MCC, pooled test set	q3	8.3429953189875528e-01
+c	overlap drop 0.3	rf	federated	pooled test set	drop_dcombat	MCC, pooled test set	whisker_high	9.1598464108366762e-01
+c	overlap drop 0.3	rf	federated	pooled test set	drop_dcombat	MCC, pooled test set	whisker_low	2.5187441433378305e-01
+c	overlap drop 0.3	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	median	6.0344026149469698e-01
+c	overlap drop 0.3	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	q1	4.0175006173616079e-01
+c	overlap drop 0.3	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	q3	7.1532767214288506e-01
+c	overlap drop 0.3	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_high	8.5684797307301697e-01
+c	overlap drop 0.3	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_low	7.9312785759618920e-02
+c	overlap drop 0.3	rf	federated	pooled test set	keep_no_label	MCC, pooled test set	median	9.7255846307765959e-01
+c	overlap drop 0.5	rf	central	pooled test set	drop_dcombat	MCC, pooled test set	median	5.3027704056787994e-01
+c	overlap drop 0.5	rf	central	pooled test set	drop_dcombat	MCC, pooled test set	q1	2.0544798754099847e-01
+c	overlap drop 0.5	rf	central	pooled test set	drop_dcombat	MCC, pooled test set	q3	6.3562761226923892e-01
+c	overlap drop 0.5	rf	central	pooled test set	drop_dcombat	MCC, pooled test set	whisker_high	8.2320331886900422e-01
+c	overlap drop 0.5	rf	central	pooled test set	drop_dcombat	MCC, pooled test set	whisker_low	-4.5302522553885517e-03
+c	overlap drop 0.5	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	median	4.3708296310233219e-01
+c	overlap drop 0.5	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	q1	1.8161563930079166e-01
+c	overlap drop 0.5	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	q3	5.9906178392689791e-01
+c	overlap drop 0.5	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_high	8.1647900293483799e-01
+c	overlap drop 0.5	rf	central	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_low	4.6709210738374737e-02
+c	overlap drop 0.5	rf	central	pooled test set	keep_no_label	MCC, pooled test set	median	9.7350131662388950e-01
+c	overlap drop 0.5	rf	federated	pooled test set	drop_dcombat	MCC, pooled test set	median	4.9800210204806111e-01
+c	overlap drop 0.5	rf	federated	pooled test set	drop_dcombat	MCC, pooled test set	q1	1.4961250881254334e-01
+c	overlap drop 0.5	rf	federated	pooled test set	drop_dcombat	MCC, pooled test set	q3	6.2428732936531484e-01
+c	overlap drop 0.5	rf	federated	pooled test set	drop_dcombat	MCC, pooled test set	whisker_high	8.1684673870968916e-01
+c	overlap drop 0.5	rf	federated	pooled test set	drop_dcombat	MCC, pooled test set	whisker_low	-4.2313545229115908e-02
+c	overlap drop 0.5	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	median	3.1945975938711607e-01
+c	overlap drop 0.5	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	q1	1.0736933296080416e-01
+c	overlap drop 0.5	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	q3	5.2897569212354001e-01
+c	overlap drop 0.5	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_high	7.3313617209587023e-01
+c	overlap drop 0.5	rf	federated	pooled test set	drop_uncorrected	MCC, pooled test set	whisker_low	7.5317161452535366e-03
+c	overlap drop 0.5	rf	federated	pooled test set	keep_no_label	MCC, pooled test set	median	8.9252070701020481e-01
+d	overlap impute 0	rf	central	pooled test set	impute_no_label	MCC, pooled test set	median	9.9447496853278072e-01
+d	overlap impute 0	rf	central	pooled test set	impute_no_label	MCC, pooled test set	q1	9.6356390619563836e-01
+d	overlap impute 0	rf	central	pooled test set	impute_no_label	MCC, pooled test set	q3	9.9944749685327805e-01
+d	overlap impute 0	rf	central	pooled test set	impute_no_label	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+d	overlap impute 0	rf	central	pooled test set	impute_no_label	MCC, pooled test set	whisker_low	9.3159721667221795e-01
+d	overlap impute 0	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	median	9.9230038999115977e-01
+d	overlap impute 0	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	q1	9.5588450376535739e-01
+d	overlap impute 0	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	q3	1.0000000000000000e+00
+d	overlap impute 0	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+d	overlap impute 0	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_low	9.0734321039873966e-01
+d	overlap impute 0	rf	central	pooled test set	keep_no_label	MCC, pooled test set	median	1.0000000000000000e+00
+d	overlap impute 0	rf	federated	pooled test set	impute_no_label	MCC, pooled test set	median	9.8122522856122896e-01
+d	overlap impute 0	rf	federated	pooled test set	impute_no_label	MCC, pooled test set	q1	9.3194207291001341e-01
+d	overlap impute 0	rf	federated	pooled test set	impute_no_label	MCC, pooled test set	q3	9.9559788778310376e-01
+d	overlap impute 0	rf	federated	pooled test set	impute_no_label	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+d	overlap impute 0	rf	federated	pooled test set	impute_no_label	MCC, pooled test set	whisker_low	9.0032418560708471e-01
+d	overlap impute 0	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	median	9.2508202114499527e-01
+d	overlap impute 0	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	q1	8.9064914072488610e-01
+d	overlap impute 0	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	q3	9.5909088813023025e-01
+d	overlap impute 0	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_high	9.8899638588542582e-01
+d	overlap impute 0	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_low	8.3156379214557730e-01
+d	overlap impute 0	rf	federated	pooled test set	keep_no_label	MCC, pooled test set	median	9.9669692309092128e-01
+d	overlap impute 0.1	rf	central	pooled test set	impute_no_label	MCC, pooled test set	median	9.9225274631055860e-01
+d	overlap impute 0.1	rf	central	pooled test set	impute_no_label	MCC, pooled test set	q1	9.5756742996243727e-01
+d	overlap impute 0.1	rf	central	pooled test set	impute_no_label	MCC, pooled test set	q3	9.9834249055983426e-01
+d	overlap impute 0.1	rf	central	pooled test set	impute_no_label	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+d	overlap impute 0.1	rf	central	pooled test set	impute_no_label	MCC, pooled test set	whisker_low	9.1603562245494063e-01
+d	overlap impute 0.1	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	median	9.8892538060797852e-01
+d	overlap impute 0.1	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	q1	9.4692712918770250e-01
+d	overlap impute 0.1	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	q3	1.0000000000000000e+00
+d	overlap impute 0.1	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+d	overlap impute 0.1	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_low	9.0944414286895281e-01
+d	overlap impute 0.1	rf	central	pooled test set	keep_no_label	MCC, pooled test set	median	9.9778998741311231e-01
+d	overlap impute 0.1	rf	federated	pooled test set	impute_no_label	MCC, pooled test set	median	9.7900300633900672e-01
+d	overlap impute 0.1	rf	federated	pooled test set	impute_no_label	MCC, pooled test set	q1	9.3157445790542026e-01
+d	overlap impute 0.1	rf	federated	pooled test set	impute_no_label	MCC, pooled test set	q3	9.9227065926743785e-01
+d	overlap impute 0.1	rf	federated	pooled test set	impute_no_label	MCC, pooled test set	whisker_high	9.9778998741311220e-01
+d	overlap impute 0.1	rf	federated	pooled test set	impute_no_label	MCC, pooled test set	whisker_low	8.6372436547682963e-01
+d	overlap impute 0.1	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	median	9.1469261065682095e-01
+d	overlap impute 0.1	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	q1	8.3555244309741894e-01
+d	overlap impute 0.1	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	q3	9.6626813313678828e-01
+d	overlap impute 0.1	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_high	9.8673911477668275e-01
+d	overlap impute 0.1	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_low	7.6364605871908409e-01
+d	overlap impute 0.1	rf	federated	pooled test set	keep_no_label	MCC, pooled test set	median	9.9340539628460367e-01
+d	overlap impute 0.3	rf	central	pooled test set	impute_no_label	MCC, pooled test set	median	9.7453479544672073e-01
+d	overlap impute 0.3	rf	central	pooled test set	impute_no_label	MCC, pooled test set	q1	9.1432138579378908e-01
+d	overlap impute 0.3	rf	central	pooled test set	impute_no_label	MCC, pooled test set	q3	9.8849640545767015e-01
+d	overlap impute 0.3	rf	central	pooled test set	impute_no_label	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+d	overlap impute 0.3	rf	central	pooled test set	impute_no_label	MCC, pooled test set	whisker_low	8.7820606794493572e-01
+d	overlap impute 0.3	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	median	9.7352362552743732e-01
+d	overlap impute 0.3	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	q1	9.3926781954816740e-01
+d	overlap impute 0.3	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	q3	9.9169400451412837e-01
+d	overlap impute 0.3	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+d	overlap impute 0.3	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_low	8.6275776350358946e-01
+d	overlap impute 0.3	rf	central	pooled test set	keep_no_label	MCC, pooled test set	median	9.9336996223933693e-01
+d	overlap impute 0.3	rf	federated	pooled test set	impute_no_label	MCC, pooled test set	median	9.2551486283381879e-01
+d	overlap impute 0.3	rf	federated	pooled test set	impute_no_label	MCC, pooled test set	q1	8.5648048439499080e-01
+d	overlap impute 0.3	rf	federated	pooled test set	impute_no_label	MCC, pooled test set	q3	9.6854292099842076e-01
+d	overlap impute 0.3	rf	federated	pooled test set	impute_no_label	MCC, pooled test set	whisker_high	9.9113553038178015e-01
+d	overlap impute 0.3	rf	federated	pooled test set	impute_no_label	MCC, pooled test set	whisker_low	8.2153774201510377e-01
+d	overlap impute 0.3	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	median	8.7667027733958958e-01
+d	overlap impute 0.3	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	q1	8.0863830748551990e-01
+d	overlap impute 0.3	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	q3	9.0864869950005867e-01
+d	overlap impute 0.3	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_high	9.8266284416492167e-01
+d	overlap impute 0.3	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_low	7.2231269231165474e-01
+d	overlap impute 0.3	rf	federated	pooled test set	keep_no_label	MCC, pooled test set	median	9.7255846307765959e-01
+d	overlap impute 0.5	rf	central	pooled test set	impute_no_label	MCC, pooled test set	median	8.4754139534142570e-01
+d	overlap impute 0.5	rf	central	pooled test set	impute_no_label	MCC, pooled test set	q1	8.1918270090670897e-01
+d	overlap impute 0.5	rf	central	pooled test set	impute_no_label	MCC, pooled test set	q3	9.0499903497553968e-01
+d	overlap impute 0.5	rf	central	pooled test set	impute_no_label	MCC, pooled test set	whisker_high	9.6028579555513505e-01
+d	overlap impute 0.5	rf	central	pooled test set	impute_no_label	MCC, pooled test set	whisker_low	7.8565361978858561e-01
+d	overlap impute 0.5	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	median	8.8830024081496639e-01
+d	overlap impute 0.5	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	q1	8.1732268075912473e-01
+d	overlap impute 0.5	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	q3	9.5034677396218359e-01
+d	overlap impute 0.5	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_high	9.9336996223933693e-01
+d	overlap impute 0.5	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_low	7.6987171368730789e-01
+d	overlap impute 0.5	rf	central	pooled test set	keep_no_label	MCC, pooled test set	median	9.7350131662388950e-01
+d	overlap impute 0.5	rf	federated	pooled test set	impute_no_label	MCC, pooled test set	median	7.6507684809595244e-01
+d	overlap impute 0.5	rf	federated	pooled test set	impute_no_label	MCC, pooled test set	q1	7.2634056320587703e-01
+d	overlap impute 0.5	rf	federated	pooled test set	impute_no_label	MCC, pooled test set	q3	8.4373144211995199e-01
+d	overlap impute 0.5	rf	federated	pooled test set	impute_no_label	MCC, pooled test set	whisker_high	9.3593676225583733e-01
+d	overlap impute 0.5	rf	federated	pooled test set	impute_no_label	MCC, pooled test set	whisker_low	6.2104925180583470e-01
+d	overlap impute 0.5	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	median	7.8095052587645997e-01
+d	overlap impute 0.5	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	q1	6.8469638265461474e-01
+d	overlap impute 0.5	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	q3	8.4677372248406924e-01
+d	overlap impute 0.5	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_high	9.4494221242245346e-01
+d	overlap impute 0.5	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_low	4.9777003165811190e-01
+d	overlap impute 0.5	rf	federated	pooled test set	keep_no_label	MCC, pooled test set	median	8.9252070701020481e-01
+e	overlap impute 0	rf	central	pooled test set	impute_dcombat	MCC, pooled test set	median	9.9557997482622462e-01
+e	overlap impute 0	rf	central	pooled test set	impute_dcombat	MCC, pooled test set	q1	9.7956214000392861e-01
+e	overlap impute 0	rf	central	pooled test set	impute_dcombat	MCC, pooled test set	q3	9.9944749685327805e-01
+e	overlap impute 0	rf	central	pooled test set	impute_dcombat	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+e	overlap impute 0	rf	central	pooled test set	impute_dcombat	MCC, pooled test set	whisker_low	9.5564995326680258e-01
+e	overlap impute 0	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	median	9.9230038999115977e-01
+e	overlap impute 0	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	q1	9.5588450376535739e-01
+e	overlap impute 0	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	q3	1.0000000000000000e+00
+e	overlap impute 0	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+e	overlap impute 0	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_low	9.0734321039873966e-01
+e	overlap impute 0	rf	central	pooled test set	keep_no_label	MCC, pooled test set	median	1.0000000000000000e+00
+e	overlap impute 0	rf	federated	pooled test set	impute_dcombat	MCC, pooled test set	median	9.8448093616353405e-01
+e	overlap impute 0	rf	federated	pooled test set	impute_dcombat	MCC, pooled test set	q1	9.4138003324897079e-01
+e	overlap impute 0	rf	federated	pooled test set	impute_dcombat	MCC, pooled test set	q3	9.9723748426639025e-01
+e	overlap impute 0	rf	federated	pooled test set	impute_dcombat	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+e	overlap impute 0	rf	federated	pooled test set	impute_dcombat	MCC, pooled test set	whisker_low	8.8926320570362072e-01
+e	overlap impute 0	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	median	9.2508202114499527e-01
+e	overlap impute 0	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	q1	8.9064914072488610e-01
+e	overlap impute 0	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	q3	9.5909088813023025e-01
+e	overlap impute 0	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_high	9.8899638588542582e-01
+e	overlap impute 0	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_low	8.3156379214557730e-01
+e	overlap impute 0	rf	federated	pooled test set	keep_no_label	MCC, pooled test set	median	9.9669692309092128e-01
+e	overlap impute 0.1	rf	central	pooled test set	impute_dcombat	MCC, pooled test set	median	9.9448691050403348e-01
+e	overlap impute 0.1	rf	central	pooled test set	impute_dcombat	MCC, pooled test set	q1	9.6738613061709566e-01
+e	overlap impute 0.1	rf	central	pooled test set	impute_dcombat	MCC, pooled test set	q3	9.9889499370655610e-01
+e	overlap impute 0.1	rf	central	pooled test set	impute_dcombat	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+e	overlap impute 0.1	rf	central	pooled test set	impute_dcombat	MCC, pooled test set	whisker_low	9.4462109523419158e-01
+e	overlap impute 0.1	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	median	9.8892538060797852e-01
+e	overlap impute 0.1	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	q1	9.4692712918770250e-01
+e	overlap impute 0.1	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	q3	1.0000000000000000e+00
+e	overlap impute 0.1	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+e	overlap impute 0.1	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_low	9.0944414286895281e-01
+e	overlap impute 0.1	rf	central	pooled test set	keep_no_label	MCC, pooled test set	median	9.9778998741311231e-01
+e	overlap impute 0.1	rf	federated	pooled test set	impute_dcombat	MCC, pooled test set	median	9.7894342739689866e-01
+e	overlap impute 0.1	rf	federated	pooled test set	impute_dcombat	MCC, pooled test set	q1	9.4796661664941617e-01
+e	overlap impute 0.1	rf	federated	pooled test set	impute_dcombat	MCC, pooled test set	q3	9.9170568195767839e-01
+e	overlap impute 0.1	rf	federated	pooled test set	impute_dcombat	MCC, pooled test set	whisker_high	9.9778998741311220e-01
+e	overlap impute 0.1	rf	federated	pooled test set	impute_dcombat	MCC, pooled test set	whisker_low	9.4683193216345862e-01
+e	overlap impute 0.1	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	median	9.1469261065682095e-01
+e	overlap impute 0.1	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	q1	8.3555244309741894e-01
+e	overlap impute 0.1	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	q3	9.6626813313678828e-01
+e	overlap impute 0.1	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_high	9.8673911477668275e-01
+e	overlap impute 0.1	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_low	7.6364605871908409e-01
+e	overlap impute 0.1	rf	federated	pooled test set	keep_no_label	MCC, pooled test set	median	9.9340539628460367e-01
+e	overlap impute 0.3	rf	central	pooled test set	impute_dcombat	MCC, pooled test set	median	9.7786188662297868e-01
+e	overlap impute 0.3	rf	central	pooled test set	impute_dcombat	MCC, pooled test set	q1	9.4112625834839891e-01
+e	overlap impute 0.3	rf	central	pooled test set	impute_dcombat	MCC, pooled test set	q3	9.9446879512165665e-01
+e	overlap impute 0.3	rf	central	pooled test set	impute_dcombat	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+e	overlap impute 0.3	rf	central	pooled test set	impute_dcombat	MCC, pooled test set	whisker_low	8.9379991728019947e-01
+e	overlap impute 0.3	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	median	9.7352362552743732e-01
+e	overlap impute 0.3	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	q1	9.3926781954816740e-01
+e	overlap impute 0.3	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	q3	9.9169400451412837e-01
+e	overlap impute 0.3	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_high	1.0000000000000000e+00
+e	overlap impute 0.3	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_low	8.6275776350358946e-01
+e	overlap impute 0.3	rf	central	pooled test set	keep_no_label	MCC, pooled test set	median	9.9336996223933693e-01
+e	overlap impute 0.3	rf	federated	pooled test set	impute_dcombat	MCC, pooled test set	median	9.3400580218578244e-01
+e	overlap impute 0.3	rf	federated	pooled test set	impute_dcombat	MCC, pooled test set	q1	8.7058869220006108e-01
+e	overlap impute 0.3	rf	federated	pooled test set	impute_dcombat	MCC, pooled test set	q3	9.6493497920505278e-01
+e	overlap impute 0.3	rf	federated	pooled test set	impute_dcombat	MCC, pooled test set	whisker_high	9.8673938915051040e-01
+e	overlap impute 0.3	rf	federated	pooled test set	impute_dcombat	MCC, pooled test set	whisker_low	8.3849657017451429e-01
+e	overlap impute 0.3	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	median	8.7667027733958958e-01
+e	overlap impute 0.3	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	q1	8.0863830748551990e-01
+e	overlap impute 0.3	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	q3	9.0864869950005867e-01
+e	overlap impute 0.3	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_high	9.8266284416492167e-01
+e	overlap impute 0.3	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_low	7.2231269231165474e-01
+e	overlap impute 0.3	rf	federated	pooled test set	keep_no_label	MCC, pooled test set	median	9.7255846307765959e-01
+e	overlap impute 0.5	rf	central	pooled test set	impute_dcombat	MCC, pooled test set	median	8.6494906754686052e-01
+e	overlap impute 0.5	rf	central	pooled test set	impute_dcombat	MCC, pooled test set	q1	8.2850066906896314e-01
+e	overlap impute 0.5	rf	central	pooled test set	impute_dcombat	MCC, pooled test set	q3	9.3815504383936910e-01
+e	overlap impute 0.5	rf	central	pooled test set	impute_dcombat	MCC, pooled test set	whisker_high	9.5795168391428209e-01
+e	overlap impute 0.5	rf	central	pooled test set	impute_dcombat	MCC, pooled test set	whisker_low	7.5640339605155948e-01
+e	overlap impute 0.5	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	median	8.8830024081496639e-01
+e	overlap impute 0.5	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	q1	8.1732268075912473e-01
+e	overlap impute 0.5	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	q3	9.5034677396218359e-01
+e	overlap impute 0.5	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_high	9.9336996223933693e-01
+e	overlap impute 0.5	rf	central	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_low	7.6987171368730789e-01
+e	overlap impute 0.5	rf	central	pooled test set	keep_no_label	MCC, pooled test set	median	9.7350131662388950e-01
+e	overlap impute 0.5	rf	federated	pooled test set	impute_dcombat	MCC, pooled test set	median	7.7895780165880324e-01
+e	overlap impute 0.5	rf	federated	pooled test set	impute_dcombat	MCC, pooled test set	q1	7.5659832429411600e-01
+e	overlap impute 0.5	rf	federated	pooled test set	impute_dcombat	MCC, pooled test set	q3	8.7705378442304460e-01
+e	overlap impute 0.5	rf	federated	pooled test set	impute_dcombat	MCC, pooled test set	whisker_high	9.2823136404834050e-01
+e	overlap impute 0.5	rf	federated	pooled test set	impute_dcombat	MCC, pooled test set	whisker_low	6.4349850179690948e-01
+e	overlap impute 0.5	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	median	7.8095052587645997e-01
+e	overlap impute 0.5	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	q1	6.8469638265461474e-01
+e	overlap impute 0.5	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	q3	8.4677372248406924e-01
+e	overlap impute 0.5	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_high	9.4494221242245346e-01
+e	overlap impute 0.5	rf	federated	pooled test set	impute_uncorrected	MCC, pooled test set	whisker_low	4.9777003165811190e-01
+e	overlap impute 0.5	rf	federated	pooled test set	keep_no_label	MCC, pooled test set	median	8.9252070701020481e-01

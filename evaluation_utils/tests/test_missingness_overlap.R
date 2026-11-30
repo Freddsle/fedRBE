@@ -126,7 +126,7 @@ edge <- campaign$downstream_panel(edge, meta)$table
 stopifnot(identical(edge$impute_retained, c(TRUE, FALSE)), all(edge$matched_retained),
           identical(edge$matched_clients, c(5, 4)))
 
-# Saved uniform draws pair severities and panels without consuming further RNG draws.
+# Saved uniform draws pair severities without consuming further RNG draws.
 truth <- rbind(condition_b = rep(c(rep(0, 10), rep(2, 5), rep(4, 5)), 5),
                condition_a = rep(c(rep(2, 10), rep(0, 10)), 5),
                latent = rep(c(rep(0, 14), rep(-2, 6)), 5),
@@ -148,9 +148,8 @@ severe <- campaign$mask_root(data, 0.5)
 stopifnot(identical(.Random.seed, rng_before), identical(data, original),
           anyNA(masked), sum(is.na(severe)) > sum(is.na(masked)),
           all(is.na(severe)[is.na(masked)]),
-          identical(campaign$mask_root(data, 0.1), masked),
-          identical(campaign$panel_data(masked, data, "full"), masked))
-partial <- campaign$panel_data(masked, data, "overlap")
+          identical(campaign$mask_root(data, 0.1), masked))
+partial <- campaign$panel_data(masked, data)
 for (lab in labs) {
   columns <- meta$lab == lab
   stopifnot(identical(partial[small_panel[, lab], columns, drop = FALSE],
@@ -274,23 +273,28 @@ campaign$shared$correct_fedrbe <- function(x, meta, arm) {
 data$uniform[] <- 0
 data$uniform[, c(1, 21, 41, 61, 81)] <- 1
 result <- campaign$evaluate_root(data)
-stopifnot(nrow(result$status) == 16L, length(calls) == 32L,
+stopifnot(nrow(result$status) == 8L, length(calls) == 16L,
           all(result$status$status == "ok"), all(result$status$max_diff == 0),
-          nrow(unique(result$status[c("panel", "target")])) == 8L,
+          all(result$status$panel == "overlap"), length(unique(result$status$target)) == 4L,
           !anyDuplicated(result$metrics[setdiff(names(result$metrics), "value")]),
-          nrow(result$missingness) == 40L,
-          all(is.na(result$metrics$value[result$metrics$panel == "full" &
-            result$metrics$presence == "3" & result$metrics$stage == "fedrbe" &
-            result$metrics$metric == "attenuation_condition"])))
+          !any(grepl("latent", result$metrics$metric)),
+          nrow(result$missingness) == 20L)
 agreement <- result$metrics[result$metrics$stage == "agreement", ]
 stopifnot(all(agreement$value[is.finite(agreement$value)] == 0))
+
+# At 0%, the features in all five panels are the same complete drop/impute inputs.
+baseline <- campaign$panel_data(campaign$mask_root(data, 0), data)
+baseline_filter <- campaign$downstream_panel(baseline, data$meta)$table
+stopifnot(identical(baseline_filter$complete_case, baseline_filter$impute_retained),
+          setequal(baseline_filter$feature[baseline_filter$complete_case],
+                   rownames(data$panel)[rowSums(data$panel) == 5L]))
 
 # Export preparation reuses each native fit, then masks all scoring states alike.
 # Stubs above exercise the boundary between native retention and learner matching.
 # Imputation needs one observed value per sample: the undetected samples keep "null".
 data$uniform["null", c(1, 21, 41, 61, 81)] <- 0
 data$observed["null", c(1, 21, 41, 61, 81)] <- -(1:5)
-exported <- campaign$downstream_inputs(data, 0.5, "overlap")
+exported <- campaign$downstream_inputs(data, 0.5)
 scoring_mask <- is.na(exported$matrices$uncorrected)
 for (state in names(exported$matrices)) {
   stopifnot(identical(is.na(exported$matrices[[state]]), scoring_mask),
@@ -302,7 +306,8 @@ stopifnot(identical(exported$matrices$no_label_central, exported$matrices$no_lab
           identical(exported$impute$no_label_central, exported$impute$no_label),
           identical(exported$matrices$truth[!scoring_mask],
                     data$truth[rownames(exported$matrices$truth), ][!scoring_mask]),
-          nrow(result$learner_eligibility) == 8L * 5L,
+          nrow(result$learner_eligibility) == 4L * 4L,
+          setequal(result$learner_eligibility$role, c("all", "A_DE", "B_DE", "null")),
           all(result$learner_eligibility$rf_features <=
                 result$learner_eligibility$total_features))
 
@@ -316,7 +321,7 @@ stopifnot(identical(rownames(filled), c("latent", "null")), !anyNA(filled),
           exported$imputed_cells == 5L,
           identical(filled["latent", c(1, 21, 41, 61, 81)],
                     data$observed["null", c(1, 21, 41, 61, 81)]),
-          identical(campaign$downstream_inputs(elsewhere, 0.5, "overlap")$impute$uncorrected[
+          identical(campaign$downstream_inputs(elsewhere, 0.5)$impute$uncorrected[
                       , meta$lab == "batch1"], filled[, meta$lab == "batch1"]),
           setequal(names(exported$corrections),
                    c("without_condition", "impute_without_condition")))
@@ -334,7 +339,7 @@ comparison <- exporter$compare_missingness_reference(current, reference_path)
 stopifnot(comparison$matched_metrics == 20L, comparison$max_absolute_difference < 1e-12)
 args <- c("--analysis", "missingness_overlap", "--scenario", "missingness_overlap_50",
           "--run", "1", "--out", tempfile(), "--reference", reference_path,
-          "--target", "0.5", "--panel", "overlap", "--inputs", input_path)
+          "--target", "0.5", "--inputs", input_path)
 stopifnot(exporter$parse_options(args)$target == 0.5)
 invalid <- args
 invalid[which(invalid == "0.5")] <- "0.4"
@@ -361,7 +366,7 @@ for (values in list(numeric(), NA_real_, c(4, NA_real_))) {
   summary <- report$overlap_summary_values(values)
   stopifnot(is.na(summary$mcse), is.na(summary$ci_low), is.na(summary$ci_high))
 }
-synthetic <- data.frame(root = 1:3, panel = "full", target = 0.1,
+synthetic <- data.frame(root = 1:3, panel = "overlap", target = 0.1,
                         arm = "without_condition", presence = "5", stage = "fedrbe",
                         metric = "attenuation_condition", value = c(0.9, 1, 1.1))
 summary <- report$overlap_group_summary(synthetic)

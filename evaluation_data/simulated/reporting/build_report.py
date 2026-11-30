@@ -10,12 +10,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-THREE = ("confounding_correction.py", "build_sr2_boxplots.R")
+THREE = ("confounding_correction.py", "build_sr2_boxplots.R", "build_variance_boxplots.R")
 FIVE = ("build_sr3_retention.py", "build_sr4_boxplots.R", "build_sr5_dcombat_boxplots.R")
 SCRIPTS = {"all": (*THREE, *FIVE, "table_values.py"), "three-client": THREE,
            "five-client": FIVE, "sr1": THREE[:1], "sr3": FIVE[:1]}
-# Figures the supplement does not show.
-CANDIDATES = {"dcombat_learning_training_only.png", "dcombat_learning_70_30_training_only.png"}
 
 
 def main(output=None, block="all"):
@@ -36,10 +34,9 @@ def main(output=None, block="all"):
             subprocess.run([binary, HERE / script, artifacts], cwd=tmp, check=True)
 
         target = Path(tmp) / "release" if output is not None else ROOT
-        destinations = {".png": target / "figures/suppl", "candidate": target / "figures/candidate",
+        destinations = {".png": target / "figures/suppl",
                         ".tsv": target / "evaluation_data/simulated/results/reported"}
-        files = [(path, destinations["candidate" if path.name in CANDIDATES else path.suffix]
-                  / path.name) for path in artifacts.iterdir()]
+        files = [(path, destinations[path.suffix] / path.name) for path in artifacts.iterdir()]
         for directory in destinations.values():
             directory.mkdir(parents=True, exist_ok=True)
         for source, destination in files:

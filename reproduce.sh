@@ -114,13 +114,6 @@ define_question DO_OVARIAN_RAW --default y \
         n to start from the committed harmonized data instead; the correction inputs
         (step 1e) are prepared either way."
 
-define_question DO_SIM30 --default n \
-    --ask "Regenerate all 30 simulated runs and their evaluation (several hours)?" \
-    --explain "The committed simulated data contain run 1 of each scenario, which is
-        enough for the federated-versus-central comparison. The 30-run statistics
-        (steps 1a and 4b) need all runs. Answer n to skip both and keep the committed
-        30-run results."
-
 define_question DO_NATIVE_CHECK --default y \
     --ask "Check the fedRBE protocol without Docker first (minutes)?" \
     --explain "Runs every federated experiment in one process, without Docker and SMPC,
@@ -148,7 +141,7 @@ define_question DO_CLASSIFICATION --default y \
     --ask "Run the random forest classification experiments (several hours)?" \
     --explain "Trains federated and centralized random forests on uncorrected and
         corrected data, with 70:30 splits and leave-one-cohort-out (steps 5a and 5b),
-        for Figures 4, S7 and S8. Answer n to plot the committed results instead."
+        for Figures 4, S6 and S7. Answer n to plot the committed results instead."
 
 define_question N_JOBS --kind int --default auto --if DO_CLASSIFICATION \
     --ask "How many classification units should run in parallel?" \
@@ -171,9 +164,9 @@ define_question DO_KMEANS_RERUN --default n \
 define_question DO_CONTROLLED_SIM --default n \
     --ask "Run the controlled simulation study (days)?" \
     --explain "The supplementary simulation study of evaluation_data/simulated/README.md
-        (steps 8a-8f): biological recovery under confounding, sample-size scaling,
-        missingness and feature overlap, and downstream learning. It has its own saved
-        results and is independent of the other steps."
+        (steps 8a-8g): biological recovery under confounding, sample-size scaling,
+        missingness and feature overlap, downstream learning, and variance partitioning.
+        It has its own saved results and is independent of the other steps."
 
 define_question SCALING_FULL --default n --if DO_CONTROLLED_SIM \
     --ask "Run the full sample-size scaling, up to 50,004 samples (~60 GB RAM per run)?" \
@@ -196,7 +189,7 @@ define_step 0 \
     --explain "Checks everything later steps need, so that a problem stops the run within
         minutes instead of hours in: the commands, the Docker daemon (when a Docker step
         runs), the Git LFS files, the locked pixi environment with its R notebook
-        kernel, the Figure S11 font, disk space and RAM, and the files that steps of
+        kernel, the Figure S1 font, disk space and RAM, and the files that steps of
         this run read but no step of this run writes. Runs at every start."
 
 step_0() {
@@ -247,7 +240,7 @@ check_environment() {
     if in_plan 7c; then
         # Ask matplotlib itself: the conda fc-list does not see system fonts
         if ! "${PX[@]}" python -c "from matplotlib import font_manager as f; f.findfont('Liberation Sans', fallback_to_default=False)"; then
-            echo "Figure S11 needs the Liberation Sans font (e.g. the fonts-liberation package)" >&2
+            echo "Figure S1 needs the Liberation Sans font (e.g. the fonts-liberation package)" >&2
             return 1
         fi
         echo "Liberation Sans available to matplotlib"
@@ -303,24 +296,11 @@ check_earlier_inputs() {
 }
 
 # --- 1. Inputs and central correction -------------------------------------
-define_step 1a --if DO_SIM30 \
-    --title "Simulated: generate 30 runs (00_data_simulation.ipynb, 1-2 h)" \
-    --explain "Simulates 30 runs of the three simulated scenarios (balanced, mildly and
-        strongly imbalanced; three labs each) with known batch and condition effects.
-        Writes before/intermediate/ and all_metadata.tsv per scenario. Only the 30-run
-        statistics (step 4b) need them; run 1 is committed."
-
-step_1a() {
-    run_nb evaluation_data/simulated/00_data_simulation.ipynb
-    require_fresh evaluation_data/simulated/{balanced,mild_imbalanced,strong_imbalanced}/all_metadata.tsv
-}
-
 define_step 1b \
     --title "Simulated: inputs + central correction (01_data_prep_and_central_RBE.ipynb)" \
     --explain "Prepares the client inputs of the simulated scenarios (before/lab*/) and
         corrects the pooled data centrally with limma (after/intensities_R_corrected.tsv),
-        the reference the federated result is compared with in step 3. With all 30 runs
-        present, it also corrects every run (after/runs/)."
+        the reference the federated result is compared with in step 3."
 
 step_1b() {
     run_nb evaluation_data/simulated/01_data_prep_and_central_RBE.ipynb
@@ -467,18 +447,7 @@ step_4a() {
         evaluation_data/ovarian_cancer/before/plots/norm_vs_tumor_plot_Rcorrected_UNION.png \
         evaluation_data/ccRCC_studies/plots/data_plot_Rcorrected.png \
         evaluation_data/quartet_multiomics/plots/{Transcriptomics,Proteomics,Metabolomics}_limma_after_diagnostics.png \
-        evaluation/eval_simulation/pca_plots/pca_{balanced,mild_imbalanced,strong_imbalanced}.png
-}
-
-define_step 4b --if DO_SIM30 \
-    --title "Simulated 30-run differences + variance partitioning (hours)" \
-    --explain "Recomputes the fedRBE-versus-limma differences of all 30 simulated runs per
-        scenario and plots the variance partitioning before and after correction, to
-        show that the agreement holds across repeated simulations."
-
-step_4b() {
-    x "${PX[@]}" Rscript evaluation/evaluation_simulated_30runs.R
-    require_fresh evaluation/eval_simulation/lmpv_plots
+        evaluation_data/simulated/plots/pca_{balanced,mild_imbalanced,strong_imbalanced}.png
 }
 
 # --- 5. Classification ----------------------------------------------------
@@ -519,11 +488,13 @@ step_5b() {
 define_step 5c \
     --title "Classification: metric boxplots" \
     --explain "Plots MCC and F1 per dataset and validation method from the classification
-        results, for both correction arms."
+        results, for both correction arms. The label-free F1 plots are Figures S16b,
+        S16c, S17a and S17b."
 
 step_5c() {
     x "${PX[@]}" python -u evaluation_classification_after_correction/analyse_classification_metric_report.py
-    require_fresh evaluation_classification_after_correction/plots/{label_aware,label_free}
+    require_fresh evaluation_classification_after_correction/plots/{label_aware,label_free} \
+        figures/suppl/Figure_S{16b,16c,17a,17b}.png
 }
 
 # --- 6. Clustering --------------------------------------------------------
@@ -555,24 +526,25 @@ step_6b() {
 
 # --- 7. Figures -----------------------------------------------------------
 define_step 7a \
-    --title "Figures 3, 4, S5, S7, S8" \
+    --title "Figures 3, 4, S2, S6, S7, S16a" \
     --explain "Draws Figure 3 (the four real datasets before and after correction, with
         the median variance fractions), Figure 4 with its statistical tests
-        (clustering and classification results of steps 5 and 6), and Figures S5, S7
-        and S8, for both correction arms. The arm the paper reports goes to
-        figures/main/ or figures/suppl/, the other one to figures/candidate/."
+        (clustering and classification results of steps 5 and 6), and Figures S2, S6,
+        S7 and S16a. Figure 3 uses the label-aware arm; the other scripts draw both
+        correction arms. The arm the paper reports goes to figures/main/ or
+        figures/suppl/, the other one to figures/candidate/, which Git ignores."
 
 step_7a() {
     local script
     # Unset the overrides, so every script draws both arms to the default paths
-    for script in aggregate_figure3 aggregate_figure4 quartet_separated_modality_pca_fixed_effect_variance; do
+    for script in plot_figure3 aggregate_figure4 quartet_separated_modality_pca_fixed_effect_variance; do
         x env -u CORRECTION_ARM -u FIGURE4_ARI_TABLE -u FIGURE4_RF_REPORT -u FIGURE4_OUTPUT \
             "${PX[@]}" Rscript "evaluation/${script}.R"
     done
-    require_fresh figures/main/{figure3_label_aware,figure4_no_label}.png \
-        figures/suppl/{figureS5_label_aware,figureS7_no_label,figureS8_no_label}.png \
-        figures/candidate/{figure3_no_label,figure4_label_aware,figureS5_no_label,figureS7_label_aware,figureS8_label_aware}.png \
-        figures/candidate/figure4_{no_label,label_aware}_statistics.png
+    require_fresh figures/main/Figure_{3,4}.png figures/suppl/Figure_S{2,6,7,16a}.png \
+        figures/candidate/Figure_{4,S6,S7,S16a}_label_aware.png \
+        figures/candidate/Figure_S2_no_label.png \
+        figures/candidate/Figure_4_{no_label,label_aware}_statistics.png
 }
 
 define_step 7b \
@@ -583,18 +555,18 @@ define_step 7b \
 step_7b() {
     x env -u PERFORMANCE_DATA_DIR -u PERFORMANCE_RUNTIME_OUTPUT -u PERFORMANCE_MEMORY_OUTPUT \
         "${PX[@]}" Rscript evaluation/aggregate_performance.R
-    require_fresh figures/suppl/performance_{runtime,memory}.png
+    require_fresh figures/suppl/Figure_S{21,22}.png
 }
 
 define_step 7c \
-    --title "Figure S11 (plot_feature_overlap.py)" \
+    --title "Figure S1 (plot_feature_overlap.py)" \
     --explain "Counts the features each client observes in the prepared inputs and
-        compares them with the features fedRBE corrected (Figure S11 and the overlap
+        compares them with the features fedRBE corrected (Figure S1 and the overlap
         tables under figures/)."
 
 step_7c() {
     x "${PX[@]}" python evaluation/plot_feature_overlap.py
-    require_fresh figures/suppl/Figure_S11.png figures/feature_overlap_{summary,intersections}.tsv
+    require_fresh figures/suppl/Figure_S1.png figures/feature_overlap_{summary,intersections}.tsv
 }
 
 # --- 8. Controlled simulation study ---------------------------------------
@@ -647,10 +619,11 @@ step_8c() {
 }
 
 define_step 8d --if DO_CONTROLLED_SIM \
-    --title "Controlled simulation: downstream utility under confounding (~1 day)" \
-    --explain "Random forests (leave-one-lab-out and within-lab 70:30) and k-means on
-        confounded simulated data: does correction help or hurt downstream learning
-        when labs and conditions are confounded."
+    --title "Controlled simulation: downstream utility under imbalance and confounding (~2 days)" \
+    --explain "Random forests (leave-one-lab-out and within-lab 70:30) and k-means on the
+        three sample-imbalance and four confounded designs (Figures S11 and S12): does
+        correction help or hurt downstream learning when labs differ in size or
+        condition mix."
 
 step_8d() {
     local rf kmeans common
@@ -658,7 +631,7 @@ step_8d() {
     kmeans="$(cs_dir confounding_kmeans)"
     # shellcheck disable=SC2054  # the commas belong to the option values
     common=(--runs 1,2,3,4,5,6,7,8,9,10 --learner-seeds 101,211,321,431,541
-            --reference evaluation_data/simulated/results/confounding_downstream/reference_metrics.tsv.gz)
+            --reference evaluation_data/simulated/robustness/run_metrics.tsv.gz)
     x "${PX[@]}" python evaluation_data/simulated/downstream_simulation.py \
         --rf-protocols loco within_lab_70_30 "${common[@]}" --out "$rf"
     x "${PX[@]}" python evaluation_data/simulated/downstream_simulation.py \
@@ -668,8 +641,8 @@ step_8d() {
 
 define_step 8e --if DO_CONTROLLED_SIM \
     --title "Controlled simulation: five-client missingness inputs" \
-    --explain "Simulates five clients for ten roots, two feature panels and four levels of
-        abundance-dependent missingness, and scores the correction on them. Step 8f
+    --explain "Simulates five clients with partially overlapping panels for ten roots and four
+        levels of abundance-dependent missingness, then scores the correction. Step 8f
         trains learners on these inputs."
 
 step_8e() {
@@ -685,19 +658,34 @@ step_8e() {
 define_step 8f --if "DO_CONTROLLED_SIM HAVE_DCOMBAT" --rerun-when-changed DCOMBAT_DIR \
     --title "Controlled simulation: missingness learners with d-ComBat" \
     --explain "Trains random forests on the missingness inputs of step 8e with label-free
-        correction (keep, drop and impute routes) and compares them with d-ComBat."
+        correction of all samples (keep, drop and impute routes) and compares them with
+        d-ComBat (Figures S13-S15)."
 
 step_8f() {
     local out
     out="$(cs_dir missingness_rf)"
     x "${PX[@]}" python evaluation_data/simulated/downstream_simulation.py \
         --analysis missingness_overlap --rf-protocols loco within_lab_70_30 \
+        --correction joint \
         --saved-inputs "${STATE_DIR}/controlled_sim/missingness_latest/runs" \
         --dcombat "$DCOMBAT_DIR" \
         --runs 1,2,3,4,5,6,7,8,9,10 --learner-seeds 101,211,321,431,541 \
         --reference evaluation_data/simulated/results/missingness_overlap/informative_missingness.tsv \
         --out "$out"
     require_fresh "$out"
+}
+
+define_step 8g --if DO_CONTROLLED_SIM \
+    --title "Controlled simulation: variance partitioning (hours)" \
+    --explain "Regenerates and corrects the 90 three-client datasets and splits the variance
+        of every A and B feature into lab and condition fractions before correction,
+        after both corrections and in the batch-free truth (Figure S9)."
+
+step_8g() {
+    local out
+    out="$(cs_dir variance_partition)"
+    x "${PX[@]}" Rscript evaluation_data/simulated/variance_partition.R --out "$out"
+    require_fresh "$out/variance_fractions.tsv.gz"
 }
 
 # ===========================================================================

@@ -28,7 +28,7 @@ or regenerate the analysis stages you need.
   - [4. Optional dataset diagnostics](#4-optional-dataset-diagnostics)
   - [5. Reproduce the classification analysis comparing fedRBE-corrected to uncorrected data](#5-reproduce-the-classification-analysis-comparing-fedrbe-corrected-to-uncorrected-data)
   - [6. Reproduce the clustering analysis comparing fedRBE-corrected to uncorrected data](#6-reproduce-the-clustering-analysis-comparing-fedrbe-corrected-to-uncorrected-data)
-  - [7. Generate Figures 3, 4, S5, S7 and S8 for each correction arm](#7-generate-figures-3-4-s5-s7-and-s8-for-each-correction-arm)
+  - [7. Generate Figures 3, 4, S2, S6, S7 and S16a](#7-generate-figures-3-4-s2-s6-s7-and-s16a)
 - [Repository structure](#repository-structure)
 - [Utility scripts overview](#utility-scripts-overview)
 - [Troubleshooting](#troubleshooting)
@@ -146,7 +146,7 @@ Recommended order:
 5. Run the [classification](#5-reproduce-the-classification-analysis-comparing-fedrbe-corrected-to-uncorrected-data)
    and [clustering](#6-reproduce-the-clustering-analysis-comparing-fedrbe-corrected-to-uncorrected-data)
    analyses, or inspect their available saved results.
-6. [Generate Figures 3, 4, S5, S7 and S8](#7-generate-figures-3-4-s5-s7-and-s8-for-each-correction-arm).
+6. [Generate Figures 3, 4, S2, S6, S7 and S16a](#7-generate-figures-3-4-s2-s6-s7-and-s16a).
 
 ### One-command reproduction
 
@@ -158,8 +158,8 @@ bash reproduce.sh
 ```
 
 It starts with a short questionnaire. You answer y/n for each expensive stage
-(raw ovarian preprocessing, the 30 simulated runs, Docker correction,
-classification, k-means rerun and the controlled simulation study) and set
+(raw ovarian preprocessing, Docker correction, classification, k-means
+rerun and the controlled simulation study) and set
 the number of parallel classification jobs. The run then continues in a
 detached `screen` session; the script prints the session name, the log
 (`reproduce_runs/<run>/reproduce.log`) and the status file
@@ -201,8 +201,7 @@ Paths below are relative to the repository root. Run shell commands there unless
 another working directory is specified. Run notebook kernels from the directory
 containing the notebook so their relative paths resolve correctly.
 
-Full simulated 30-run recalculation and federated clustering need the generated
-inputs described below.
+Federated clustering needs the generated inputs described below.
 
 ### 1. Preparing inputs and obtaining centrally corrected data
 
@@ -243,10 +242,7 @@ PDC000127, PXD030344, and PXD042844. `prepare_ccRCC_data.py` aligns their sample
 order, encodes `Condition`, and builds the union matrix. This route starts from
 prepared study inputs.
 
-For simulated data, committed run-1 inputs support single-run correction. For all
-30 runs, first run `evaluation_data/simulated/00_data_simulation.ipynb` (1–2 hours)
-to generate `before/intermediate/` and `all_metadata.tsv`, then rerun
-`01_data_prep_and_central_RBE.ipynb`, which writes `after/runs/`. The
+For simulated data, committed run-1 inputs support single-run correction. The
 [controlled simulation study](../evaluation_data/simulated/README.md) provides
 scripted biological-recovery, missingness/overlap and downstream-utility blocks
 with their own inputs and saved results.
@@ -367,33 +363,8 @@ The real datasets write their central-correction panels:
 `evaluation_data/{ecoli,ccRCC_studies}/plots/data_plot_Rcorrected.png`,
 `evaluation_data/ovarian_cancer/before/plots/norm_vs_tumor_plot_Rcorrected_UNION.png`
 and `evaluation_data/quartet_multiomics/plots/<Modality>_limma_after_diagnostics.png`.
-`simulated` writes the single-run PCA plots to `evaluation/eval_simulation/pca_plots/`
+`simulated` writes the single-run PCA plots to `evaluation_data/simulated/plots/`
 and prints the federated-versus-R differences.
-
-For the optional 30-run analysis, run from the repository root:
-
-```bash
-pixi run Rscript evaluation/evaluation_simulated_30runs.R
-```
-
-Cached plotting uses the committed
-`evaluation/eval_simulation/precomputed/simulated_30runs_lmpv_summary.tsv.gz`
-and reads the saved `evaluation/eval_simulation/<mode>/differences_fedRBE_R.tsv`
-tables. Variance-partitioning plots are written to
-`evaluation/eval_simulation/lmpv_plots/`.
-
-For each scenario with all 30 `<run>_FedSim_corrected.tsv` and
-`<run>_R_corrected.tsv` files under
-`evaluation_data/simulated/<mode>/after/runs/`, the script automatically
-recalculates its difference table before plotting, using that scenario's
-`all_metadata.tsv`. Full recalculation can take several hours.
-
-Without the summary cache, missing before-correction LMPV tables are computed
-from `evaluation_data/simulated/<mode>/before/intermediate/<run>_intensities_data.tsv`
-and `all_metadata.tsv`. Building the cache then requires both before- and
-after-correction per-run LMPV tables under
-`evaluation/eval_simulation/<mode>/lmvp/` for all 30 runs of all three scenarios;
-the script does not generate the after-correction LMPV tables.
 
 #### Controlled simulation study
 
@@ -403,7 +374,8 @@ and saved results; they run natively in the pixi environment without Docker.
 
 ### 5. Reproduce the classification analysis comparing fedRBE-corrected to uncorrected data
 
-Classification compares predictive performance before and after correction.
+Classification on the real datasets compares predictive performance before and
+after correction.
 To regenerate results, run both experiment types below from the repository root;
 the full evaluation can take several hours. To inspect committed results, skip
 the experiment runs and use the plotting command below. Results are labelled
@@ -436,8 +408,8 @@ all test samples (`All`) and per test cohort, for both learning types.
 pixi run python evaluation_classification_after_correction/run_classification_train_test_split.py
 ```
 
-This runs every dataset (`balanced`, `mild_imbalanced`, `strong_imbalanced`,
-`ecoli`, `ovarian_cancer`, `ccRCC_proteomics`, `quartet_multiomics`), both
+This runs every real dataset (`ecoli`, `ovarian_cancer`, `ccRCC_proteomics`,
+`quartet_multiomics`), both
 correction arms and ten repetitions (seeds 42–51, each seed is one split).
 Select runs with `--datasets`, `--arms label_free label_aware` and `--seeds`;
 use `--results-file` to choose the CSV, `--work-dir` for the temporary files
@@ -506,12 +478,13 @@ python3 evaluation_classification_after_correction/analyse_classification_metric
 ```
 Plots go to `evaluation_classification_after_correction/plots/{label_aware,label_free}/`:
 MCC, support-weighted F1 and macro F1 boxplots with dots for each validation method
-in the results. The confusion count rows are not plotted. Train/test and LOCO plots show each test cohort's score per seed.
+in the results. The label-free F1 plots are the paper's Figures S16b and S16c
+(weighted) and S17a and S17b (macro) and go to `figures/suppl/`. The confusion count rows are not plotted. Train/test and LOCO plots show each test cohort's score per seed.
 Use `--results-file` and `--plots-dir` to override paths. Plotting requires R.
 
 To rerun everything on a server, `run_rf_evaluations_screen.sh` starts a
 detached `screen` session that runs the train/test evaluation, then the LOCO
-evaluation, then the RF metric plots above, then Figures 4, S7 and S8 for both
+evaluation, then the RF metric plots above, then Figures 4, S6 and S7 for both
 correction arms (Step 7), and stops at the first failing step:
 
 ```bash
@@ -581,41 +554,42 @@ Add metrics to the appropriate helper; experiment writers select which to save.
 Scikit-learn returns MCC 0 for constant-class predictions; zero does not establish
 random guessing.
 
-### 7. Generate Figures 3, 4, S5, S7 and S8 for each correction arm
+### 7. Generate Figures 3, 4, S2, S6, S7 and S16a
 
 After batch correction, run from the repository root. Figure 4 also requires the
 classification and clustering results from Steps 5 and 6.
 
 ```bash
-for script in aggregate_figure3 aggregate_figure4 \
+for script in plot_figure3 aggregate_figure4 \
     quartet_separated_modality_pca_fixed_effect_variance; do
   pixi run Rscript "evaluation/$script.R"
 done
 ```
 
-Without `CORRECTION_ARM`, each script draws both arms; `CORRECTION_ARM=<arm>`
-draws only that arm.
+`plot_figure3.R` writes `figures/main/Figure_3.png` from the label-aware arm; the
+medians under its boxes are the variance fractions. Without `CORRECTION_ARM`, the
+other two scripts draw both arms; `CORRECTION_ARM=<arm>` draws only that arm.
 
-The scripts write `figure3_<arm>.png` and `figure4_<arm>.png` in `figures/main/`, and
-`figureS5_<arm>.png`, `figureS7_<arm>.png` and `figureS8_<arm>.png` in
-`figures/suppl/` for the arm the paper reports (`label_aware` for Figures 3 and S5,
-`no_label` for Figures 4, S7 and S8). The other arm goes to `figures/candidate/`.
-Figure 4 is drawn twice: `figure4_<arm>.png` without statistics and, in
-`figures/candidate/`, `figure4_<arm>_statistics.png` with significance brackets and
-the test caption.
-Figures 3 and S5 also write matching `_variance.tsv` files with median variance
+For the arm the paper reports (`label_aware` for Figure S2, `no_label` for Figures
+4, S6, S7 and S16a), the scripts write `figures/main/Figure_4.png` and
+`figures/suppl/Figure_S2.png`, `Figure_S6.png`, `Figure_S7.png` and `Figure_S16a.png`.
+The other arm goes to `figures/candidate/Figure_<number>_<arm>.png`; Git ignores
+that folder.
+Figure 4 is drawn twice: without statistics and, in `figures/candidate/`,
+`Figure_4_<arm>_statistics.png` with significance brackets and the test caption.
+Figure S2 also writes a matching `_variance.tsv` file with median variance
 fractions and feature counts. Figure 4 writes a matching `_statistics.tsv`
-covering Figures 4, S7 and S8.
-An `AMI` column in the clustering table adds Figure S12 and its rank tests.
+covering Figures 4, S6, S7 and S16a.
+Figure S16a shows the k-means AMI of the Figure 4a runs with its rank tests.
 
-#### Scenario comparisons in Figures 4, S7 and S8
+#### Scenario comparisons in Figures 4, S6 and S7
 
 Figures 4b (leave-one-cohort-out) and 4c (70:30) show one MCC per test cohort
-and seed and are overviews; their tests are per test cohort in Figures S7 and
-S8. Both correction arms use 10 runs per scenario (Figure 4a: ARI per dataset;
-Figure S7: MCC per held-out cohort; Figure S8: MCC per 70:30 test cohort).
-These show significance brackets in `figure4_<arm>_statistics.png`,
-`figureS7_<arm>.png` and `figureS8_<arm>.png`.
+and seed and are overviews; their tests are per test cohort in Figures S6 and
+S7. Both correction arms use 10 runs per scenario (Figure 4a: ARI per dataset;
+Figure S6: MCC per held-out cohort; Figure S7: MCC per 70:30 test cohort).
+These show significance brackets in `Figure_4_<arm>_statistics.png`,
+`Figure_S6.png` and `Figure_S7.png`.
 
 - C1/C2: before versus after correction within each learner; exact two-sided
   Wilcoxon signed-rank tests paired by seed, with Pratt's method for zeros.
@@ -643,11 +617,11 @@ Override paths with `FIGURE4_ARI_TABLE`, `FIGURE4_RF_REPORT` and `FIGURE4_OUTPUT
 
 Set `FIGURE4_OUTPUT` to a path ending in `.svg` to export Figure 4 as SVG.
 PNG is the default; a path without an extension gets `.png`. The annotated
-variant, the test table and Figures S7 and S8 are then written next to that path.
+variant, the test table and Figures S6 and S7 are then written next to that path.
 For example:
 
 ```bash
-CORRECTION_ARM=label_aware FIGURE4_OUTPUT=figures/candidate/figure4_label_aware.svg \
+CORRECTION_ARM=label_aware FIGURE4_OUTPUT=figures/candidate/Figure_4_label_aware.svg \
   pixi run Rscript evaluation/aggregate_figure4.R
 ```
 
@@ -662,24 +636,24 @@ The script reads every `*_performance_clients.csv` that
 (one row per client and run, from the Docker runs over the `internet` channel with a
 0.5 s query interval).
 
-Outputs: `figures/suppl/performance_runtime.png` (per dataset: total runtime, client
+Outputs: `figures/suppl/Figure_S22.png` (per dataset: total runtime, client
 computation and waiting time of all participants, with and without SMPC, and the
 coordinator's runtime split into client computation, aggregation and waiting) and
-`figures/suppl/performance_memory.png` (container and app process peak memory against the
+`figures/suppl/Figure_S21.png` (container and app process peak memory against the
 participant's data size). `PERFORMANCE_DATA_DIR` overrides the searched folder
 (default `evaluation_data`). `PERFORMANCE_RUNTIME_OUTPUT` and
 `PERFORMANCE_MEMORY_OUTPUT` override the default PNG paths. Use a `.png` or
 `.svg` extension to select the format. The script appends `.png` to paths
 without an extension.
 
-#### Feature overlap across clients (Figure S11)
+#### Feature overlap across clients (Figure S1)
 
 ```bash
 pixi run python evaluation/plot_feature_overlap.py
 ```
 
 Requires the Step 1 inputs, Step 2 label-free outputs, and Liberation Sans.
-Writes `figures/suppl/Figure_S11.png`, `figures/feature_overlap_summary.tsv`,
+Writes `figures/suppl/Figure_S1.png`, `figures/feature_overlap_summary.tsv`,
 and `figures/feature_overlap_intersections.tsv`.
 
 ---
@@ -715,13 +689,11 @@ fedRBE/
 │       ├── upset_plot.py
 │       └── utils_analyse.py
 ├── evaluation/                                 # Main evaluation scripts to produce results and figures
-│   ├── eval_simulation/                        # Evaluations on simulated data
-│   ├── aggregate_figure3.R                     # Figure 3
-│   ├── aggregate_figure4.R                     # Figure 4
+│   ├── plot_figure3.R                          # Figure 3
+│   ├── aggregate_figure4.R                     # Figures 4, S6, S7, S16a
 │   ├── dataset_diagnostics.R                   # Central-correction panels and simulated PCA
-│   ├── evaluation_simulated_30runs.R           # Simulated 30-run differences and variance partitioning
-│   ├── quartet_separated_modality_pca_fixed_effect_variance.R  # Figure S5
-│   ├── plot_feature_overlap.py                 # Figure S11
+│   ├── quartet_separated_modality_pca_fixed_effect_variance.R  # Figure S2
+│   ├── plot_feature_overlap.py                 # Figure S1
 ├── evaluation_classification_after_correction/ # Classification comparison scripts and outputs
 ├── evaluation_clusterization_after_correction/ # K-means comparison scripts and FeatureCloud app
 └── [other directories/files]

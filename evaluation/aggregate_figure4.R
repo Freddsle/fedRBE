@@ -7,19 +7,19 @@
 # Without CORRECTION_ARM, the script runs once per arm (label_aware, then
 # no_label). CORRECTION_ARM=label_aware or CORRECTION_ARM=no_label runs only that
 # arm, as does sourcing the script (default label_aware).
-# Each arm writes figure4_<arm>.png without statistics and
-# figure4_<arm>_statistics.png with significance brackets in panel a.
+# Each arm writes Figure 4 without statistics and Figure_4_<arm>_statistics.png with
+# significance brackets in panel a.
 # FIGURE4_ARI_TABLE, FIGURE4_RF_REPORT and FIGURE4_OUTPUT override the source and
 # output paths; an output path ending in .svg writes an SVG. The ARI table and
 # the output belong to one arm, so overriding them requires CORRECTION_ARM.
 # The script also writes the test table (<output>_statistics.tsv) next to the
-# Figure 4 output, Figure S7 (leave-one-cohort-out per held-out cohort with
-# brackets, figureS7_<arm>), Figure S8 (70:30 per test cohort with brackets,
-# figureS8_<arm>) and Figure S12 (k-means AMI per dataset with brackets,
-# figureS12_<arm>) when the clustering table contains AMI. For no_label, which
-# the paper reports, Figure 4 and the test table go to figures/main/, the
-# supplements to figures/suppl/ and the annotated Figure 4 to figures/candidate/.
-# The label_aware arm writes all figures to figures/candidate/.
+# Figure 4 output, Figure S6 (leave-one-cohort-out per held-out cohort with
+# brackets), Figure S7 (70:30 per test cohort with brackets) and, when the
+# clustering table contains AMI, Figure S16a (k-means AMI per dataset with brackets).
+# For no_label, which the paper reports, Figure_4.png and Figure_4_statistics.tsv go to
+# figures/main/, Figure_S6.png, Figure_S7.png and Figure_S16a.png to figures/suppl/,
+# and the annotated Figure 4 to figures/candidate/. The label_aware arm writes
+# Figure_<number>_label_aware files to figures/candidate/.
 # With FIGURE4_OUTPUT, every output goes next to that path.
 #
 # What the panels show. Every panel has four scenarios per dataset: central or
@@ -67,9 +67,7 @@ classification_path <- file.path(
   "results",
   "classification_metric_report.csv"
 )
-output_prefix <- "figure4_"
-output_path <- file.path(paper_figure_dir("main", "no_label"),
-                         paste0(output_prefix, CORRECTION_ARM, ".png"))
+output_path <- paper_figure_path("4", "main", "no_label")
 
 # Path overrides are absolute or relative to the repository root.
 resolve_figure4_path <- function(variable, default) {
@@ -81,8 +79,6 @@ ari_path <- resolve_figure4_path("FIGURE4_ARI_TABLE", ari_path)
 classification_path <- resolve_figure4_path("FIGURE4_RF_REPORT", classification_path)
 output_path <- resolve_figure4_path("FIGURE4_OUTPUT", output_path)
 exported <- nzchar(Sys.getenv("FIGURE4_OUTPUT"))
-supplementary_dir <- if (exported) dirname(output_path) else paper_figure_dir("suppl", "no_label")
-annotated_dir <- if (exported) dirname(output_path) else file.path("figures", "candidate")
 
 # Figure parameters: task ordering, scenario names, colors, seed counts and PNG size.
 
@@ -168,15 +164,15 @@ figure4_data <- prepare_figure4_plot_data(
   seeds_per_group = ari_seeds_per_group
 )
 
-# Exact rank tests over seeds: per dataset (panel a and Figure S12), per held-out
-# cohort (Figure S7) and per 70:30 test cohort (Figure S8). Panels b and c are overviews.
+# Exact rank tests over seeds: per dataset (panel a and the AMI plot), per held-out
+# cohort (Figure S6) and per 70:30 test cohort (Figure S7). Panels b and c are overviews.
 
-# Incomplete leave-one-cohort-out results skip panel b and Figure S7; errors of
-# panel a or Figure S8 recur in the second attempt and stop the script.
+# Incomplete leave-one-cohort-out results skip panel b and Figure S6; errors of
+# panel a or Figure S7 recur in the second attempt and stop the script.
 figure4_stats <- tryCatch(
   compute_figure4_statistics(figure4_data, CORRECTION_ARM),
   error = function(error) {
-    warning("Skipping panel b and Figure S7: ", conditionMessage(error), call. = FALSE)
+    warning("Skipping panel b and Figure S6: ", conditionMessage(error), call. = FALSE)
     NULL
   }
 )
@@ -219,9 +215,12 @@ build_figure4 <- function(annotations, caption) {
 
 figure4_extension <- tools::file_ext(output_path)
 if (!nzchar(figure4_extension)) figure4_extension <- "png"
-statistics_output_path <- file.path(annotated_dir, paste0(
-  basename(tools::file_path_sans_ext(output_path)), "_statistics.", figure4_extension
-))
+statistics_output_path <- if (exported) {
+  paste0(tools::file_path_sans_ext(output_path), "_statistics.", figure4_extension)
+} else {
+  file.path("figures", "candidate",
+            paste0("Figure_4_", CORRECTION_ARM, "_statistics.", figure4_extension))
+}
 figure4_variants <- list(
   list(path = output_path, plot = build_figure4(NULL, NULL)),
   list(path = statistics_output_path,
@@ -239,11 +238,17 @@ for (variant in figure4_variants) {
   cat("Saved Figure 4 to", saved_path, "\n")
 }
 
-supplementary_figure_path <- function(figure) {
-  file.path(supplementary_dir, paste0(figure, "_", CORRECTION_ARM, ".", figure4_extension))
+# Figures S6, S7 and S16a.
+supplementary_figure_path <- function(number) {
+  extension <- paste0(".", figure4_extension)
+  if (exported) {
+    return(file.path(dirname(output_path),
+                     paste0("Figure_", number, "_", CORRECTION_ARM, extension)))
+  }
+  paper_figure_path(number, "suppl", "no_label", extension)
 }
 
-# Figures S7 and S8: the panel b and c scores per test cohort, with the per-cohort
+# Figures S6 and S7: the panel b and c scores per test cohort, with the per-cohort
 # tests, in the Figure 4 output's format. Returns the brackets per task.
 
 save_per_cohort_figure <- function(data, figure, panel, description) {
@@ -275,24 +280,24 @@ save_per_cohort_figure <- function(data, figure, panel, description) {
     height = per_cohort_figure_height,
     dpi = figure_dpi
   )
-  cat("Saved Figure", sub("^figure", "", figure), "to", saved_path, "\n")
+  cat("Saved Figure", figure, "to", saved_path, "\n")
   annotations
 }
 
 if (has_loo) {
-  figureS7_annotations <- save_per_cohort_figure(
-    figure4_data$leave_one_cohort_out, "figureS7", "S7 LOCO",
+  figureS6_annotations <- save_per_cohort_figure(
+    figure4_data$leave_one_cohort_out, "S6", "S6 LOCO",
     "RF leave-one-cohort-out per held-out cohort"
   )
 }
-figureS8_annotations <- save_per_cohort_figure(
-  figure4_data$train_test_split, "figureS8", "S8 train/test",
+figureS7_annotations <- save_per_cohort_figure(
+  figure4_data$train_test_split, "S7", "S7 train/test",
   "RF 70:30 train-test split per test cohort"
 )
 
-# Figure S12 uses the same clustering runs as Figure 4a, scored with AMI.
+# Figure S16a uses the same clustering runs as Figure 4a, scored with AMI.
 if ("AMI" %in% names(figure4_data$ari)) {
-  figureS12_annotations <- figure4_annotation_data(figure4_stats, "S12 AMI")
+  figureS16a_annotations <- figure4_annotation_data(figure4_stats, "S16a AMI")
   ami_panel <- plot_figure4_clustering_panel(
     data = figure4_data$ari,
     metric = "AMI",
@@ -301,7 +306,7 @@ if ("AMI" %in% names(figure4_data$ari)) {
     scenario_order = scenario_order,
     scenario_colors = scenario_colors,
     point_size = point_size,
-    annotations = figureS12_annotations
+    annotations = figureS16a_annotations
   ) + ggplot2::labs(subtitle = clustering_feature_label, caption = statistics_caption)
   ami_figure <- list(
     panels = list(ami_panel),
@@ -310,10 +315,10 @@ if ("AMI" %in% names(figure4_data$ari)) {
   )
   saved_path <- save_grid_png(
     function() draw_figure4(ami_figure),
-    output_path = supplementary_figure_path("figureS12"),
+    output_path = supplementary_figure_path("S16a"),
     width = figure_width,
     height = 3.5,
     dpi = figure_dpi
   )
-  cat("Saved Figure S12 to", saved_path, "\n")
+  cat("Saved Figure S16a to", saved_path, "\n")
 }

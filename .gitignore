@@ -144,12 +144,10 @@ cython_debug/
 !**/individual_results/*/
 
 # to many files
-evaluation/eval_simulation/*/lmvp/*.tsv
 evaluation_data/simulated/*/after/runs/*.tsv
 evaluation_data/simulated/*/before/intermediate/*.tsv
 !evaluation_data/simulated/*/before/intermediate/1_intensities_data.tsv
-evaluation/eval_simulation/lmpv_plots/*.pdf
-/evaluation/eval_simulation/pca_plots/
+/evaluation_data/simulated/plots/
 
 # Classification evaluation: generated config files
 evaluation_data/**/config_forest.yaml
@@ -206,6 +204,8 @@ evaluation_data/quartet_multiomics/before/preparation_summary.tsv
 # Local robustness simulation checkpoints and logs
 /evaluation_data/simulated/robustness/runs/
 /evaluation_data/simulated/robustness/campaign.log
+# Figures of the correction arm the paper does not report stay local.
+/figures/candidate/
 # Generated simulation provenance stays local.
 /evaluation_data/simulated/**/provenance.txt
 /evaluation_data/simulated/**/*_provenance.txt

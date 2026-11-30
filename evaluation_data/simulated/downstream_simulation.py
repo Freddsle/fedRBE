@@ -54,7 +54,8 @@ if str(APP_ROOT) not in sys.path:
 from kmeans.Clustering import Clustering
 
 
-SCENARIOS = ("confounded_p50", "confounded_p30", "confounded_p15", "confounded_p05")
+SCENARIOS = ("confounded_p50", "confounded_p30", "confounded_p15", "confounded_p05",
+             "balanced", "mild_imbalanced", "strong_imbalanced")
 STATES = ("truth", "uncorrected", "no_label", "label_aware")
 # Missingness learning inputs by missing-value route. Keep: matched features with missing
 # values; drop: their complete features; impute: per-sample minimum, then no-label
@@ -696,7 +697,7 @@ def check_campaign_sources(args):
 
 def missingness_setting(scenario):
     prefix, panel, percent = scenario.split("_")
-    if prefix != "missingness" or panel not in ("full", "overlap") or percent not in ("00", "10", "30", "50"):
+    if prefix != "missingness" or panel != "overlap" or percent not in ("00", "10", "30", "50"):
         raise ValueError("Invalid missingness setting")
     return panel, int(percent) / 100
 
@@ -738,7 +739,7 @@ def _evaluate_dataset_job(job):
                    "--reference", str(args.reference.resolve())]
         if args.analysis == "missingness_overlap":
             command.extend(["--analysis", args.analysis, "--target", f"{target:g}",
-                            "--panel", panel, "--inputs", str(saved_input.resolve())])
+                            "--inputs", str(saved_input.resolve())])
         if args.dcombat is not None:
             command.extend(["--dcombat", str(args.dcombat.resolve())])
         with (staging / "generation.log").open("w") as log:
@@ -969,7 +970,6 @@ def main(argv=None):
                         help="Default: rf; for the confounding analysis with --correction joint "
                              "also kmeans, which clusters all samples")
     parser.add_argument("--targets", nargs="+", type=float, choices=(0, 0.1, 0.3, 0.5))
-    parser.add_argument("--panels", nargs="+", choices=("full", "overlap"))
     parser.add_argument("--saved-inputs", type=Path,
                         help="Saved missingness rootNNN_inputs.rds directory")
     parser.add_argument("--workers", type=int, choices=range(1, 5), default=1,
@@ -983,7 +983,7 @@ def main(argv=None):
                         help="Resume only matching, checksum-verified seed checkpoints")
     parser.add_argument("--dcombat", type=Path,
                         help="Distributed-ComBat reference code directory (missingness_overlap); "
-                             "adds the drop_dcombat and impute_dcombat states")
+                             "adds d-ComBat to the drop and impute routes")
     parser.add_argument("--states", nargs="+", choices=(*STATES, *ROUTE_STATES, *DCOMBAT_STATES),
                         help="Learn only these input states (default: all of the analysis)")
     args = parser.parse_args(argv)
@@ -997,26 +997,26 @@ def main(argv=None):
     if "kmeans" in args.tasks and not joint_confounding:
         parser.error("k-means clusters all samples of the confounding analysis and needs "
                      "--correction joint")
-    for name in ("rf_protocols", "tasks", "targets", "panels", "states"):
+    for name in ("rf_protocols", "tasks", "targets", "states"):
         values = getattr(args, name)
         if values is not None and len(values) != len(set(values)):
             parser.error(f"Duplicate {name}")
     if args.analysis == "confounding":
-        if args.saved_inputs is not None or args.targets is not None or args.panels is not None:
-            parser.error("--saved-inputs/--targets/--panels apply only to missingness_overlap")
+        if args.saved_inputs is not None or args.targets is not None:
+            parser.error("--saved-inputs/--targets apply only to missingness_overlap")
         args.scenarios = list(SCENARIOS) if args.scenarios is None else args.scenarios
         args.targets, args.panels = [], []
     else:
         if args.scenarios is not None:
-            parser.error("Use --targets and --panels for missingness_overlap")
+            parser.error("Use --targets for missingness_overlap")
         if args.saved_inputs is None or not args.saved_inputs.is_dir():
             parser.error("missingness_overlap requires --saved-inputs DIR")
         if any(not (args.saved_inputs / f"root{run:03d}_inputs.rds").is_file() for run in args.runs):
             parser.error("Missing selected rootNNN_inputs.rds")
         args.targets = [0.0, 0.1, 0.3, 0.5] if args.targets is None else args.targets
-        args.panels = ["full", "overlap"] if args.panels is None else args.panels
-        args.scenarios = [f"missingness_{panel}_{round(target * 100):02d}"
-                          for target in args.targets for panel in args.panels]
+        args.panels = ["overlap"]
+        args.scenarios = [f"missingness_overlap_{round(target * 100):02d}"
+                          for target in args.targets]
     missingness = args.analysis == "missingness_overlap"
     if args.dcombat is not None and (not missingness or not args.dcombat.is_dir()):
         parser.error("--dcombat takes the reference code directory and needs missingness_overlap")

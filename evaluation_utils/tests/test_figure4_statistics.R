@@ -124,11 +124,10 @@ for (arm in c("label_aware", "no_label")) {
   Sys.setenv(CORRECTION_ARM = arm, FIGURE4_OUTPUT = output)
   script <- new.env()
   source(file.path("evaluation", "aggregate_figure4.R"), local = script)
-  stopifnot(identical(script$output_prefix, "figure4_"))
   Sys.unsetenv(c("CORRECTION_ARM", "FIGURE4_OUTPUT"))
   statistics_file <- sub("\\.png$", "_statistics.tsv", output)
   annotated_file <- sub("\\.png$", "_statistics.png", output)
-  supplementary_files <- file.path(tempdir(), paste0(c("figureS7_", "figureS8_", "figureS12_"), arm, ".png"))
+  supplementary_files <- file.path(tempdir(), paste0(c("Figure_S6_", "Figure_S7_", "Figure_S16a_"), arm, ".png"))
   current_outputs <- c(output, annotated_file, statistics_file, supplementary_files)
   stopifnot(all(file.exists(current_outputs)),
             !any(current_outputs %in% verified_outputs),
@@ -148,7 +147,7 @@ for (arm in c("label_aware", "no_label")) {
   families <- split(seq_len(nrow(summary)), family)
   stopifnot(nrow(cohort_seeds) == 17L, all(cohort_seeds == 10L),
             nrow(split_seeds) == 17L, all(split_seeds == 10L),
-            identical(as.vector(table(summary$panel)[c("4a ARI", "S7 LOCO", "S8 train/test", "S12 AMI")]),
+            identical(as.vector(table(summary$panel)[c("4a ARI", "S6 LOCO", "S7 train/test", "S16a AMI")]),
                       c(16L, 68L, 68L, 16L)),
             all(summary$n_a == 10L), all(summary$n_b == 10L), nrow(saved) == 168L,
             identical(summary$paired, summary$contrast %in% c("C1", "C2")),
@@ -161,22 +160,22 @@ for (arm in c("label_aware", "no_label")) {
             identical(summary$relevant,
                       abs(summary$diff) >= figure4_min_difference - figure4_statistics_tolerance),
             nrow(figure4_annotation_data(summary, "4a ARI")) == 16L,
-            nrow(figure4_annotation_data(summary, "S7 LOCO")) == 68L,
-            nrow(figure4_annotation_data(summary, "S8 train/test")) == 68L,
-            nrow(figure4_annotation_data(summary, "S12 AMI")) == 16L)
+            nrow(figure4_annotation_data(summary, "S6 LOCO")) == 68L,
+            nrow(figure4_annotation_data(summary, "S7 train/test")) == 68L,
+            nrow(figure4_annotation_data(summary, "S16a AMI")) == 16L)
   stopifnot(
     identical(names(script$figure4_annotations), "ari"),
     identical(script$figure4_annotations$ari$label,
               summary$marker[summary$panel == "4a ARI"]),
-    identical(script$figureS12_annotations$label,
-              summary$marker[summary$panel == "S12 AMI"]),
+    identical(script$figureS16a_annotations$label,
+              summary$marker[summary$panel == "S16a AMI"]),
     identical(script$ami_panel$labels$y, "AMI"),
     identical(rlang::eval_tidy(script$ami_panel$mapping$y, script$ami_panel$data), data$ari$AMI),
-    length(script$figureS7_annotations) == 4L,
-    length(script$figureS8_annotations) == 4L
+    length(script$figureS6_annotations) == 4L,
+    length(script$figureS7_annotations) == 4L
   )
-  for (figure in c("S7 LOCO", "S8 train/test")) {
-    annotations <- if (figure == "S7 LOCO") script$figureS7_annotations else script$figureS8_annotations
+  for (figure in c("S6 LOCO", "S7 train/test")) {
+    annotations <- if (figure == "S6 LOCO") script$figureS6_annotations else script$figureS7_annotations
     for (task in names(annotations)) {
       expected <- summary$marker[summary$panel == figure & summary$dataset == one_line(task)]
       stopifnot(identical(annotations[[task]]$label, expected))
@@ -189,17 +188,17 @@ for (arm in c("label_aware", "no_label")) {
   # Match each output row to its actual plotted scores, including dataset/cohort keys.
   panels <- list(
     "4a ARI" = list(data = data$ari, label = "DatasetLabel", value = "ARI", seed = "Seed"),
-    "S7 LOCO" = list(data = loo, label = "predicted_client_name",
+    "S6 LOCO" = list(data = loo, label = "predicted_client_name",
                       value = "metric_value", seed = "seed"),
-    "S8 train/test" = list(data = split, label = "predicted_client_name",
+    "S7 train/test" = list(data = split, label = "predicted_client_name",
                            value = "metric_value", seed = "seed"),
-    "S12 AMI" = list(data = data$ari, label = "DatasetLabel", value = "AMI", seed = "Seed")
+    "S16a AMI" = list(data = data$ari, label = "DatasetLabel", value = "AMI", seed = "Seed")
   )
   for (i in seq_len(nrow(summary))) {
     row <- summary[i, ]
     panel <- panels[[row$panel]]
     scores <- panel$data[as.character(panel$data[[panel$label]]) == row$x_level, , drop = FALSE]
-    if (row$panel %in% c("S7 LOCO", "S8 train/test")) {
+    if (row$panel %in% c("S6 LOCO", "S7 train/test")) {
       scores <- scores[one_line(as.character(scores$Task)) == row$dataset, , drop = FALSE]
     }
     a <- scores[scores$Scenario == row$group_a, , drop = FALSE]

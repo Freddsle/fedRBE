@@ -29,10 +29,15 @@ correction_arm <- function() {
 }
 
 
-# Folder of a paper figure: figures/main or figures/suppl for the arm the paper
-# reports, figures/candidate for the other arm.
-paper_figure_dir <- function(section, reported_arm) {
-  file.path("figures", if (correction_arm() == reported_arm) section else "candidate")
+# Path of paper figure `number` (e.g. "4", "S2"): figures/<section>/Figure_<number>
+# for the arm the paper reports, figures/candidate/Figure_<number>_<arm> otherwise
+# (reported_arm = NULL when the paper reports other artwork).
+paper_figure_path <- function(number, section, reported_arm, suffix = ".png") {
+  arm <- correction_arm()
+  if (identical(arm, reported_arm)) {
+    return(file.path("figures", section, paste0("Figure_", number, suffix)))
+  }
+  file.path("figures", "candidate", paste0("Figure_", number, "_", arm, suffix))
 }
 
 
@@ -1070,9 +1075,18 @@ export_classification_plots <- function(results_file, plots_dir) {
                  "/", task, "; expected every recorded seed in every scenario", call. = FALSE)
           }
         }
-        path <- file.path(plots_dir, arm, paste0(
-          "classification_", tolower(metric), "_", tolower(cv), "_boxplot.png"
-        ))
+        # The label-free F1 plots are the paper's Figures S16b-c and S17a-b.
+        number <- if (arm == "label_free") {
+          c("weighted_F1_score|Leave-One-Cohort-Out" = "S16b",
+            "weighted_F1_score|Train-Test-Split" = "S16c",
+            "macro_F1_score|Leave-One-Cohort-Out" = "S17a",
+            "macro_F1_score|Train-Test-Split" = "S17b")[paste(metric, cv, sep = "|")]
+        } else NA
+        path <- if (is.na(number)) {
+          file.path(plots_dir, arm, paste0(
+            "classification_", tolower(metric), "_", tolower(cv), "_boxplot.png"
+          ))
+        } else file.path("figures", "suppl", paste0("Figure_", number, ".png"))
         panels[[path]] <- list(data = data, arm = arm, metric = metric, cv = cv)
       }
     }
@@ -1196,7 +1210,7 @@ make_figure4_plot <- function(
 }
 
 
-# Figures S7 and S8: the scores of Figure 4b (leave-one-cohort-out) or 4c (70:30)
+# Figures S6 and S7: the scores of Figure 4b (leave-one-cohort-out) or 4c (70:30)
 # per test cohort, one panel per dataset in Figure 4 order; each box holds the
 # seeds of one cohort and scenario. `annotations` optionally maps Task labels to
 # bracket tables. The result is drawn with draw_figure4().

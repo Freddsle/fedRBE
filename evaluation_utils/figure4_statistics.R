@@ -1,7 +1,7 @@
-# Exact rank comparisons for Figure 4a (ARI per dataset), Figure S7
-# (leave-one-cohort-out MCC per held-out cohort), Figure S8 (70:30 MCC per test
-# cohort) and Figure S12 (AMI per dataset). Figures 4b and 4c are overviews of
-# the S7 and S8 scores.
+# Exact rank comparisons for Figure 4a (ARI per dataset), Figure S6
+# (leave-one-cohort-out MCC per held-out cohort), Figure S7 (70:30 MCC per test
+# cohort) and the k-means AMI plot (AMI per dataset). Figures 4b and 4c are overviews of
+# the S6 and S7 scores.
 # C1/C2 pair correction states by run seed; their Pratt signed-rank null assumes
 # symmetric paired differences. C3/C4 use unpaired Mann-Whitney tests, assuming
 # independent run groups and exchangeable scores under their null.
@@ -171,7 +171,7 @@ clustering_statistics <- function(data, metric, figure, panel) {
 }
 
 
-# Per-cohort statistics of classification scores (Figures S7 and S8): one unit per
+# Per-cohort statistics of classification scores (Figures S6 and S7): one unit per
 # task and test cohort, in task order.
 cohort_statistics <- function(data, figure, panel, unit) {
   units <- unique(data.frame(task = as.character(data$Task),
@@ -196,12 +196,12 @@ compute_figure4_statistics <- function(figure4_data, arm) {
   clustering <- figure4_data$ari
   stats <- rbind(
     clustering_statistics(clustering, "ARI", "figure4", "4a ARI"),
-    cohort_statistics(figure4_data$leave_one_cohort_out, "figureS7", "S7 LOCO",
+    cohort_statistics(figure4_data$leave_one_cohort_out, "figureS6", "S6 LOCO",
                       "RF run (seed), held-out cohort"),
-    cohort_statistics(figure4_data$train_test_split, "figureS8", "S8 train/test",
+    cohort_statistics(figure4_data$train_test_split, "figureS7", "S7 train/test",
                       "RF run (seed), 70:30 test cohort"),
     if ("AMI" %in% names(clustering)) {
-      clustering_statistics(clustering, "AMI", "figureS12", "S12 AMI")
+      clustering_statistics(clustering, "AMI", "figureS16a", "S16a AMI")
     }
   )
   rownames(stats) <- NULL
@@ -224,7 +224,7 @@ figure4_negligible_effects <- function(stats) {
 }
 
 
-# Brackets for one panel (and, for S7 and S8, one dataset), labelled with the table's marker.
+# Brackets for one panel (and, for Figures S6 and S7, one dataset), labelled with the table's marker.
 figure4_annotation_data <- function(stats, panel, dataset = NULL) {
   rows <- stats[stats$panel == panel, , drop = FALSE]
   if (!is.null(dataset)) rows <- rows[rows$dataset == dataset, , drop = FALSE]
